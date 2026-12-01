@@ -1,0 +1,79 @@
+@import "./rail/layout.css";
+@import "./rail/destination.css";
+@import "./rail/compact.css";
+
+.shell {
+  display: flex;
+  padding: 8px 8px 8px 0;
+  background: var(--workspace-frame);
+  min-height: calc(100dvh - var(--toolbar-height));
+}
+.work {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: none;
+  border-radius: 18px;
+  background: var(--workspace-canvas);
+  overflow: visible;
+}
+.work main {
+  margin-inline: auto;
+  width: min(100% - 72px, 740px);
+  animation: surfaceIn var(--motion-reveal) ease-out;
+}
+@media (max-width: 820px) {
+  .work main {
+    width: calc(100% - 36px);
+  }
+  .shell {
+    padding: 0;
+  }
+  .work {
+    border-radius: 0;
+    min-height: calc(100dvh - var(--toolbar-height-compact));
+  }
+}
+.work:only-child {
+  width: 100%;
+}
+.work main h1 {
+  font-weight: 420;
+}
+.shell .work .pageHeading {
+  border: 0;
+}
+.shell .work {
+  border-radius: var(--radius-panel);
+}
+.shell button {
+  border-radius: var(--radius-pill);
+}
+.homeShell .work > .pageHeading:has(button:only-child) {
+  height: 40px;
+}
+.chatShell {
+  height: calc(100dvh - var(--toolbar-height));
+  min-height: 0;
+  overflow: hidden;
+}
+.chatShell .work {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.chatShell .work > .pageHeading {
+  flex: none;
+}
+@media (max-width: 820px) {
+  .chatShell {
+    height: calc(100dvh - var(--toolbar-height-compact));
+  }
+}
+@media (min-width: 821px) {
+  .chatShell .work {
+    --reading-width: 920px;
+    --reading-inset: max(58px, calc((100% - var(--reading-width)) / 2));
+  }
+}

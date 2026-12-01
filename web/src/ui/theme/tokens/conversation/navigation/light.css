@@ -1,0 +1,15 @@
+:root {
+  --turn-ink: #645461;
+  --turn-muted: #8b7d86;
+  --turn-control-hover: #f5efef;
+  --turn-surface: #fffcf9;
+  --jump-latest-surface: #fffaf8;
+  --jump-latest-ink: #62495d;
+  --jump-latest-shadow: 0 3px 13px #4d324326, inset 0 0 0 1px #977d8e47;
+  --jump-latest-hover-surface: #f2e6ee;
+  --jump-latest-hover-shadow: 0 4px 16px #4d324335, inset 0 0 0 1px #977d8e66;
+  --turn-marks-scrollbar: #aa98a780 transparent;
+
+  --turn-preview-shadow: 0 5px 18px #36232e14, 0 1px 3px #36232e0d;
+  --turn-preview-link-hover: #784e6b;
+}

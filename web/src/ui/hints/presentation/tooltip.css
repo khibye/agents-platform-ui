@@ -1,0 +1,35 @@
+.appHint {
+  position: fixed;
+  visibility: hidden;
+  z-index: 1100;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(30rem, calc(100vw - 24px));
+  max-height: min(38vh, 19rem);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: var(--app-hint-surface);
+  color: var(--app-hint-ink);
+  font:
+    500 12px/1.5 var(--font-interface-system),
+    sans-serif;
+  box-shadow: var(--app-hint-shadow);
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-hint-scrollbar);
+}
+.appHint.fullName {
+  max-width: min(22rem, calc(100vw - 24px));
+  padding: 13px 16px;
+  border-radius: 16px;
+  font-weight: 450;
+  font-size: 13px;
+  line-height: 1.55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .appHint {
+    animation: hintReveal 0.13s ease-out;
+  }
+}

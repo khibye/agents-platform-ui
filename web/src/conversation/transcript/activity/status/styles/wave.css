@@ -1,0 +1,59 @@
+.liveMark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 29px;
+  block-size: 23px;
+}
+.liveMark > span {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.liveMark > :first-child {
+  opacity: 0.6;
+}
+.liveMark > :nth-child(2) {
+  opacity: 0.82;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .liveMark > span {
+    animation: liveWave 1.32s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .liveMark > :first-child {
+    animation-delay: -0.42s;
+  }
+  .liveMark > :nth-child(2) {
+    animation-delay: -0.21s;
+  }
+
+  @keyframes liveWave {
+    0%,
+    100% {
+      transform: translateY(2.5px) scale(0.82);
+      opacity: 0.55;
+    }
+    50% {
+      transform: translateY(-4.5px) scale(1.05);
+      opacity: 1;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .liveMark > span {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .liveMark {
+    transition: transform var(--motion-interaction) ease;
+    transform-origin: center;
+  }
+  .liveStatus:hover .liveMark {
+    transform: scale(1.16);
+  }
+}

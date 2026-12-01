@@ -1,0 +1,4 @@
+html[data-theme="dark"] {
+  --service-issue-ink: #fff3f8;
+  --service-issue-surface: #564653;
+}

@@ -1,0 +1,97 @@
+html[data-theme="dark"] .chatShell .transcript .question {
+  background: var(--transcript-question-surface);
+  color: var(--text-primary);
+}
+html[data-theme="dark"]
+  :is(
+    .proposal,
+    .receipt,
+    .contextPanel,
+    .sheet.taskDialog,
+    .actionList
+  ) {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+html[data-theme="dark"] .sheet.taskDialog {
+  background: var(--dialog-surface);
+  box-shadow: var(--dialog-shadow);
+}
+html[data-theme="dark"] .sheet.taskDialog > .contextPanel {
+  background: transparent;
+  box-shadow: none;
+}
+html[data-theme="dark"] .sheet .panelTitle h2,
+html[data-theme="dark"] .sheet .deleteTarget {
+  color: var(--text-primary);
+}
+html[data-theme="dark"] .sheet .deleteTarget svg {
+  color: var(--text-accent);
+}
+html[data-theme="dark"] .sheet .deleteNote,
+html[data-theme="dark"] .sheet .panelTitle .ico {
+  color: var(--text-secondary);
+}
+html[data-theme="dark"] .sheet .confirmButtons [data-cancel] {
+  background: var(--delete-cancel-surface);
+  color: var(--text-primary);
+}
+html[data-theme="dark"] .sheet .confirmButtons [data-cancel]:hover {
+  background: var(--delete-cancel-hover-surface);
+}
+html[data-theme="dark"] .sheet .confirmButtons .destructive {
+  background: var(--delete-confirm-surface);
+  color: var(--delete-confirm-ink);
+}
+html[data-theme="dark"] .veil {
+  background: var(--veil-surface);
+}
+html[data-theme="dark"] .receipt svg {
+  color: var(--receipt-icon);
+}
+html[data-theme="dark"] :is(.buttons .approve, .sheet .approve) {
+  background: var(--approval-confirm-surface);
+  color: var(--approval-confirm-ink);
+}
+html[data-theme="dark"] :is(.buttons .approve, .sheet .approve):hover {
+  background: var(--approval-confirm-hover-surface);
+}
+html[data-theme="dark"]
+  :is(
+    .buttons button:nth-child(2),
+    .stepper,
+    .sheet input,
+    .inlineQty .stepper
+  ) {
+  background: var(--surface-panel);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+html[data-theme="dark"] :is(.reject, .deleteSymbol, .dangerItem, .destructive) {
+  color: var(--danger-ink);
+}
+html[data-theme="dark"] :is(.deleteSymbol, .destructive) {
+  background: var(--delete-icon-surface);
+}
+html[data-theme="dark"] .deleteDialog .confirmButtons .destructive:hover {
+  background: var(--delete-confirm-hover-surface);
+  color: var(--delete-confirm-hover-ink);
+}
+html[data-theme="dark"]
+  :is(
+    .actionList [data-highlighted],
+    .option:hover,
+    .resumeRow:hover,
+    .workspaceShortcuts button:hover,
+    .resourceMenu button:hover
+  ) {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+html[data-theme="dark"] .chatShell .dock form.writingDesk {
+  background: var(--editor-active-surface);
+  color: var(--text-primary);
+  border-color: transparent;
+  box-shadow: var(--editor-shadow);
+}

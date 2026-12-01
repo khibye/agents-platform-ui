@@ -1,0 +1,72 @@
+.folderNameForm {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  padding-inline: 6px;
+  border-radius: 16px;
+  background: var(--surface-panel);
+}
+.folderNameForm input {
+  min-inline-size: 0;
+  flex: 1;
+  padding: 9px 4px;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+  background: transparent;
+  border: 0;
+}
+.folderNameForm button {
+  color: var(--menu-trigger-ink);
+  width: 27px;
+  height: 27px;
+}
+.folderNameForm svg {
+  width: 14px;
+}
+.folderNameForm input:focus-visible {
+  outline: none;
+}
+.folderNameForm:focus-within {
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+.folderOperation {
+  margin-block: 4px 8px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--surface-panel);
+  font-size: 12px;
+}
+.folderOperation p {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+.folderOperation .folderDestination {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  color: var(--text-secondary);
+}
+.folderOperation select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 6px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  background: var(--surface-raised);
+  font: inherit;
+}
+.folderOperation > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 4px;
+}
+.folderOperation button {
+  padding: 5px 9px;
+}
+.folderOperation button[type='submit'] {
+  color: var(--menu-trigger-active-ink);
+  background: var(--menu-trigger-hover);
+}

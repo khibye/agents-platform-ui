@@ -1,0 +1,11 @@
+html[data-theme="dark"] {
+  --turn-ink: var(--text-primary);
+  --turn-muted: var(--text-secondary);
+  --turn-control-hover: var(--surface-hover);
+  --turn-surface: var(--surface-raised);
+  --turn-accent: var(--text-accent);
+  --jump-latest-surface: #514953;
+  --jump-latest-ink: #fff6fb;
+  --jump-latest-shadow: 0 4px 12px #18151a66, inset 0 0 0 1px #baa1b465;
+  --jump-latest-hover-surface: #615363;
+}

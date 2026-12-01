@@ -1,0 +1,42 @@
+.queueActions {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+.queueFrame :is(.ico, .queueGrip, .queuePaging button) {
+  inline-size: 29px;
+  block-size: 29px;
+  min-inline-size: 0;
+  padding: 0;
+  border-radius: var(--radius-round);
+  color: var(--text-secondary);
+}
+.queueFrame button > svg {
+  inline-size: 15px;
+  block-size: 15px;
+}
+.queueFrame .queueGrip {
+  inline-size: 25px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.queueFrame .queueGrip:disabled { cursor: default; }
+.queueFrame .queueGrip[aria-pressed='true'] { cursor: grabbing; }
+.queueFrame .queuePaging button {
+  inline-size: 26px;
+  block-size: 24px;
+}
+.queueFrame button:enabled:is(:hover, :focus-visible) {
+  color: var(--text-accent);
+  background: color-mix(in srgb, var(--text-accent) 10%, transparent);
+}
+[dir='rtl'] .queueActions .lucide-corner-up-right { transform: scaleX(-1); }
+@media (hover: hover) {
+  .queueActions { opacity: 0.72; transition: opacity var(--motion-fast); }
+  .queueRow:is(:hover, :focus-within) .queueActions { opacity: 1; }
+}
+@media (pointer: coarse) {
+  .queueFrame :is(.ico, .queueGrip) { inline-size: 32px; block-size: 34px; }
+}

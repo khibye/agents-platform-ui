@@ -1,0 +1,24 @@
+.sampleReport {
+  margin: 25px 0;
+  border-radius: var(--radius-panel);
+}
+.sampleReport div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 12px 0;
+}
+.sampleReport i {
+  height: 10px;
+  background: var(--report-bar-fill);
+  border-radius: var(--radius-pill);
+}
+.sampleReport [data-copies="4"] {
+  width: 120px;
+}
+.sampleReport [data-copies="3"] {
+  width: 90px;
+}
+.sampleReport [data-copies="2"] {
+  width: 60px;
+}

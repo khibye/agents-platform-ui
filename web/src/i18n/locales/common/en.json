@@ -1,0 +1,43 @@
+{
+  "actions": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "dismiss": "Dismiss",
+    "edit": "Edit",
+    "remove": "Remove",
+    "save": "Save",
+    "retry": "Try again"
+  },
+  "account": {
+    "organization": "Organization account",
+    "signIn": "Organization sign-in",
+    "signOut": "Sign out"
+  },
+  "navigation": {
+    "skip": "Skip to content",
+    "pages": "Pages",
+    "main": "Main navigation",
+    "workspace": "Workspace",
+    "preferences": "Preferences",
+    "singleAgent": "Single agent",
+    "conversations": "Conversations",
+    "appearance": "Change appearance",
+    "changeLanguage": "Switch to Hebrew · עברית",
+    "openSidebar": "Open sidebar",
+    "collapseSidebar": "Collapse sidebar"
+  },
+  "boot": {
+    "loadingWorkspace": "Opening workspace…",
+    "connecting": "Connecting to your organization…",
+    "failed": "Your workspace could not open.",
+    "signedOut": "You are signed out.",
+    "signIn": "Sign in with organization"
+  },
+  "agents": {
+    "directory": "Agent directory",
+    "unavailable": "Unavailable"
+  },
+  "brand": {
+    "name": "Tact"
+  }
+}

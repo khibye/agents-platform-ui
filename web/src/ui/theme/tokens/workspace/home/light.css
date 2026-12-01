@@ -1,0 +1,29 @@
+:root {
+  --area-label-ink: #71596a;
+  --workspace-section-caption: #796e73;
+  --workspace-description: #6b6064;
+  --platform-row-line: #e9e0db;
+  --glyph-surface: #f1e8e9;
+  --glyph-ink: #785c70;
+  --destination-caption: #70666a;
+  --destination-arrow: #6d5968;
+
+  --destination-icon: #906d81;
+  --report-bar-fill: #ab8599;
+  --recent-heading-ink: #71616d;
+  --recent-chat-arrow: #887a82;
+  --recent-chat-icon: #82747c;
+  --resource-menu-ink: #635761;
+  --resource-menu-summary-hover-surface: #f3eceb;
+  --mode-card-surface:
+    radial-gradient(at 85% 100%, #ebdae0, transparent 70%), #f3e9df;
+  --mode-card-ink: #503949;
+  --orchestration-card-surface:
+    radial-gradient(at 85% 100%, #e1dceb, transparent 70%), #f1e8ed;
+  --mode-card-hover-shadow: 0 9px 22px -16px #71566d75;
+  --mode-card-description: #6e606a;
+  --shortcut-ink: #65545f;
+  --shortcut-surface: #f3efeb;
+  --shortcut-counter-ink: #724868;
+  --shortcut-hover-surface: #eadfe5;
+}

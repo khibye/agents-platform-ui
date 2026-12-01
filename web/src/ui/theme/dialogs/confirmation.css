@@ -1,0 +1,79 @@
+.confirmButtons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.destructive {
+  color: var(--approve-ink);
+  background: var(--destructive-surface);
+}
+.taskDialog.deleteDialog {
+  max-width: 365px;
+  border: 0;
+  padding: 25px;
+  border-radius: 25px;
+}
+.deleteSymbol {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 14px;
+  background: var(--delete-icon-surface);
+  color: var(--delete-icon-ink);
+  margin: 0 0 14px;
+}
+.deleteSymbol svg {
+  width: 18px;
+}
+.deleteDialog .panelTitle h2 {
+  margin: 0;
+  font: 480 25px var(--font-editorial);
+}
+.deleteDialog .panelTitle > .ico {
+  position: absolute;
+  inset-inline-end: 16px;
+  top: 16px;
+}
+.deleteTarget {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 520;
+  margin: 16px 0 4px;
+}
+.deleteNote {
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 0;
+  color: var(--text-secondary);
+}
+.deleteDialog .confirmButtons {
+  gap: 8px;
+  margin-top: 24px;
+}
+.deleteDialog .confirmButtons button {
+  padding: 8px 14px;
+  border-radius: 22px;
+}
+.deleteDialog .destructive {
+  background: var(--delete-confirm-resting-surface);
+  color: var(--approve-ink);
+}
+.deleteDialog .deleteTarget {
+  display: block;
+  max-block-size: min(6lh, 22dvh);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--delete-target-scrollbar);
+}
+.deleteDialog .deleteTarget svg {
+  display: inline;
+  vertical-align: -0.16em;
+  margin-inline-end: 0.55em;
+}

@@ -1,0 +1,41 @@
+{
+  "unresolved": "This request needs access to a system outside the bookstore.",
+  "which_book": "Which book would you like me to look up?",
+  "stock": {
+    "other": "{branch} branch has {quantity} copies of {title} at the time of lookup.",
+    "one": "{branch} branch has 1 copy of {title} at the time of lookup."
+  },
+  "empty_catalog": "The catalog contains no titles.",
+  "quantity": "Copies",
+  "reserve": "Reserve {quantity} × {title}",
+  "branch": "{branch} branch",
+  "approval_context": "{title} · {branch}",
+  "consequence": "Approval reserves these copies and reduces available stock.",
+  "rejected": "Rejected the reservation of {quantity} × {title} at {branch} branch for {account}.",
+  "reserved": "Reserved {quantity} × {title} at {branch} branch.",
+  "reviewing": "Reviewing your request.",
+  "checking_catalog": "Checking the bookstore catalog.",
+  "stock_changed": "No copies were reserved. The branch had too few available when the bookstore processed your approval.",
+  "checking_after_decision": "Checking current stock after the tool decision.",
+  "preparing_findings": "Preparing the findings and their sources.",
+  "applying_reservation": "Applying the approved reservation.",
+  "stopping_reservation": "Stopping after the approved reservation is reconciled.",
+  "source_error": "The bookstore could not complete this operation. Continue to reconcile its latest state.",
+  "run_error": "The run could not finish. Continue to recover.",
+  "clarify_quantity": "Please repeat your reservation request with a whole number of copies from 1 to {limit}.",
+  "insufficient_stock": "There are too few copies to complete that reservation.",
+  "lookup_edition": "The bookstore lists {title} by {author} in its {edition} edition.",
+  "lookup_elsewhere": "Availability at other branches at the time of lookup: {branches}.",
+  "lookup_branch": {
+    "one": "{branch}: 1 copy",
+    "other": "{branch}: {quantity} copies"
+  },
+  "lookup_unlisted": "The catalog has no inventory listing for {title} at the {branch} branch.",
+  "clarify_target": "Please send one title and one branch for the reservation. You can ask about another title in a separate message.",
+  "agent_thinking": "Working on your request.",
+  "agent_tool": "Using the bookstore tool {tool}.",
+  "model_key_missing": "Set ZAI_API_KEY in services/core/.env, then select Continue.",
+  "model_access_denied": "Z.ai denied access. Check ZAI_API_KEY, the endpoint and model access in services/core/.env, then select Continue.",
+  "model_invalid_answer": "The final answer could not be verified. You can send a new message in this conversation.",
+  "legacy_engine": "This run belongs to the earlier demo engine."
+}

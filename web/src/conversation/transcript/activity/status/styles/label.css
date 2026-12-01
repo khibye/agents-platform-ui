@@ -1,0 +1,25 @@
+@supports (background-clip: text) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .liveLabel {
+      background: linear-gradient(
+          105deg,
+          var(--live-ink) 32%,
+          var(--text-primary) 50%,
+          var(--live-ink) 68%
+        )
+        100% 50% / 250% 100%;
+      background-clip: text;
+      color: transparent;
+      animation: liveSheen 2.6s ease-in-out infinite;
+    }
+    @keyframes liveSheen {
+      0% {
+        background-position-x: 100%;
+      }
+      80%,
+      100% {
+        background-position-x: 0%;
+      }
+    }
+  }
+}

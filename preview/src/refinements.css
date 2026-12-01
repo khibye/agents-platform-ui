@@ -1,0 +1,97 @@
+.resumeHeading,.sidebar .sideTitle{flex-wrap:nowrap!important;min-height:37px}.resumeHeading .localSearch,.sideTitle .localSearch{width:min(54%,235px);margin:0;min-height:30px;animation:searchReveal .18s ease-out}.sidebar .sideTitle .localSearch{width:72%;max-width:168px}.sidebar .sideTitle:has(.localSearch)>span{font-size:13px}.searchTrigger{width:32px;height:32px}.sidebar .sideTitle{gap:1px;justify-content:flex-end}.sidebar .sideTitle>span:first-child{margin-inline-end:auto}.recentWork .resumeHeading{margin-bottom:8px}.historyItem{position:relative;margin-block:2px;border-radius:18px;transition:background .16s ease}.historyItem:is(:hover,:focus-within,.current){background:#e8dde3}.historyItem .thread,.shell .historyItem .thread.chosen{width:100%;box-shadow:none;background:transparent;margin:0;padding:10px 30px 10px 12px;padding-inline:12px 31px}.historyItem>.ico{position:absolute;inset-inline-end:4px;top:50%;transform:translateY(-50%);opacity:0;transition:opacity .14s,background .14s}.historyItem:is(:hover,:focus-within,.current)>.ico,.historyItem>.ico[data-state=open]{opacity:1}@media(hover:none){.historyItem>.ico{opacity:1}}.writingSurface{position:relative;grid-area:text;min-width:0}.chatShell .writingDesk .writingSurface textarea{display:block;scrollbar-width:none;padding-left:12px}.writingDesk .writingSurface textarea::-webkit-scrollbar{display:none}.scrollHit{position:absolute;left:-4px;top:4px;bottom:4px;width:14px;touch-action:none;cursor:ns-resize}.scrollHit i{position:absolute;left:6px;width:2px;border-radius:99px;background:#99839690;transition:background .14s}.scrollHit:hover i{background:#806777}.chatShell .delivery :is(.sendIcon,.runIcon){border:0;width:34px;height:34px;min-width:34px;display:grid;place-items:center;padding:0;border-radius:50%;color:#fff9fb;background:linear-gradient(145deg,#88697e,#634859);box-shadow:0 2px 5px #50384824;transition:filter .15s,transform .15s}.chatShell .delivery button:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}.delivery .runIcon svg{width:13px;height:13px;stroke-width:1.5}.delivery .sendIcon svg{width:16px;stroke-width:1.9}.chatShell .delivery button:disabled{box-shadow:none;background:#e8e0e5;color:#998895}.queueFrame{border-radius:18px;background:#f3ecef;padding:7px 12px;margin-bottom:6px}.queueLabel{display:flex;align-items:center;justify-content:space-between;min-height:24px}.queueLabel button{width:24px;height:24px;padding:3px}.queueFrame .queue{margin:0;padding:0;background:transparent;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b8a3b440 transparent}.taskDialog.deleteDialog{max-width:365px;border:0;padding:25px;border-radius:25px}.deleteSymbol{display:grid;place-items:center;width:36px;height:36px;border-radius:14px;background:#f3e5e7;color:#905565;margin:0 0 14px}.deleteSymbol svg{width:18px}.deleteDialog .panelTitle h2{margin:0;font:480 25px Fraunces,Georgia,serif}.deleteDialog .panelTitle>.ico{position:absolute;inset-inline-end:16px;top:16px}.deleteTarget{display:flex;gap:8px;align-items:center;font-weight:520;margin:16px 0 4px}.deleteNote{font-size:13px;line-height:1.55;margin:0;color:#73646d}.deleteDialog .confirmButtons{gap:8px;margin-top:24px}.deleteDialog .confirmButtons button{padding:8px 14px;border-radius:22px}.deleteDialog .destructive{background:#804856;color:white}.actionList [role=menuitem]:nth-last-child(2){margin-top:6px}html[data-theme=dark] :is(.historyItem.current,.historyItem:hover,.queueFrame){background:#41353f}@keyframes searchReveal{from{opacity:.4;transform:translateX(3px)}to{opacity:1;transform:none}}
+.pinnedChatTitle .editingTitle,.historyItem .editingTitle{caret-color:#794c6c;background:transparent;outline:none;box-shadow:none}.historyItem .editingTitle{flex:1;min-width:0;white-space:nowrap;overflow-x:auto;scrollbar-width:none;font:inherit;font-size:13px;padding:10px 12px}.historyItem .editingTitle::-webkit-scrollbar{display:none}html[data-theme=dark] .editingTitle{caret-color:#efd4e8}
+
+/* A quiet pearl surface and a tonal plum rim for delivery actions. */
+.delivery{
+ --rim:linear-gradient(145deg,#e1d7df,#c7b2c3 52%,#a3889d);
+ --pearl:linear-gradient(145deg,#fffcff,#f5f2f5);
+ --ink:#574c60;
+}
+.chatShell .delivery :is(.runIcon,.sendIcon){
+ background:var(--pearl) padding-box,var(--rim) border-box;
+ border:1.5px solid transparent;color:var(--ink);
+ box-shadow:0 1px 3px #4c374215;
+ transition:transform .16s ease,box-shadow .18s ease;
+}
+.chatShell .delivery button:hover:not(:disabled){
+ filter:none;transform:translateY(-1px);
+ box-shadow:0 2px 7px #78537c29,inset 0 0 8px #d0b4db20;
+}
+.chatShell .delivery button:active:not(:disabled){transform:scale(.95)}
+.chatShell .delivery .runIcon svg{fill:none;stroke-width:1.9}
+.chatShell .delivery button:disabled{
+ background:transparent;border:1px solid #b8adb650;color:#9c939d;box-shadow:none;
+}
+html[data-theme=dark] .delivery{
+ --pearl:linear-gradient(145deg,#3e3842,#332e38);
+ --ink:#ece4ee;--rim:linear-gradient(145deg,#a58c9e,#837080 52%,#685463);
+}
+.sidebar .sideTitle.historyHeading{min-height:42px;gap:3px;margin-inline:2px}
+.historyHeading .searchTrigger{width:38px;height:38px;color:#756371;background:transparent}
+.sidebar .historyHeading .localSearch{width:100%;max-width:none;height:42px;padding:0 10px;gap:9px;border-radius:16px;background:#87687c0d;box-shadow:inset 0 0 0 1px #88697e25}
+.historyHeading .localSearch input{font:400 14px/1.5 'Inter Variable',sans-serif;letter-spacing:0;background:transparent;outline:none;box-shadow:none}
+.historyHeading .localSearch>svg{color:#80717b;width:16px}
+.historyItem,.historyItem.current,.historyItem:is(:hover,:focus-within){background:transparent}
+.historyItem::before{content:'';position:absolute;inset:1px 0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,#fffafc60,#ae8da210);opacity:0;transition:opacity .18s}
+.historyItem:is(:hover,:focus-within)::before{opacity:1}
+.historyItem.current{background:#98728a12}
+.historyItem .thread{position:relative}
+.shell .historyItem .thread:hover{background:transparent;transform:none}
+html[data-theme=dark] .historyItem:is(:hover,:focus-within){background:transparent}
+html[data-theme=dark] .historyItem.current{background:#c7a7bd10}
+html[data-theme=dark] .historyItem::before{background:linear-gradient(100deg,#ebd7e514,#ad8ba206)}
+html[data-theme=dark] .sidebar .historyHeading .localSearch{background:#d1afc408;box-shadow:inset 0 0 0 1px #ba9bb026}
+.resumeHeading .resumeLast{margin-inline-start:auto;color:#705668;gap:4px;font-weight:510}.resumeLast svg{width:13px}.resumeHeading .resumeLast:hover{background:#88697e0e}.recentWork .resumeHeading{column-gap:5px}@media(max-width:440px){.recentWork .resumeHeading h2{font-size:19px}.resumeHeading .resumeLast{padding-inline:5px;font-size:11px}}
+.historyItem::before{background:linear-gradient(105deg,#916d8428,#966f880e);box-shadow:inset 0 0 0 1px #99748d0d}
+.historyItem:is(:hover,:focus-within) .thread{color:#503345}
+.historyItem.current:hover::before{background:linear-gradient(105deg,#90667f27,#a780960d)}
+html[data-theme=dark] .historyItem::before{background:linear-gradient(105deg,#d9add02c,#be96b510)}
+html[data-theme=dark] .historyItem:is(:hover,:focus-within) .thread{color:#f7ebf5}
+.resumeRow .lastVisited{margin-inline-start:auto;color:#796b76;font-size:11px;white-space:nowrap}.resumeRow .lastVisited+svg{margin-inline-start:0}
+html[data-theme=dark] .lastVisited{color:#cbbbc6}
+
+/* Keep the pinned heading distinct even when history scrolls underneath it. */
+.chatShell .pinnedChatTitle{position:relative;margin-bottom:14px;padding-bottom:13px}
+.pinnedChatTitle::after{content:'';position:absolute;bottom:0;inset-inline:0;height:1px;background:linear-gradient(90deg,transparent,#967e912f 6%,#967e9123 85%,transparent)}
+.chatShell main.transcript{padding-top:12px}.turnSpace{pointer-events:none}
+
+/* Let the shell show through around all four corners of History. */
+.chatShell .sidebar {
+  margin-inline: 6px;
+  border-radius: 30px;
+  corner-shape: squircle;
+}
+@media (max-width: 820px) {
+  .chatShell .sidebar {
+    inset-block-start: 59px;
+    height: calc(100dvh - 65px);
+  }
+}
+
+.chatShell .transcript {
+  --top-fade: 0px;
+  mask-image: linear-gradient(to bottom, transparent 0, black var(--top-fade));
+}
+
+.streamingAnswer::after{content:'';display:inline-block;margin-inline-start:3px;width:3px;height:.86em;vertical-align:-.05em;background:#ac92a2;border-radius:4px}
+.chatShell .runningTranscript{align-content:safe end}
+
+.chatShell {
+  --menu-ink:#74576c;
+  --menu-active-ink:#55354c;
+  --menu-wash:rgba(117,69,100,.13);
+}
+html[data-theme=dark] .chatShell {
+  --menu-ink:#e0c8d9;
+  --menu-active-ink:#fff0fa;
+  --menu-wash:rgba(235,198,225,.15);
+}
+html .chatShell :is(.historyItem,.agentpick) button.conversationMenu.ico {
+  color:var(--menu-ink);
+  background:transparent;
+}
+html .chatShell :is(.historyItem,.agentpick) button.conversationMenu.ico:is(:hover,:focus-visible,[data-state=open]) {
+  color:var(--menu-active-ink);
+  background:var(--menu-wash);
+}
+.chatShell button.conversationMenu.ico > svg { color:inherit; }

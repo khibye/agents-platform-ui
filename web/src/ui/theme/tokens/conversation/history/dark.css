@@ -1,0 +1,18 @@
+html[data-theme="dark"] {
+  --history-icon: #a99aa6;
+  --sidebar-surface: linear-gradient(145deg, #352b30, #302830 65%, #302837);
+  --heading-ink: #d9cbd4;
+  --editor-surface: #393039;
+  --editor-ink: #f2e9ef;
+  --menu-option-highlight: #51414d;
+  --history-item-current-surface: #41353f;
+  --thread-selected-tint: #c7a7bd10;
+  --thread-hover-ink: #f7ebf5;
+  --last-visited-ink: #cbbbc6;
+  --sidebar-canvas: linear-gradient(155deg, #433d49, #38343e);
+  --sidebar-selected-surface: #514956;
+  --history-item-surface: linear-gradient(105deg, #bdb7c025, #bdb7c00d);
+  --identity-badge-surface: #403940;
+  --action-list-shadow:
+    inset 0 1px #ffffff18, 0 9px 30px #1e192640, 0 2px 5px #1e192630;
+}

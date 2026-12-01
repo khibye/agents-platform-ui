@@ -1,0 +1,211 @@
+.sidebar {
+  position: sticky;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 255px;
+  height: calc(100dvh - 16px);
+  border: 0;
+  top: 8px;
+  overflow: auto;
+  background: var(--sidebar-surface);
+  padding: 22px 15px;
+  gap: 1px;
+}
+.sideTitle {
+  font-size: 22px;
+  font-weight: 620;
+  letter-spacing: -1px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 4px 27px;
+  text-align: start;
+}
+.sideTitle .ico {
+  color: var(--history-action-ink);
+}
+.thread {
+  justify-content: flex-start;
+  padding: 9px 11px;
+  font-size: 13px;
+  margin: 1px 0;
+  border-radius: 7px;
+  min-width: 0;
+  text-align: start;
+}
+.sidebar label {
+  color: var(--sidebar-label-ink);
+  font-weight: 600;
+  margin: 18px 11px 6px;
+  font-size: 11px;
+  letter-spacing: 0.15px;
+}
+.thread.chosen {
+  font-weight: 540;
+  background: var(--thread-chosen-surface);
+  color: var(--new-ink);
+}
+.thread i {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-round);
+  margin-left: auto;
+  background: var(--thread-indicator);
+}
+@media (max-width: 820px) {
+  .sidebar {
+    position: fixed;
+    z-index: 3;
+    left: 0;
+    box-shadow: var(--sidebar-shadow);
+    top: 0;
+    height: 100dvh;
+  }
+}
+.sideTitle span {
+  font: 500 34px/1.2 var(--font-editorial);
+  letter-spacing: -2px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 29px;
+  color: var(--history-heading);
+}
+.sideTitle svg {
+  color: var(--history-icon);
+}
+.sideTitle span svg {
+  width: 22px;
+  height: 22px;
+  color: var(--history-emblem);
+}
+.sidebar .new {
+  min-height: 42px;
+  border: 1px solid var(--new-thread-line);
+  color: var(--new-thread-ink);
+  box-shadow: var(--new-thread-shadow);
+  border-radius: 10px;
+  padding-inline: 14px;
+  font-weight: 560;
+  letter-spacing: -0.2px;
+  gap: 12px;
+  background: var(--new-thread-surface);
+  border-color: var(--new-chat-outline);
+}
+.sidebar .new:hover {
+  box-shadow: var(--new-thread-hover-shadow);
+  transform: translateY(-1px);
+  background: var(--new-thread-hover-surface);
+}
+.thread:hover {
+  background: var(--thread-hover-surface);
+}
+.sidebar .thread.chosen {
+  background: transparent;
+  color: var(--sidebar-selected-ink);
+  box-shadow: var(--sidebar-selected-shadow);
+  border-radius: 0;
+}
+.history {
+  display: grid;
+  max-height: 32vh;
+  overflow: auto;
+}
+.thread span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.archiveLink {
+  justify-content: start;
+  margin: 6px 0 4px;
+  padding: 7px 11px;
+  font-size: 12px;
+  color: var(--archive-link-ink);
+}
+.archiveLink svg {
+  width: 15px;
+}
+[dir="rtl"] .sidebar {
+  left: auto;
+  right: 0;
+}
+.shell .sidebar {
+  position: relative;
+  inset: auto;
+  height: auto;
+  min-height: calc(100dvh - 68px);
+  align-self: stretch;
+  overflow: visible;
+  padding-top: 21px;
+}
+.sidebar .history {
+  overflow: visible;
+  max-height: none;
+}
+.sidebar .sideTitle {
+  margin: 0 4px 10px;
+  flex-wrap: nowrap !important;
+  min-height: 37px;
+  gap: 1px;
+  justify-content: flex-end;
+}
+.sidebar .sideTitle span {
+  font:
+    560 15px "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.3px;
+}
+.sidebar .thread:hover {
+  transform: translateY(-1px);
+}
+@media (max-width: 820px) {
+  .shell:has(.sidebar) {
+    display: block;
+  }
+  .shell .sidebar {
+    position: static;
+    min-height: 0;
+    width: 100%;
+    box-shadow: none;
+  }
+  .sidebar .sidefoot {
+    display: none;
+  }
+}
+.sidebar .sideTitle .ico {
+  width: 27px;
+}
+.shell .thread.chosen {
+  box-shadow: none;
+  border-radius: var(--radius-pill);
+  background: var(--thread-selected-surface);
+}
+.chatShell .sidebar {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  margin-inline: 6px;
+  border-radius: 30px;
+  corner-shape: squircle;
+}
+.chatShell .history {
+  overflow: auto;
+  min-height: 0;
+  scrollbar-width: none;
+  margin-top: 14px;
+}
+@media (max-width: 820px) {
+  .chatShell:has(.sidebar) {
+    display: flex;
+  }
+  .chatShell .sidebar {
+    position: absolute;
+    z-index: 5;
+    top: 53px;
+    inset-inline-start: 0;
+    width: min(84vw, 300px);
+    height: calc(100dvh - var(--toolbar-height-compact));
+  }
+}

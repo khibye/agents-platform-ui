@@ -1,0 +1,89 @@
+.turnPreview {
+  min-width: 0;
+  flex: 1;
+  background: var(--turn-surface);
+}
+.turnMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.turnPrompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: start;
+  width: 100%;
+  color: var(--turn-ink);
+}
+.turnMeta small {
+  font: 500 10px/1.3 var(--font-interface-system);
+  color: var(--turn-muted);
+  font-variant-numeric: tabular-nums;
+}
+.turnMeta button {
+  padding: 3px;
+  color: var(--turn-muted);
+}
+.turnPreview p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--turn-muted);
+  margin: 4px 0 0;
+  line-height: 1.55;
+  -webkit-line-clamp: 3;
+  font-size: 13px;
+}
+.turnNav .turnPreview {
+  position: absolute;
+  box-sizing: border-box;
+  animation: turnReveal var(--motion-fast) ease-out;
+  box-shadow: var(--turn-preview-shadow);
+  top: 0;
+  transform: none;
+  inset-inline-start: calc(100% + 4px);
+  width: min(424px, calc(100cqw - 78px));
+  max-height: calc(100cqh - 12px);
+  padding: 14px 18px;
+  border-radius: 17px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.chatShell .turnPreview .turnPrompt {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  padding: 7px 0 2px;
+}
+.turnPreview .turnPrompt svg {
+  opacity: 0.48;
+}
+.turnPreview .turnMeta small {
+  font-size: 10.5px;
+  font-weight: 450;
+}
+.turnNav .turnPrompt svg {
+  transition:
+    transform var(--motion-interaction) ease-out,
+    opacity 0.14s;
+}
+.turnPreview .turnPrompt .listTitle {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-align: start;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.45;
+}
+.turnPreview .turnPrompt .listTitle > span {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+}

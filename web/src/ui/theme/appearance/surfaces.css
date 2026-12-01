@@ -1,0 +1,152 @@
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background: var(--surface-frame);
+  color: var(--text-primary);
+  scrollbar-color: var(--page-scrollbar);
+}
+html[data-theme="dark"] .shell {
+  background: var(--document-surface);
+}
+html[data-theme="dark"] .sidebar {
+  background: var(--sidebar-surface);
+}
+html[data-theme="dark"] :is(.work, .sheet, .dock:has(form)) {
+  background: var(--panel-background);
+  color: var(--panel-foreground);
+}
+html[data-theme="dark"]
+  :is(
+    h1,
+    .sideTitle span,
+    .areas button,
+    .pageHeading strong,
+    .thread,
+    .request small,
+    .request .status,
+    .meta,
+    .agent small,
+    .find,
+    .sidebar label,
+    .sidefoot,
+    .sidefoot small,
+    .tools .ico,
+    .areaLabel,
+    .platformPage > p,
+    .platformRow small,
+    .end,
+    .archiveLink,
+    .source,
+    .citation span
+  ) {
+  color: var(--heading-ink);
+}
+html[data-theme="dark"]
+  :is(
+    .question,
+    .proposal,
+    .receipt,
+    .dock form,
+    .agentpick button,
+    .stepper,
+    .sheet input,
+    .agent span,
+    .glyph,
+    .initial,
+    .areas button[aria-current],
+    .sidebar .thread.chosen
+  ) {
+  background: var(--question-surface);
+  color: var(--question-ink);
+  border-color: var(--question-line);
+}
+html[data-theme="dark"]
+  :is(
+    .live,
+    .citation a,
+    .answer,
+    .option small,
+    .receipt small
+  ) {
+  color: var(--live-ink);
+}
+html[data-theme="dark"] button:hover {
+  background: var(--button-hover-surface);
+  color: var(--button-hover-ink);
+}
+html[data-theme="dark"] .platformRow {
+  border-color: var(--platform-row-line);
+}
+html[data-theme="dark"] .globalbar {
+  background: var(--toolbar-surface);
+  color: var(--toolbar-ink);
+}
+html[data-theme="dark"]
+  :is(.homeConversations, .hubgrid button, .recentChat:hover) {
+  background: var(--home-conversations-surface);
+  color: var(--home-conversations-ink);
+}
+html[data-theme="dark"]
+  :is(.resourceMenu, .nextLabel, .resumeHeading button, .historyLink) {
+  color: var(--resource-menu-ink);
+}
+html[data-theme="dark"] .resumeRow:hover {
+  background: var(--resume-row-hover-surface);
+}
+html[data-theme="dark"]
+  :is(.shell .modeChoices button, .workspaceShortcuts button) {
+  background: var(--mode-card-surface);
+  color: var(--mode-card-ink);
+}
+html[data-theme="dark"] .modeChoices small {
+  color: var(--mode-card-description);
+}
+html[data-theme="dark"]
+  :is(
+    .contextPanel,
+    .chatShell .dock form,
+    .titleEdit input,
+    .contextPanel input,
+    .inlineQty .stepper
+  ) {
+  background: var(--context-panel-surface);
+  color: var(--context-panel-ink);
+}
+html[data-theme="dark"]
+  :is(.chatShell .dock form.writingDesk, .actionList, .localSearch) {
+  background: var(--editor-surface);
+  color: var(--editor-ink);
+}
+html[data-theme="dark"] .actionList [data-highlighted] {
+  background: var(--menu-option-highlight);
+}
+html[data-theme="dark"]
+  :is(.historyItem.current, .historyItem:hover) {
+  background: var(--history-item-current-surface);
+}
+html[data-theme="dark"] .editingTitle {
+  caret-color: var(--editing-title-caret);
+}
+html[data-theme="dark"] .historyItem:is(:hover, :focus-within) {
+  background: transparent;
+}
+html[data-theme="dark"] .historyItem.current {
+  background: var(--thread-selected-tint);
+}
+html[data-theme="dark"] .historyItem:is(:hover, :focus-within) .thread {
+  color: var(--thread-hover-ink);
+}
+html[data-theme="dark"] .lastVisited {
+  color: var(--last-visited-ink);
+}
+html[data-theme="dark"] .chatShell .jumpToLatest {
+  background: var(--jump-latest-surface);
+  color: var(--jump-latest-ink);
+  box-shadow: var(--jump-latest-shadow);
+}
+html[data-theme="dark"] .chatShell .jumpToLatest:is(:hover, :focus-visible) {
+  background: var(--jump-latest-hover-surface);
+}
+html[data-theme="dark"] .pinnedChatTitle .agentIdentity {
+  color: var(--pinned-agent-ink);
+  background: var(--pinned-agent-surface);
+}

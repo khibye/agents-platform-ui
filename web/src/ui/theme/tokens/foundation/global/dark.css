@@ -1,0 +1,14 @@
+html[data-theme="dark"] {
+  --surface-frame: #292830;
+  --surface-canvas: #34323a;
+  --surface-panel: #3e3b45;
+  --surface-raised: #494550;
+  --surface-hover: #57525f;
+  --border-subtle: #716976;
+  --text-primary: #f3eff4;
+  --text-secondary: #ded6df;
+  --text-muted: #c5bdc8;
+  --text-accent: #f1cee3;
+  --text-link: #e2cfee;
+  --text-attention: #e5c698;
+}

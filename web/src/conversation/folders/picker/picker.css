@@ -1,0 +1,39 @@
+.folderMoveSubject,
+.folderMoveHelp {
+  margin-block: 4px 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.folderMoveSubject {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.folderDestinations {
+  max-block-size: min(52dvh, 360px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-subtle) transparent;
+}
+.folderDestination {
+  gap: 10px;
+}
+.folderDestination bdi {
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+.folderDestination svg {
+  color: var(--text-accent);
+}
+.folderDestination .currentFolder {
+  margin-inline-start: auto;
+}
+.folderDestination[aria-current] {
+  background: var(--surface-panel);
+}
+.folderMoveHelp {
+  margin-block: 12px 0;
+}

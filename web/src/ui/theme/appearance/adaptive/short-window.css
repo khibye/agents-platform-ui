@@ -1,0 +1,46 @@
+@media (max-height: 420px) {
+  .chatShell .work > .pageHeading {
+    height: 32px;
+  }
+  .chatShell .pinnedChatTitle {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding-block-end: 5px;
+    margin-block-end: 4px;
+  }
+  .pinnedChatTitle .agentpick {
+    display: contents;
+  }
+  .pinnedChatTitle .agentIdentity,
+  .pinnedChatTitle .conversationMenu,
+  .chatShell .pinnedChatTitle h1 {
+    grid-row: 1;
+  }
+  .chatShell .pinnedChatTitle h1 {
+    grid-column: 2;
+    margin: 0;
+    font-size: 18px;
+  }
+  .pinnedChatTitle .conversationMenu {
+    grid-column: 3;
+  }
+  .chatShell .dock {
+    max-height: 47%;
+    padding-block: 4px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .chatShell .dock form.writingDesk {
+    padding-block: 5px;
+  }
+  .chatShell .writingDesk .writingSurface textarea:not(.composerMeasure) {
+    min-height: 1.65em;
+    max-height: min(3.1em, 12dvh);
+  }
+  .queueFrame .queue {
+    max-height: 10dvh;
+  }
+}

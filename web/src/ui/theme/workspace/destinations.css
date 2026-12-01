@@ -1,0 +1,79 @@
+.platformPage {
+  animation: fade var(--motion-reveal) both;
+}
+.areaLabel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--area-label-ink);
+}
+.platformRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 0;
+  border: none;
+}
+.areaLabel span {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--workspace-section-caption);
+}
+.platformPage > p {
+  color: var(--workspace-description);
+}
+.platformPage section {
+  margin-top: 42px;
+}
+.platformPage h2 {
+  font-size: 13px;
+  font-weight: 620;
+}
+.glyph {
+  width: 33px;
+  height: 33px;
+  background: var(--glyph-surface);
+  color: var(--glyph-ink);
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+}
+.platformRow strong {
+  font-weight: 560;
+}
+.platformRow small {
+  display: block;
+  font-size: 12px;
+  color: var(--destination-caption);
+}
+.end {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--destination-arrow);
+}
+@media (max-width: 820px) {
+  .end {
+    font-size: 11px;
+  }
+  .platformRow {
+    gap: 8px;
+  }
+}
+.hubrow {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  text-align: start;
+  padding: 16px 6px;
+  justify-content: start;
+  width: 100%;
+  border-radius: var(--radius-panel);
+  border: 0;
+}
+.hubrow > svg:first-child {
+  color: var(--destination-icon);
+}
+.hubrow > svg:last-child {
+  margin-inline-start: auto;
+}

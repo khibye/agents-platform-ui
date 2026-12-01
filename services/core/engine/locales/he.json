@@ -1,0 +1,46 @@
+{
+  "unresolved": "לפעולה זו נדרשת גישה למערכת אחרת.",
+  "which_book": "איזה ספר תרצה לבדוק?",
+  "stock": {
+    "other": "בסניף {branch} זמינים {quantity} עותקים של {title}.",
+    "one": "בסניף {branch} זמין עותק אחד של {title}.",
+    "zero": "בסניף {branch} אין עותקים זמינים של {title}."
+  },
+  "empty_catalog": "הקטלוג ריק.",
+  "quantity": "עותקים",
+  "reserve": "הזמנת {quantity} × {title}",
+  "branch": "סניף {branch}",
+  "approval_context": "{title} · {branch}",
+  "consequence": "הכמות הזמינה תרד לאחר האישור.",
+  "rejected": "ההזמנה של {quantity} × {title} בסניף {branch} עבור {account} נדחתה.",
+  "reserved": {
+    "one": "הוזמן עותק אחד של {title} בסניף {branch}.",
+    "other": "הוזמנו {quantity} עותקים של {title} בסניף {branch}."
+  },
+  "reviewing": "בודק את הבקשה.",
+  "checking_catalog": "בודק את קטלוג החנות.",
+  "stock_changed": "לא בוצעה הזמנה. בעת קבלת האישור בחנות כבר לא היו בסניף מספיק עותקים זמינים.",
+  "checking_after_decision": "בודק את המלאי העדכני לאחר ההחלטה על ההזמנה.",
+  "preparing_findings": "מכין את סיכום הממצאים ואת מקורות המידע.",
+  "applying_reservation": "מבצע את ההזמנה שאושרה.",
+  "stopping_reservation": "עוצר לאחר אימות ההזמנה שאושרה.",
+  "source_error": "חנות הספרים לא הצליחה להשלים את הפעולה. ניתן להמשיך כדי לאמת את מצבה.",
+  "run_error": "הפעולה לא הושלמה. ניתן להמשיך מנקודת העצירה.",
+  "clarify_quantity": "יש לשלוח שוב את בקשת ההזמנה ולציין מספר עותקים שלם בין 1 ל־{limit}.",
+  "insufficient_stock": "אין מספיק עותקים לביצוע ההזמנה.",
+  "lookup_edition": "ברשומת הקטלוג מופיע הספר {title} מאת {author}, במהדורת {edition}.",
+  "lookup_elsewhere": "זמינות בסניפים האחרים בעת הבדיקה: {branches}.",
+  "lookup_branch": {
+    "zero": "{branch}: אין עותקים",
+    "one": "{branch}: עותק אחד",
+    "other": "{branch}: {quantity} עותקים"
+  },
+  "lookup_unlisted": "בקטלוג לא מופיעה רשומת מלאי של {title} בסניף {branch}.",
+  "clarify_target": "יש לציין כותר אחד וסניף אחד להזמנה. אפשר לבדוק כותר אחר בהודעה נפרדת.",
+  "agent_thinking": "הבקשה שלך בטיפול.",
+  "agent_tool": "משתמש בכלי של חנות הספרים: {tool}.",
+  "model_key_missing": "יש להגדיר ZAI_API_KEY בקובץ services/core/.env ואז לבחור בהמשך.",
+  "model_access_denied": "הגישה ל־Z.ai נדחתה. יש לבדוק את ZAI_API_KEY, את כתובת השירות ואת הרשאת המודל בקובץ services/core/.env ואז לבחור בהמשך.",
+  "model_invalid_answer": "לא ניתן היה לאמת את התשובה הסופית. אפשר לשלוח הודעה חדשה בשיחה.",
+  "legacy_engine": "הבקשה הזו שייכת למנוע ההדגמה הקודם."
+}

@@ -1,0 +1,28 @@
+.chatShell .transcriptStage .jumpToLatest {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-round);
+  background: var(--jump-latest-surface);
+  color: var(--jump-latest-ink);
+  box-shadow: var(--jump-latest-shadow);
+  transition:
+    background var(--motion-fast),
+    box-shadow var(--motion-fast);
+}
+.chatShell .transcriptStage .jumpToLatest:is(:hover, :focus-visible) {
+  background: var(--jump-latest-hover-surface);
+  box-shadow: var(--jump-latest-hover-shadow);
+}
+@media (pointer: coarse) {
+  .chatShell .transcriptStage .jumpToLatest {
+    width: 44px;
+    height: 44px;
+  }
+}

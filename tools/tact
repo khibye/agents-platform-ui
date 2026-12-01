@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+task=${1:-start}
+[ "$#" -eq 0 ] || shift
+case "$task" in
+    setup) uv sync --project services --locked && exec npm --prefix web ci ;;
+    build|start|dev) exec npm --prefix web run "$task" -- "$@" ;;
+    test) exec npm --prefix web test ;;
+    test:services) exec services/.venv/bin/python -m pytest -c services/pyproject.toml --cov-config=services/pyproject.toml --cov=services --cov-report=term --cov-fail-under=80 services tests/unit "$@" ;;
+    verify:e2e) exec python3 tests/run-e2e.py "$@" ;;
+    verify:coverage) exec npm --prefix web run verify:frontend-coverage ;;
+    check:structure) exec python3 tools/check/structure.py ;;
+    *) echo "Unknown task: $task" >&2; exit 2 ;;
+esac

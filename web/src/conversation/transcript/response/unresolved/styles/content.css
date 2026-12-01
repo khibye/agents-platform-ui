@@ -1,0 +1,65 @@
+.readingHeader {
+  display: flex;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 28px 26px 20px;
+  background: linear-gradient(150deg, var(--surface-panel), var(--surface-canvas) 82%);
+}
+.readingHeader > div { margin-inline-end: auto; }
+.readingHeader:active, .readingMove:active { cursor: grabbing; }
+.readingHeader h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font: 465 clamp(25px, 3vw, 32px)/1.15 var(--font-editorial);
+}
+.readingHeader p {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.readingMove, .readingClose {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-round);
+  color: var(--text-secondary);
+}
+.readingMove { cursor: grab; border-color: transparent; }
+.unresolvedPoints {
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+  margin: 0;
+  padding: 0 26px 12px;
+  overflow-wrap: anywhere;
+}
+.unresolvedPoints:focus-visible {
+  outline: 2px solid var(--review-focus);
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+.unresolvedPoints > div {
+  padding-block: 17px;
+}
+.unresolvedPoints > div + div {
+  border-block-start: 1px solid color-mix(in srgb, var(--border-subtle) 45%, transparent);
+}
+.unresolvedPoints dt {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 580;
+  line-height: 1.45;
+}
+.unresolvedPoints dd {
+  margin: 5px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}

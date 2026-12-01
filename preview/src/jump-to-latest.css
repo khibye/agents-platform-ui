@@ -1,0 +1,10 @@
+.chatShell .transcriptStage .jumpToLatest {
+ position:absolute;z-index:1;left:50%;bottom:8px;transform:translateX(-50%);
+ display:grid;place-items:center;width:36px;height:36px;border-radius:50%;
+ background:#fffaf8;color:#62495d;box-shadow:0 3px 13px #4d324326,inset 0 0 0 1px #977d8e47;
+ transition:background .16s,box-shadow .16s;
+}
+.chatShell .transcriptStage .jumpToLatest:is(:hover,:focus-visible) {background:#f2e6ee;box-shadow:0 4px 16px #4d324335,inset 0 0 0 1px #977d8e66}
+html[data-theme=dark] .chatShell .jumpToLatest {background:#514953;color:#fff6fb;box-shadow:0 4px 12px #18151a66,inset 0 0 0 1px #baa1b465}
+html[data-theme=dark] .chatShell .jumpToLatest:is(:hover,:focus-visible) {background:#615363}
+@media(pointer:coarse){.chatShell .transcriptStage .jumpToLatest{width:44px;height:44px}}

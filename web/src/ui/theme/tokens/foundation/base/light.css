@@ -1,0 +1,20 @@
+:root {
+  --button-hover-surface: #e9e9e7;
+  --new-line: #d8d8d4;
+  --new-shadow: 0 2px 3px #00000008;
+  --new-hover-shadow: 0 3px 10px #00000010;
+  --kbd-ink: #7d7d80;
+
+  --document-surface: #faf6ef;
+  --header-ink: #78696e;
+  --breadcrumb-title: #51454b;
+  --new-surface: #fffefb;
+  --new-chat-border: #deddd6;
+  --new-ink: #363831;
+  --new-hover-surface: #efefe9;
+  --focus-ring: #697765;
+  --selection-surface: #dce2d7;
+  --selection-ink: #253224;
+  --rtl-chosen-shadow: inset -2px 0 #9b8393;
+  --page-scrollbar: #c9c0c4 transparent;
+}

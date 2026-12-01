@@ -1,0 +1,84 @@
+.agent small {
+  color: var(--agent-caption);
+  font-size: 12px;
+  font-weight: 450;
+}
+.question {
+  width: fit-content;
+  margin: 27px 0 24px auto;
+  line-height: 1.65;
+  padding: 12px 18px;
+  max-width: 80%;
+  margin-block: 32px;
+  background: var(--question-surface);
+  color: var(--question-ink);
+  margin-left: auto;
+  margin-right: 0;
+  border-radius: var(--radius-panel);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.agent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 610;
+}
+.agent span {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: var(--agent-badge-surface);
+  color: var(--agent-badge-ink);
+  border-radius: var(--radius-pill);
+}
+.answer {
+  font-size: 15px;
+  margin: 10px 0 8px;
+  line-height: 1.7;
+}
+@media (max-width: 820px) {
+  .question {
+    max-width: 94%;
+    margin-block: 22px;
+  }
+}
+.citation {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.citation a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-underline-offset: 4px;
+  font-size: 12px;
+  color: var(--text-accent);
+}
+.citation a:hover {
+  color: var(--citation-link-hover-ink);
+}
+.citation svg {
+  width: 13px;
+}
+.citation span {
+  font-size: 11px;
+  color: var(--citation-confidence);
+}
+.live {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  color: var(--live-ink);
+  font-size: 13px;
+}
+
+/* Adjacent source links need distinct touch targets in a multi-source section. */
+.citation:has(+ .citation) a,
+.citation + .citation a {
+  min-block-size: 24px;
+}

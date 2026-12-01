@@ -1,0 +1,12 @@
+:root {
+  --veil-surface: #19171f48;
+  --sheet-shadow: 0 25px 90px #15101c35;
+  --sheet-surface: #fffefa;
+  --context-panel-surface: #f6f0ee;
+  --context-panel-input-surface: #ede6e8;
+  --destructive-surface: #954b57;
+  --delete-icon-surface: #f3e5e7;
+  --delete-icon-ink: #905565;
+  --delete-confirm-resting-surface: #804856;
+  --delete-target-scrollbar: #99859785 transparent;
+}

@@ -1,0 +1,14 @@
+:root {
+  --font-interface: "Inter Variable", Inter, -apple-system, sans-serif;
+  --font-interface-system: "Inter Variable", system-ui;
+  --font-editorial: Fraunces, Georgia, serif;
+  --radius-pill: 100vmax;
+  --radius-panel: 24px;
+  --radius-round: 50%;
+  --motion-fast: 0.16s;
+  --motion-interaction: 0.18s;
+  --motion-reveal: 0.22s;
+  --icon-size: 17px;
+  --toolbar-height: 60px;
+  --toolbar-height-compact: 53px;
+}

@@ -1,0 +1,97 @@
+.runIcon {
+  width: 34px;
+  height: 34px;
+  color: var(--run-icon-ink);
+}
+.writingDesk .runIcon {
+  grid-area: run;
+}
+.writingDesk .writerHint {
+  grid-area: hint;
+  font-size: 11px;
+  color: var(--editor-hint);
+}
+.writingDesk .sendIcon {
+  grid-area: send;
+  background: var(--send-button-surface);
+  color: var(--approve-ink);
+  justify-self: end;
+  width: 35px;
+}
+.writingDesk .sendIcon:disabled {
+  background: var(--send-disabled-surface);
+  color: var(--send-disabled-ink);
+  opacity: 1;
+}
+.delivery {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  grid-area: send;
+  justify-self: end;
+}
+.composeTools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  grid-area: run;
+}
+.delivery .runIcon {
+  background: var(--send-button-surface);
+  color: var(--approval-confirm-ink);
+}
+.delivery .runIcon svg {
+  fill: currentColor;
+  width: 13px;
+  height: 13px;
+  stroke-width: 1.5;
+}
+.chatShell .delivery :is(.sendIcon, .runIcon) {
+  border: 0;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: var(--radius-round);
+  color: var(--send-ink);
+  background: var(--send-surface);
+  box-shadow: var(--send-shadow);
+  transition:
+    filter 0.15s,
+    transform 0.15s;
+}
+.delivery .sendIcon svg {
+  width: 16px;
+  stroke-width: 1.9;
+}
+.chatShell .delivery :is(.runIcon, .sendIcon) {
+  background:
+    var(--delivery-surface) padding-box,
+    var(--delivery-rim) border-box;
+  border: 1.5px solid transparent;
+  color: var(--delivery-ink);
+  box-shadow: var(--stop-shadow);
+  transition:
+    transform var(--motion-fast) ease,
+    box-shadow var(--motion-interaction) ease;
+}
+.chatShell .delivery button:hover:not(:disabled) {
+  filter: none;
+  transform: translateY(-1px);
+  box-shadow: var(--delivery-disabled-shadow);
+}
+.chatShell .delivery button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+.chatShell .delivery .runIcon svg {
+  fill: none;
+  stroke-width: 1.9;
+}
+.chatShell .delivery button:disabled {
+  background: transparent;
+  border: 1px solid var(--delivery-button-disabled-line);
+  color: var(--delivery-button-disabled-ink);
+  box-shadow: none;
+}

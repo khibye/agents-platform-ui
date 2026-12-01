@@ -1,0 +1,34 @@
+@media (forced-colors: active) {
+  .sheet,
+  .actionList,
+  .turnNav .turnPreview,
+  .shell .modeChoices button,
+  .chatShell .writingDesk,
+  .transcript .proposal {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .chatShell .writingDesk:focus-within,
+  .actionList [data-highlighted],
+  .shell .modeChoices button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  /* The rail draws its marks with backgrounds, which forced colors would erase. */
+  .turnNav .turnMarks button i,
+  .turnNav .turnMarks b {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .turnNav .turnMarks button.highlighted i {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .delivery button,
+  .buttons button {
+    border: 1px solid ButtonText;
+  }
+  .delivery button:disabled {
+    border-color: GrayText;
+  }
+}

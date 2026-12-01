@@ -1,0 +1,113 @@
+.historyItem {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  min-width: 0;
+  position: relative;
+  margin-block: 2px;
+  border-radius: 18px;
+  transition: background var(--motion-fast) ease;
+  background: transparent;
+}
+.historyItem .thread {
+  min-width: 0;
+  flex: 1;
+  width: 100%;
+  box-shadow: none;
+  background: transparent;
+  margin: 0;
+  padding: 10px 30px 10px 12px;
+  padding-inline: 12px 31px;
+  position: relative;
+}
+.historyItem .ico {
+  width: 26px;
+  height: 26px;
+  color: var(--thread-menu-ink);
+}
+.historyItem .ico svg {
+  width: 15px;
+}
+.sidebar .sideTitle > span:first-child {
+  margin-inline-end: auto;
+}
+.historyItem:is(:hover, :focus-within, .current) {
+  background: var(--thread-action-hover);
+}
+.shell .historyItem .thread.chosen {
+  width: 100%;
+  box-shadow: none;
+  background: transparent;
+  margin: 0;
+  padding: 10px 30px 10px 12px;
+  padding-inline: 12px 31px;
+}
+.historyItem > .ico {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition:
+    opacity 0.14s,
+    background 0.14s;
+}
+.historyItem:is(:hover, :focus-within, .current) > .ico,
+.historyItem > .ico[data-state="open"] {
+  opacity: 1;
+}
+@media (hover: none) {
+  .historyItem > .ico {
+    opacity: 1;
+  }
+}
+.sidebar .sideTitle.historyHeading {
+  min-height: 42px;
+  gap: 3px;
+  margin-inline: 2px;
+}
+.historyItem:is(:hover, :focus-within) {
+  background: transparent;
+}
+.historyItem::before {
+  content: "";
+  position: absolute;
+  inset: 1px 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-interaction);
+  background: var(--history-item-surface);
+  box-shadow: var(--history-item-shadow);
+}
+.historyItem:is(:hover, :focus-within)::before {
+  opacity: 1;
+}
+.historyItem.current {
+  background: var(--history-item-current-surface);
+}
+.shell .historyItem .thread:hover {
+  background: transparent;
+  transform: none;
+}
+.historyItem:is(:hover, :focus-within) .thread {
+  color: var(--thread-hover-ink);
+}
+.historyItem.current:hover::before {
+  background: var(--thread-selected-hover-surface);
+}
+.resumeRow .lastVisited {
+  margin-inline-start: auto;
+  color: var(--recent-chat-label);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.resumeRow .lastVisited + svg {
+  margin-inline-start: 0;
+}
+@media (max-width: 820px) {
+  .chatShell .sidebar {
+    inset-block-start: 59px;
+    height: calc(100dvh - 65px);
+  }
+}

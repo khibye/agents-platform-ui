@@ -1,0 +1,10 @@
+html[data-theme="dark"] {
+  --menu-trigger-ink: #e0c8d9;
+  --menu-trigger-active-ink: #fff0fa;
+  --menu-trigger-hover: rgba(235, 198, 225, 0.15);
+  --document-surface: #292329;
+  --toolbar-surface: #30272e;
+  --toolbar-ink: #f2eaf0;
+  --home-conversations-surface: #39303a;
+  --home-conversations-ink: #ede5eb;
+}

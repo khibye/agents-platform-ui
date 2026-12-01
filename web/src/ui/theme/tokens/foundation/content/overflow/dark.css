@@ -1,0 +1,3 @@
+html[data-theme="dark"] {
+  --editing-title-caret: #efd4e8;
+}

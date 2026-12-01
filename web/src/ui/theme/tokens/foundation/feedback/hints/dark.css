@@ -1,0 +1,5 @@
+html[data-theme="dark"] {
+  --app-hint-ink: #faf2fa;
+  --app-hint-surface: linear-gradient(125deg, #4a404e, #403c48);
+  --app-hint-shadow: 0 8px 28px #13101755, inset 0 0 0 1px #e5cfe329;
+}

@@ -1,0 +1,56 @@
+@import './queue/rows.css';
+@import './queue/controls.css';
+
+.queueFrame {
+  --queue-line: color-mix(in srgb, var(--border-subtle) 60%, transparent);
+  margin-block: 0 -20px;
+  margin-inline: clamp(10px, 2.25%, 20px);
+  padding: 8px 9px 23px;
+  border: 1px solid var(--queue-line);
+  border-radius: 22px 22px 0 0;
+  background: linear-gradient(155deg, var(--queue-frame-surface), var(--queue-surface));
+}
+.queueFrame ~ :is(.writingDesk, .pausedDesk) { position: relative; }
+.queueLabel,
+.queueHeading,
+.queuePaging {
+  display: flex;
+  align-items: center;
+}
+.queueLabel {
+  justify-content: space-between;
+  min-block-size: 24px;
+  padding-inline: 8px 3px;
+}
+.queueHeading {
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 560;
+}
+.queueHeading > svg {
+  inline-size: 14px;
+  block-size: 14px;
+}
+.queueCount {
+  display: grid;
+  place-items: center;
+  min-inline-size: 18px;
+  block-size: 16px;
+  padding-inline: 4px;
+  border-radius: var(--radius-pill);
+  color: var(--text-accent);
+  background: color-mix(in srgb, var(--text-accent) 8%, transparent);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.queue {
+  position: relative;
+  isolation: isolate;
+  max-block-size: min(21dvh, 180px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--queue-scrollbar);
+  padding: 2px;
+}

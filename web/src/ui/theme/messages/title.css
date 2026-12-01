@@ -1,0 +1,92 @@
+.agentpick button {
+  font-size: 11px;
+  font-weight: 550;
+  border: 0;
+  padding: 5px 11px;
+  background: var(--agent-badge-surface);
+  color: var(--agent-badge-ink);
+}
+.agentpick svg:last-child {
+  width: 12px;
+}
+.agentpick svg:first-child {
+  color: var(--agent-icon-ink);
+}
+.agentpick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.agentpick .ico {
+  background: none;
+}
+.chatShell .pinnedChatTitle h1 {
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.08em;
+  max-height: none;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    var(--mask-opaque) var(--title-left, 0px),
+    var(--mask-opaque) calc(100% - var(--title-right, 0px)),
+    transparent
+  );
+}
+.pinnedChatTitle h1::-webkit-scrollbar {
+  display: none;
+}
+.pinnedChatTitle h1[tabindex]:focus-visible {
+  outline: none;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+.pinnedChatTitle {
+  flex: none;
+  width: min(100% - 40px, 740px);
+  margin: 0 auto;
+  padding: 0 0 8px;
+}
+.pinnedChatTitle h1 {
+  font-size: clamp(21px, 2vw, 29px);
+  margin: 5px 0 0;
+  letter-spacing: -0.65px;
+  line-height: 1.2;
+  max-height: 3.6em;
+  overflow: auto;
+}
+.pinnedChatTitle .agentpick button {
+  padding-block: 3px;
+}
+.chatShell .pinnedChatTitle {
+  position: relative;
+  margin-bottom: 14px;
+  padding-bottom: 13px;
+}
+.pinnedChatTitle::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 1px;
+  background: var(--title-separator);
+}
+.pinnedChatTitle .agentIdentity {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--pinned-agent-ink);
+  background: var(--pinned-agent-surface);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 520;
+}
+.agentIdentity svg {
+  width: 15px;
+  height: 15px;
+}

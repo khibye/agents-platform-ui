@@ -1,0 +1,19 @@
+{
+  "newFolder": "New folder",
+  "newSubfolder": "New subfolder",
+  "name": "Folder name",
+  "options": "Folder options for {{name}}",
+  "rename": "Rename folder",
+  "moveFolder": "Move folder",
+  "moveChat": "Move to folder",
+  "destination": "Destination folder",
+  "move": "Move",
+  "unfiled": "Unfiled",
+  "topLevel": "Top level",
+  "noDestinations": "Create a folder in History to organize this conversation.",
+  "deleteFolder": "Delete folder",
+  "deleteHint": "Delete “{{name}}”? Its chats and subfolders will move up one level.",
+  "empty": "Empty folder",
+  "save": "Save",
+  "cancel": "Cancel"
+}

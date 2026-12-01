@@ -1,0 +1,21 @@
+[
+  {
+    "id": "bookstore", "name": "Bookstore", "icon": "books",
+    "names": {"en":"Bookstore","he":"חנות הספרים"},
+    "descriptions": {"en": "Catalog, inventory and reservations", "he": "קטלוג, מלאי והזמנות"},
+    "capabilities": ["chat", "approvals", "evidence"], "route": "/v1/chat/completions",
+    "required_scopes": ["workspace"]
+  },
+  {
+    "id": "mail", "name": "Mail", "icon": "mail",
+    "names": {"en":"Mail","he":"דואר"},
+    "descriptions": {"en": "Email search and correspondence", "he": "חיפוש דואר ותכתובות"},
+    "capabilities": [], "route": null, "required_scopes": ["workspace"]
+  },
+  {
+    "id": "analytics", "name": "Analytics", "icon": "analytics",
+    "names": {"en":"Analytics","he":"ניתוח נתונים"},
+    "descriptions": {"en": "Organizational reporting and analytics", "he": "דיווח וניתוח נתונים ארגוניים"},
+    "capabilities": [], "route": null, "required_scopes": ["workspace"]
+  }
+]

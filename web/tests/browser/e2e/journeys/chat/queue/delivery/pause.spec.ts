@@ -1,0 +1,30 @@
+import { expect, test } from "../../../../../../coverage/fixture";
+import { Workspace } from "../../../../support/workspace";
+
+test("paused follow-ups stay queued when the run finishes and dispatch once after reload and resume", async ({ page }) => {
+  const chat = new Workspace(page);
+  await chat.open();
+  await chat.newConversation();
+  const first = "Check Piranesi at West branch";
+  const followUp = "Check Piranesi at North branch";
+  await chat.send(first);
+  await expect(page.getByRole("button", { name: "Stop conversation" })).toBeVisible();
+  await chat.send(followUp);
+  const tray = page.locator(".queueFrame");
+  await tray.getByRole("button", { name: "Edit queued message" }).click();
+  await expect(chat.editor).toHaveValue(followUp);
+  await tray.getByRole("button", { name: "Pause queue" }).click();
+  const resume = tray.getByRole("button", { name: "Resume queue" });
+  await expect(resume).toBeVisible();
+  await expect(chat.primaryEvidence).toHaveAttribute("href", /\/west\/piranesi$/);
+  await expect(chat.questions).toHaveText([first]);
+  await chat.editor.press("Enter");
+  await expect(tray.getByRole("group")).toHaveText(followUp);
+  await page.reload();
+  await expect(resume).toBeEnabled();
+  await expect(tray.getByRole("group")).toHaveText(followUp);
+  await resume.click();
+  await expect(chat.primaryEvidence).toHaveAttribute("href", /\/north\/piranesi$/);
+  await expect(chat.questions).toHaveText([first, followUp]);
+  await expect(tray).toHaveCount(0);
+});

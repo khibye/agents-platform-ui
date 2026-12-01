@@ -1,0 +1,16 @@
+:root {
+  --surface-frame: #f4edea;
+  --surface-canvas: #fffcf8;
+  --surface-panel: #f4edef;
+  --surface-raised: #fffaf7;
+  --surface-hover: #f1e9ee;
+  --border-subtle: #d9ccd2;
+  --text-primary: #382e34;
+  --text-secondary: #73646d;
+  --text-muted: #796d76;
+  --text-accent: #745c72;
+  --text-link: #745b72;
+  --text-attention: #886249;
+
+  --mask-opaque: black;
+}

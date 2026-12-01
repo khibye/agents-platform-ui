@@ -1,0 +1,140 @@
+{
+  "destinations": {
+    "Agents": "ספריית סוכנים",
+    "Orchestration": "תזמור",
+    "Schedules": "תזמונים",
+    "Memory": "זיכרון",
+    "Approvals": "אישורים",
+    "Notifications": "התראות",
+    "Connections": "מערכות מחוברות",
+    "Reports": "דוחות",
+    "Preferences": "העדפות",
+    "Workspace": "סביבת עבודה",
+    "Single agent": "שיחות"
+  },
+  "screens": {
+    "Orchestration": {
+      "title": "תדריך יום שני",
+      "subtitle": "נתונים עדכניים והתכתבויות אחרונות בתדריך אחד.",
+      "section": "תוכנית המתזמר",
+      "rows": {
+        "performance": {
+          "title": "בדיקת הביצועים השבועיים",
+          "detail": "סוכן אנליטיקה · השוואה לשבוע שעבר",
+          "value": "1"
+        },
+        "correspondence": {
+          "title": "איתור התכתבויות רלוונטיות",
+          "detail": "סוכן דואר · איסוף הקשר",
+          "value": "2"
+        },
+        "briefing": {
+          "title": "הכנת התדריך",
+          "detail": "מתזמר · הצלבת ממצאים וצירוף מקורות",
+          "value": "3"
+        }
+      },
+      "label": "תדריך יום שני"
+    },
+    "Schedules": {
+      "title": "תזמונים",
+      "subtitle": "פעולות חוזרות בסביבת העבודה.",
+      "section": "בקרוב · שעון ירושלים",
+      "rows": {
+        "briefing": {
+          "title": "תדריך יום שני",
+          "detail": "תזמור · בכל יום שני",
+          "value": "09:00"
+        },
+        "digest": {
+          "title": "תקציר דואר",
+          "detail": "סוכן דואר · ימי חול",
+          "value": "16:30"
+        }
+      },
+      "label": "תזמונים"
+    },
+    "Memory": {
+      "title": "זיכרון",
+      "subtitle": "הקשר זמין לשימוש בשיחות שונות.",
+      "section": "הקשר שמור",
+      "rows": {
+        "pickup": {
+          "title": "איסוף מהסניף המרכזי",
+          "detail": "סוכן חנות הספרים",
+          "value": "לסוכן בלבד"
+        },
+        "timezone": {
+          "title": "שימוש בשעון ירושלים לפגישות",
+          "detail": "העדפת תזמון",
+          "value": "סביבת עבודה"
+        }
+      },
+      "label": "זיכרון"
+    },
+    "Preferences": {
+      "title": "העדפות",
+      "subtitle": "ההגדרות האישיות שלך.",
+      "section": "תצוגה וחשבון",
+      "rows": {
+        "language": {
+          "title": "שפת הממשק",
+          "detail": "בחירת שפה בסרגל העליון",
+          "value": "עברית"
+        },
+        "appearance": {
+          "title": "מראה",
+          "detail": "בחירת ערכת נושא בסרגל העליון",
+          "value": "בהיר"
+        },
+        "account": {
+          "title": "כניסה ארגונית",
+          "detail": "הזדהות אחודה",
+          "value": ""
+        }
+      },
+      "label": "העדפות"
+    }
+  },
+  "home": {
+    "single": "סוכן יחיד",
+    "singleDetail": "בחירת מומחה למערכת אחת",
+    "orchestrationDetail": "תיאום עבודה בין מערכות",
+    "recent": "שיחות אחרונות",
+    "search": "חיפוש שיחות",
+    "empty": "השיחות שלך יופיעו כאן.",
+    "noMatch": "אין שיחות תואמות",
+    "tools": "כלי סביבת העבודה",
+    "manage": "ניהול סביבת העבודה",
+    "chooserSingle": "בחירת סוכן למערכת אחת.",
+    "chooserMany": "עבודה משותפת בין סוכנים ומערכות.",
+    "closeSearch": "סגירת חיפוש השיחות"
+  },
+  "status": {
+    "preview": "תצוגה מקדימה",
+    "noApprovals": "אין בקשות ממתינות.",
+    "noNotifications": "אין התראות חדשות.",
+    "connected": "{{name}} · מחובר",
+    "signIn": "כניסה ארגונית",
+    "light": "בהיר",
+    "dark": "כהה",
+    "language": "עברית"
+  },
+  "report": {
+    "caption": "עותקים זמינים לפי סניף · דוח לדוגמה",
+    "central": "מרכז",
+    "north": "צפון",
+    "west": "מערב"
+  },
+  "reader": {
+    "jump": "מעבר להודעה האחרונה",
+    "label": "ניווט בין הודעות",
+    "number": "הודעה {{number}}",
+    "position": "הודעה {{number}} / {{total}}",
+    "bookmark": "הוספת סימנייה",
+    "removeBookmark": "הסרת סימנייה",
+    "unresolved": "נדרשת מערכת אחרת.",
+    "earlier": "הודעות קודמות",
+    "later": "הודעות נוספות"
+  }
+}

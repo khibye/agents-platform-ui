@@ -1,0 +1,42 @@
+.actionList {
+  z-index: 20;
+  min-width: 180px;
+  padding: 5px;
+  border-radius: 16px;
+  background: var(--surface-raised);
+  box-shadow: var(--action-list-shadow);
+  font-size: 13px;
+}
+.actionList [role="menuitem"] {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 8px 11px;
+  border-radius: 11px;
+  outline: 0;
+  cursor: pointer;
+}
+.actionList [data-highlighted] {
+  background: var(--surface-hover);
+}
+.actionList [data-disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+.actionList [role="menuitem"]:nth-last-child(2) {
+  margin-top: 6px;
+}
+html .chatShell :is(.historyItem, .agentpick) button.conversationMenu.ico {
+  color: var(--menu-trigger-ink);
+  background: transparent;
+}
+html
+  .chatShell
+  :is(.historyItem, .agentpick)
+  button.conversationMenu.ico:is(:hover, :focus-visible, [data-state="open"]) {
+  color: var(--menu-trigger-active-ink);
+  background: var(--menu-trigger-hover);
+}
+.chatShell button.conversationMenu.ico > svg {
+  color: inherit;
+}

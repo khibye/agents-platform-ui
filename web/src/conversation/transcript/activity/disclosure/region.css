@@ -1,0 +1,14 @@
+.activityDisclosure {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--motion-reveal) cubic-bezier(0.33, 0, 0.2, 1);
+}
+
+.activityDisclosure[data-phase='open'] {
+  grid-template-rows: 1fr;
+}
+
+.activityClip {
+  min-block-size: 0;
+  overflow: hidden;
+}

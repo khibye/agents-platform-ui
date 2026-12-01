@@ -1,0 +1,57 @@
+:root {
+  --page-rail-width: 66px;
+}
+.globalbar:has(+ .workspaceRail) {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+}
+.workspaceRail {
+  position: fixed;
+  z-index: 4;
+  top: var(--toolbar-height);
+  bottom: 0;
+  left: 0;
+  width: var(--page-rail-width);
+  padding: 18px 6px 18px 8px;
+  background: var(--surface-frame);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-subtle) transparent;
+}
+.workspaceRail ~ .shell {
+  margin-left: var(--page-rail-width);
+}
+.railDestinations,
+.railGroup {
+  display: grid;
+  justify-items: center;
+}
+.railDestinations {
+  gap: 20px;
+}
+.railGroup {
+  gap: 4px;
+}
+.railLabel,
+.globalbar .railLauncher {
+  display: none;
+}
+.skipToContent {
+  position: fixed;
+  z-index: 9;
+  top: 6px;
+  left: 8px;
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  transform: translateY(calc(-100% - 12px));
+}
+.skipToContent:focus {
+  transform: none;
+}
+#workspace-content:focus {
+  outline: none;
+}

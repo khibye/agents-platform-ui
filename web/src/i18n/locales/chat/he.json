@@ -1,0 +1,128 @@
+{
+  "thread": {
+    "details": "פרטי השיחה",
+    "loading": "פותח את השיחה…",
+    "unavailable": "השיחה אינה זמינה",
+    "new": "שיחה חדשה",
+    "messages": "הודעות השיחה",
+    "options": "אפשרויות שיחה",
+    "optionsFor": "אפשרויות שיחה · {{title}}"
+  },
+  "history": {
+    "title": "היסטוריה",
+    "search": "חיפוש שיחות",
+    "noMatches": "אין שיחות תואמות",
+    "archived": "ארכיון",
+    "archivedTitle": "שיחות בארכיון",
+    "restore": "שחזור שיחה · {{title}}",
+    "noArchived": "אין שיחות בארכיון."
+  },
+  "actions": {
+    "rename": "שינוי שם",
+    "share": "שיתוף שיחה · תצוגה מקדימה",
+    "export": "ייצוא שיחה · תצוגה מקדימה",
+    "archive": "העברה לארכיון",
+    "delete": "מחיקת שיחה"
+  },
+  "delete": {
+    "title": "למחוק את השיחה?",
+    "explanation": "השיחה וההודעות שלה יימחקו לצמיתות."
+  },
+  "approval": {
+    "required": "נדרש אישור",
+    "approve": "אישור",
+    "approved": "פעולת הכלי אושרה",
+    "reject": "דחייה",
+    "savedReview": "החלטה שמורה · המיקום ברצף אינו ידוע",
+    "rejectedShort": "פעולה נדחתה",
+    "rejected": "פעולת הכלי נדחתה",
+    "confirmDecisions": "אישור ההחלטות",
+    "decrease": "הפחתת {{field}}",
+    "increase": "הגדלת {{field}}",
+    "arguments": "פרטי הפעולה",
+    "requestedFor": "עבור {{name}}",
+    "yes": "כן",
+    "no": "לא",
+    "invalidJson": "יש להזין JSON תקין.",
+    "viewDetails": "הצגת פרטים",
+    "viewAllArguments": "הצגת כל {{count}} הפרטים",
+    "arrayItems_one": "פריט אחד",
+    "arrayItems_two": "שני פריטים",
+    "arrayItems_other": "{{count}} פריטים",
+    "objectFields_one": "שדה אחד",
+    "objectFields_two": "שני שדות",
+    "objectFields_other": "{{count}} שדות",
+    "requiredValue": "זהו שדה חובה.",
+    "invalidValue": "יש לבדוק את הערך.",
+    "formatJson": "עיצוב",
+    "findJson": "חיפוש ב־JSON",
+    "loadingEditor": "פותח את העורך…",
+    "noEditableFields": "לפעולה זו אין פרטים שניתן לערוך."
+  },
+  "composer": {
+    "pendingReview": "לאחר בדיקת הפעולה שלמעלה אפשר להמשיך לשלוח הודעות.",
+    "region": "כתיבת הודעה",
+    "tools": "כלי הודעה",
+    "attach": "צירוף קובץ · תצוגה מקדימה",
+    "voice": "קלט קולי · תצוגה מקדימה",
+    "send": "שליחה",
+    "messageAgent": "הודעה ל{{name}}",
+    "messagePlaceholder": "הודעה ל{{name}}…"
+  },
+  "run": {
+    "activity": "פעילות הסוכן",
+    "stop": "עצירת שיחה",
+    "stopping": "עוצר את השיחה…",
+    "continue": "המשך שיחה",
+    "steerAndContinue": "הכוונה והמשך",
+    "liveActivity": "פעילות הסוכן · {{message}}",
+    "working": "אני על זה",
+    "completed": "התשובה מוכנה",
+    "stopped": "השיחה נעצרה"
+  },
+  "queue": {
+    "pause": "השהיית התור",
+    "resume": "המשך שליחת ההודעות בתור",
+    "paused": "התור מושהה",
+    "label": "ההודעות הבאות",
+    "resumeEdit": "המשך עריכה",
+    "cancelEdit": "ביטול עריכה",
+    "steer": "הכוונה כעת",
+    "edit": "עריכת הודעה בתור",
+    "editPlaceholder": "עריכת הודעה בתור…",
+    "editing": "עריכת הודעה בתור",
+    "followUp": "הוספה לתור",
+    "followUpPlaceholder": "הוספת הודעה לתור…",
+    "editConflict": "העריכה בתור השתנתה במקום אחר. הטיוטה הקודמת שוחזרה.",
+    "count_one": "הודעה אחת בתור",
+    "count_other": "{{count, number}} הודעות בתור",
+    "count_two": "שתי הודעות בתור",
+    "reorderLabel": "שינוי מיקום ההודעה ה־{{position, number}} בתור",
+    "reorderHelp": "אפשר לגרור כדי לשנות את הסדר, או לבחור בידית ואז בידית היעד. ניתן להזיז עם החצים, לאשר ברווח או ב־Enter ולבטל ב־Escape.",
+    "reorderPosition": "מקום {{position, number}} מתוך {{total, number}}."
+  },
+  "response": {
+    "confidence": "רמת ביטחון {{value}}",
+    "itemsInReply_one": "פריט אחד בתשובה זו",
+    "itemsInReply_two": "שני פריטים בתשובה זו",
+    "itemsInReply_other": "{{count, number}} פריטים בתשובה זו",
+    "movePanel": "הזזת החלונית",
+    "movePanelHelp": "הזזת החלונית. אפשר לגרור את הכותרת, ללחוץ למעבר לצד השני או להשתמש בחצים. מקש Home מחזיר למיקום המקורי.",
+    "unresolvedCount": "נדרש טיפול נוסף ({{count, number}})",
+    "unresolved": "נדרש טיפול נוסף"
+  },
+  "activity": {
+    "tools": {
+      "search_books": "חיפוש בקטלוג הספרים",
+      "get_book": "בדיקת פרטי הספר",
+      "get_inventory": "בדיקת מלאי בסניף",
+      "reserve_book": "בקשת הזמנה",
+      "get_reservation": "בדיקת פרטי ההזמנה",
+      "book_evidence": "קבלת קישור לרשומת הקטלוג",
+      "inventory_evidence": "קבלת קישור לרשומת המלאי",
+      "reservation_evidence": "קבלת קישור לרשומת ההזמנה"
+    },
+    "calls_one": "קריאה אחת",
+    "calls_other": "{{count, number}} קריאות"
+  }
+}

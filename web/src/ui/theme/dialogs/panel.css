@@ -1,0 +1,161 @@
+.option small {
+  display: block;
+  font-size: 11px;
+  color: var(--receipt-small-ink);
+}
+.sheet .approve {
+  font-weight: 540;
+  color: var(--approval-confirm-ink);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  background: var(--approval-confirm-surface);
+}
+.veil {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  background: var(--veil-surface);
+  backdrop-filter: blur(4px);
+  animation: fade var(--motion-interaction) both;
+}
+.sheet {
+  position: fixed;
+  z-index: 10;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 24px;
+  width: min(410px, 92vw);
+  max-block-size: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  box-shadow: var(--sheet-shadow);
+  animation: arrive var(--motion-reveal) both;
+  background: var(--sheet-surface);
+  border-radius: var(--radius-panel);
+  border: 0;
+}
+.option {
+  display: flex;
+  justify-content: start;
+  width: 100%;
+  padding: 11px;
+  text-align: start;
+  border-radius: var(--radius-panel);
+}
+.sheet input {
+  width: 100%;
+  padding: 9px;
+  margin: 6px 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+.sheet[data-state="closed"],
+.veil[data-state="closed"] {
+  animation: fade 0.13s reverse both;
+}
+.option:hover {
+  background: var(--new-hover-surface);
+}
+.sheet input:focus-visible {
+  outline-offset: 0;
+  outline-width: 1px;
+  border-color: var(--focus-ring);
+}
+.sheet .option:focus-visible {
+  outline-offset: -2px;
+}
+.sheet:focus,
+.sheet .panelTitle [tabindex='-1']:focus {
+  outline: none;
+}
+.sheet .approve:hover {
+  background: var(--approval-confirm-hover-surface);
+}
+.destinations button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 14px 8px;
+  border-radius: var(--radius-panel);
+}
+.destinations strong {
+  font-weight: 560;
+}
+.destinations small {
+  display: block;
+  font-size: 12px;
+  color: var(--destination-caption);
+}
+.destinations button > svg:last-child {
+  margin-left: auto;
+  width: 14px;
+}
+.sheet button {
+  border-radius: var(--radius-pill);
+}
+.contextPanel {
+  max-width: 570px;
+  margin: 16px 0 24px;
+  padding: 14px 20px;
+  background: var(--context-panel-surface);
+  border-radius: var(--radius-panel);
+}
+.panelPage .contextPanel {
+  margin: 0 auto;
+  background: none;
+}
+.panelTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.panelTitle h2,
+.shell .work .panelPage .panelTitle h1 {
+  color: inherit;
+  letter-spacing: normal;
+  font: 460 25px var(--font-editorial);
+  margin: 0 0 10px;
+}
+.panelTitle .ico {
+  flex: none;
+}
+.contextPanel input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--context-panel-input-surface);
+  font: inherit;
+}
+.panelPage {
+  overflow: auto;
+}
+.contextPanel .option {
+  min-height: 38px;
+}
+@media (max-width: 600px) {
+  .contextPanel {
+    padding: 10px;
+  }
+}
+.taskDialog .contextPanel {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+.taskDialog:focus {
+  outline: none;
+}
+
+.option > span {
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}

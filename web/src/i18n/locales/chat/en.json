@@ -1,0 +1,124 @@
+{
+  "thread": {
+    "details": "Conversation details",
+    "loading": "Opening conversation…",
+    "unavailable": "Conversation unavailable",
+    "new": "New conversation",
+    "messages": "Conversation messages",
+    "options": "Conversation options",
+    "optionsFor": "Conversation options · {{title}}"
+  },
+  "history": {
+    "title": "History",
+    "search": "Search conversations",
+    "noMatches": "No matching conversations",
+    "archived": "Archived",
+    "archivedTitle": "Archived conversations",
+    "restore": "Restore conversation · {{title}}",
+    "noArchived": "No archived conversations."
+  },
+  "actions": {
+    "rename": "Rename conversation",
+    "share": "Share conversation · preview",
+    "export": "Export transcript · preview",
+    "archive": "Archive conversation",
+    "delete": "Delete conversation"
+  },
+  "delete": {
+    "title": "Delete conversation?",
+    "explanation": "This permanently removes the conversation and its messages."
+  },
+  "approval": {
+    "required": "Approval required",
+    "approve": "Approve",
+    "approved": "Tool action approved",
+    "reject": "Reject",
+    "savedReview": "Saved review · timing unavailable",
+    "rejectedShort": "Action rejected",
+    "rejected": "Tool action rejected",
+    "confirmDecisions": "Confirm decisions",
+    "decrease": "Decrease {{field}}",
+    "increase": "Increase {{field}}",
+    "arguments": "Action arguments",
+    "requestedFor": "For {{name}}",
+    "yes": "Yes",
+    "no": "No",
+    "invalidJson": "Enter valid JSON.",
+    "viewDetails": "View details",
+    "viewAllArguments": "View all {{count}} arguments",
+    "arrayItems_one": "{{count}} item",
+    "arrayItems_other": "{{count}} items",
+    "objectFields_one": "{{count}} field",
+    "objectFields_other": "{{count}} fields",
+    "requiredValue": "This field is required.",
+    "invalidValue": "Check this value.",
+    "formatJson": "Format",
+    "findJson": "Find in JSON",
+    "loadingEditor": "Opening editor…",
+    "noEditableFields": "This action has no editable details."
+  },
+  "composer": {
+    "pendingReview": "Review the action above to continue messaging.",
+    "region": "Message composer",
+    "tools": "Message tools",
+    "attach": "Attach file · preview",
+    "voice": "Voice input · preview",
+    "send": "Send",
+    "messageAgent": "Message {{name}}",
+    "messagePlaceholder": "Message {{name}}…"
+  },
+  "run": {
+    "activity": "Run activity",
+    "stop": "Stop conversation",
+    "stopping": "Stopping conversation…",
+    "continue": "Continue conversation",
+    "steerAndContinue": "Steer and continue",
+    "liveActivity": "Run activity · {{message}}",
+    "working": "I’m on it",
+    "completed": "Response ready",
+    "stopped": "Conversation stopped"
+  },
+  "queue": {
+    "pause": "Pause queue",
+    "resume": "Resume queue",
+    "paused": "Queue paused",
+    "label": "Up next",
+    "resumeEdit": "Resume edit",
+    "cancelEdit": "Cancel edit",
+    "steer": "Steer now",
+    "edit": "Edit queued message",
+    "editPlaceholder": "Edit queued message…",
+    "editing": "Editing queued message",
+    "followUp": "Queue a follow-up",
+    "followUpPlaceholder": "Queue a follow-up…",
+    "editConflict": "This queued edit changed elsewhere. Your previous draft has been restored.",
+    "count_one": "{{count, number}} queued message",
+    "count_other": "{{count, number}} queued messages",
+    "reorderLabel": "Reorder queued message {{position, number}}",
+    "reorderHelp": "Drag to reorder, or select this grip and then a destination grip. Use arrow keys to move, Space or Enter to place, and Escape to cancel.",
+    "reorderPosition": "Position {{position, number}} of {{total, number}}."
+  },
+  "response": {
+    "confidence": "{{value}} confidence",
+    "itemsInReply_one": "One item in this response",
+    "itemsInReply_other": "{{count, number}} items in this response",
+    "movePanel": "Move panel",
+    "movePanelHelp": "Move panel. Drag the header, click to switch sides, or use arrow keys. Home resets its position.",
+    "unresolvedCount": "Unresolved ({{count, number}})",
+    "unresolved": "Unresolved"
+  },
+  "activity": {
+    "tools": {
+      "search_books": "Search the book catalog",
+      "get_book": "Look up book details",
+      "get_inventory": "Check branch inventory",
+      "reserve_book": "Request a reservation",
+      "get_reservation": "Look up a reservation",
+      "book_evidence": "Get the catalog source link",
+      "inventory_evidence": "Get the stock record link",
+      "reservation_evidence": "Get the reservation source link"
+    },
+    "calls_one": "One call",
+    "calls_other": "{{count, number}} calls"
+  }
+}

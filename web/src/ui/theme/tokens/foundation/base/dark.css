@@ -1,0 +1,5 @@
+html[data-theme="dark"] {
+  --button-hover-surface: #51414e;
+  --button-hover-ink: #fff;
+  --page-scrollbar: #616166 transparent;
+}

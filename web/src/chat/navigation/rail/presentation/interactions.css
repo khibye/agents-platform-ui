@@ -1,0 +1,43 @@
+@media (pointer: coarse) {
+  .turnMeta button {
+    min-width: 32px;
+    min-height: 32px;
+  }
+}
+.chatShell .turnPreview .turnPrompt:is(:hover, :active, :focus) {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  padding: 7px 0 2px;
+}
+.turnNav .turnPrompt:is(:hover, :focus-visible) svg {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+.turnNav .turnMeta button:hover {
+  background: var(--turn-control-hover);
+  color: var(--turn-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .turnNav .turnPrompt svg {
+    transform: none !important;
+    transition: none;
+  }
+}
+.turnPreview .turnPrompt:is(:hover, :focus-visible) .listTitle {
+  color: var(--turn-accent, var(--turn-preview-link-hover));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .turnPrompt:is(:hover, :focus-visible) .listTitle[data-overflow] {
+    animation: revealTitleFade 1ms calc(0.45s + var(--travel-time)) step-end
+      forwards;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .turnPrompt:is(:hover, :focus-visible) .listTitle[data-overflow] > span {
+    animation: revealTitleEnd var(--travel-time) 0.45s linear forwards;
+  }
+}

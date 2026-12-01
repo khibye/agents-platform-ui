@@ -1,0 +1,95 @@
+.proposal .inlineQty { display: grid; gap: 20px; width: 100%; }
+.approvalFields { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.approvalField { display: grid; align-content: start; gap: 7px; min-width: 0; }
+.approvalField > span, .approvalField > label {
+  font-size: 11px;
+  color: var(--review-muted);
+}
+.proposal input, .proposal select, .proposal textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 10px 12px;
+  color: var(--text-primary);
+  background: var(--review-field);
+  border: 1px solid var(--review-field-line);
+  border-radius: 13px;
+  font: inherit;
+  font-size: 13px;
+  box-shadow: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.proposal :is(input,select,textarea):focus {
+  outline: none;
+  border-color: var(--review-focus);
+  box-shadow: 0 0 0 3px var(--review-focus-halo);
+}
+.proposal .actionArguments {
+  resize: vertical;
+  max-height: 220px;
+  font-family: ui-monospace, monospace;
+  line-height: 1.65;
+  scrollbar-width: thin;
+  scrollbar-color: var(--review-field-line) transparent;
+}
+.proposal input[type="checkbox"] { width: 18px; min-height: 18px; accent-color: var(--review-primary); }
+.proposal .stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px;
+  border-radius: 13px;
+  color: var(--text-primary);
+  background: var(--review-field);
+  box-shadow: inset 0 0 0 1px var(--review-field-line);
+}
+.proposal .stepper button { width: 36px; min-height: 36px; padding: 0; font-size: 18px; }
+.proposal .stepper output { min-width: 26px; text-align: center; font-variant-numeric: tabular-nums; font-size: 13px; }
+.proposal .stepper button:disabled { opacity: .35; }
+@media (max-width: 580px) {
+  .approvalFields { grid-template-columns: minmax(0,1fr); }
+}
+.approvalField:has(textarea) { grid-column: 1 / -1; }
+.proposal input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
+.proposal input::-webkit-inner-spin-button, .proposal input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.approvalNested { max-width: 100%; font-weight: 400; }
+.approvalNested summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--text-accent);
+  font-size: 12px;
+}
+.approvalNested pre {
+  padding: 12px;
+  border-radius: 13px;
+  background: var(--review-field);
+  font-size: 12px;
+  line-height: 1.7;
+  max-height: 180px;
+  overflow: auto;
+  scrollbar-width: thin;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.approvalFields {
+  max-block-size: min(320px, 34dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--review-field-line) transparent;
+  padding: 4px;
+  margin: -4px;
+}
+.approvalField:has(.approvalCode) { grid-column: 1 / -1; }
+.approvalMore { margin-top: 14px; }
+.approvalMore > summary {
+  width: fit-content;
+  padding: 5px 0;
+  color: var(--text-accent);
+  font-size: 12px;
+  cursor: pointer;
+}
+.approvalMore > .approvalFacts { max-block-size: 280px; overflow: auto; scrollbar-width: thin; }

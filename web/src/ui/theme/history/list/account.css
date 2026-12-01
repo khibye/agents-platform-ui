@@ -1,0 +1,85 @@
+.sidefoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  justify-content: start;
+  text-align: start;
+  padding: 10px 3px;
+  color: var(--account-name);
+  font-size: 13px;
+  margin-top: auto;
+}
+.initial {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-size: 11px;
+  background: var(--avatar-surface);
+  color: var(--sidebar-selected-ink);
+  border-radius: var(--radius-pill);
+}
+.sidefoot small {
+  display: block;
+  color: var(--account-description);
+  font-size: 12px;
+}
+.sidebar .sidefoot {
+  text-align: start;
+  flex-shrink: 0;
+}
+.sidebar button.sidefoot {
+  position: relative;
+  isolation: isolate;
+  padding-inline: 6px 12px;
+}
+.sidebar button.sidefoot:is(:hover, :focus-visible) {
+  background: transparent;
+}
+.sidefoot::before {
+  content: "";
+  position: absolute;
+  inset: 2px 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  background: var(--account-surface);
+  transition: opacity var(--motion-interaction) ease-out;
+}
+.sidefoot:is(:hover, :focus-visible)::before {
+  opacity: 1;
+}
+.sidefoot .initial {
+  transition:
+    box-shadow var(--motion-interaction) ease-out,
+    color var(--motion-interaction);
+}
+.sidefoot:is(:hover, :focus-visible) .initial {
+  box-shadow: var(--avatar-hover-shadow);
+}
+.sidefoot .accountChevron {
+  margin-inline-start: auto;
+  width: 15px;
+  opacity: 0.45;
+  transition:
+    opacity var(--motion-fast),
+    transform var(--motion-interaction) ease-out;
+}
+.sidefoot:is(:hover, :focus-visible) .accountChevron {
+  opacity: 1;
+  transform: translateX(3px);
+}
+[dir="rtl"] .sidefoot .accountChevron {
+  rotate: 180deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidefoot .accountChevron {
+    transform: none !important;
+    transition: none;
+  }
+  .sidefoot::before,
+  .sidefoot .initial {
+    transition: none;
+  }
+}

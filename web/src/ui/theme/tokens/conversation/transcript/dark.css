@@ -1,0 +1,40 @@
+html[data-theme="dark"] {
+  --pinned-agent-ink: #dfcfdd;
+  --pinned-agent-surface: #403640;
+  --transcript-question-surface: #514552;
+  --receipt-icon: #b2c9b8;
+  --evidence-link-underline: #a58daf;
+  --transcript-proposal-surface: linear-gradient(115deg, #443c35, #39363a);
+  --evidence-link-hover-ink: #e4d3ed;
+}
+
+html[data-theme="dark"] {
+  --review-surface: linear-gradient(135deg, #3c343e, #352f39);
+  --review-shadow: inset 0 0 0 1px #d0a7c51f, 0 6px 22px #14101a1c;
+  --review-muted: #c5b3c1;
+  --review-hover: #534352;
+  --review-primary: #745970;
+  --review-primary-hover: #785c74;
+  --review-primary-ink: #fff9fc;
+  --review-button-shadow: 0 2px 5px #16111b24, inset 0 1px 0 #ffffff1c;
+  --review-field: #302b34;
+  --review-field-line: #64505f;
+  --review-focus: #ba94b0;
+  --review-focus-halo: #b996b31f;
+}
+html[data-theme="dark"] {
+  --review-code-surface: #2d2834;
+  --review-code-toolbar: #403547;
+  --review-code-gutter: #9b87a4;
+  --review-code-active: #59415c50;
+  --review-code-selection: #7a598c70;
+  --review-code-key: #d9a6d4;
+  --review-code-string: #a7d0bd;
+  --review-code-number: #e4be8f;
+  --review-code-literal: #c7b0ef;
+  --review-code-punctuation: #b1a0b7;
+}
+
+html[data-theme="dark"] {
+  --review-code-toolbar-ink: #d0bdcf;
+}

@@ -1,0 +1,35 @@
+.queueRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 6px;
+  padding: 2px 4px;
+  position: relative;
+  color: var(--text-primary);
+  border-radius: 13px;
+  transition: background var(--motion-fast) ease;
+}
+.queueMessage {
+  align-self: center;
+  min-inline-size: 0;
+  padding-block: 3px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: start;
+  font-size: 13px;
+  line-height: 1.55;
+}
+@media (hover: hover) {
+  .queueRow:is(:hover, :focus-within) {
+    background: color-mix(in srgb, var(--text-accent) 6%, transparent);
+  }
+}
+.queueRow[data-lifted] {
+  z-index: 1;
+  background: var(--queue-frame-surface);
+  box-shadow: 0 3px 9px color-mix(in srgb, var(--text-primary) 12%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--text-accent) 23%, transparent);
+}
+@media (forced-colors: active) {
+  .queueRow[data-lifted] { outline: 1px solid Highlight; }
+}

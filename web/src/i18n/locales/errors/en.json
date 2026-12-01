@@ -1,0 +1,14 @@
+{
+  "service": {
+    "unauthorized": "Your sign-in has expired.",
+    "denied": "Access was denied.",
+    "missing": "The item is no longer available.",
+    "folderConflict": "Folders changed, or the destination already has a folder with this name. Check the folder list and try again.",
+    "conflict": "This conversation changed. Review its latest state.",
+    "rateLimited": "Too many requests. Try again shortly.",
+    "unavailable": "The service could not complete this request.",
+    "connection": "Unable to connect to the workspace.",
+    "invalidResponse": "The service returned an unexpected response.",
+    "invalidRequest": "The service could not accept this request."
+  }
+}

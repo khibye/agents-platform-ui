@@ -1,0 +1,43 @@
+{
+  "actions": {
+    "cancel": "ביטול",
+    "close": "סגירה",
+    "dismiss": "סגירה",
+    "edit": "עריכה",
+    "remove": "הסרה",
+    "save": "שמירה",
+    "retry": "נסו שוב"
+  },
+  "account": {
+    "organization": "חשבון ארגוני",
+    "signIn": "כניסה ארגונית",
+    "signOut": "יציאה מהחשבון"
+  },
+  "navigation": {
+    "skip": "דילוג לתוכן",
+    "pages": "דפים",
+    "main": "ניווט ראשי",
+    "workspace": "סביבת עבודה",
+    "preferences": "העדפות",
+    "singleAgent": "סוכן יחיד",
+    "conversations": "שיחות",
+    "appearance": "שינוי מראה",
+    "changeLanguage": "Switch to English",
+    "openSidebar": "פתיחת סרגל הצד",
+    "collapseSidebar": "סגירת סרגל הצד"
+  },
+  "boot": {
+    "loadingWorkspace": "פותח את סביבת העבודה…",
+    "connecting": "מתבצעת התחברות לארגון…",
+    "failed": "לא ניתן לפתוח את סביבת העבודה.",
+    "signedOut": "יצאת מהחשבון.",
+    "signIn": "כניסה באמצעות הארגון"
+  },
+  "agents": {
+    "directory": "ספריית סוכנים",
+    "unavailable": "לא זמין"
+  },
+  "brand": {
+    "name": "Tact"
+  }
+}

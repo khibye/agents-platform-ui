@@ -1,0 +1,98 @@
+.live button {
+  margin-inline-start: auto;
+  padding: 6px;
+}
+.live i {
+  width: 7px;
+  height: 7px;
+  background: var(--activity-dot);
+  border-radius: var(--radius-round);
+}
+.answer b {
+  font-weight: 590;
+}
+.chatShell main.transcript {
+  flex: 1;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  padding-inline: max(24px, calc((100% - 740px) / 2));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding-top: 12px;
+  overflow-anchor: none;
+  min-height: 0;
+}
+.chatShell .work main.transcript[data-reading-activity] {
+  align-content: start;
+  padding-block-start: var(--activity-reading-inset);
+}
+.transcript::-webkit-scrollbar {
+  display: none;
+}
+.transcript:focus {
+  outline: none;
+}
+@media (max-width: 820px) {
+  .chatShell main.transcript {
+    padding-inline: 18px;
+  }
+}
+.transcript .question {
+  margin-block: 26px;
+}
+.chatShell .transcript {
+  --top-fade: 0px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    var(--mask-opaque) var(--top-fade)
+  );
+}
+.streamingAnswer::after {
+  content: "";
+  display: inline-block;
+  margin-inline-start: 3px;
+  width: 3px;
+  height: 0.86em;
+  vertical-align: -0.05em;
+  background: var(--composer-focus-line);
+  border-radius: 4px;
+}
+.chatShell .runningTranscript {
+  align-content: safe end;
+}
+.transcriptStage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  container-type: size;
+}
+@media (max-width: 1100px) {
+  .chatShell main.transcript {
+    padding-inline-start: max(62px, calc((100% - 740px) / 2));
+  }
+}
+@media (min-width: 821px) {
+  .chatShell .work main.transcript {
+    padding-inline: var(--reading-inset);
+  }
+}
+html:not([data-theme="dark"]) .citation a {
+  color: var(--text-link);
+  text-decoration-color: var(--citation-link-underline);
+}
+html:not([data-theme="dark"]) .citation a:hover {
+  color: var(--evidence-link-hover);
+  text-decoration-color: currentColor;
+}
+html:not([data-theme="dark"]) .citation span {
+  color: var(--evidence-confidence);
+}
+.transcript .answer {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

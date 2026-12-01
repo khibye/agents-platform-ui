@@ -1,0 +1,55 @@
+.responseTools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-block: 7px 0;
+}
+
+.transcript .responseTools > button {
+  min-block-size: 28px;
+  padding: 3px 10px;
+  gap: 6px;
+  border: 1px solid color-mix(in srgb, var(--delivery-ink) 32%, transparent);
+  border-radius: var(--radius-pill);
+  color: var(--delivery-ink);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  transition:
+    border-color var(--motion-fast),
+    box-shadow var(--motion-fast);
+}
+
+.transcript .responseTools > button:is(:hover, :focus-visible) {
+  background: transparent;
+  border-color: var(--delivery-ink);
+  box-shadow: var(--stop-shadow);
+}
+
+.responseTools svg {
+  inline-size: 14px;
+  block-size: 14px;
+  flex: none;
+}
+
+.activityToggle svg:last-child {
+  inline-size: 12px;
+  transition: transform var(--motion-interaction) ease;
+}
+
+.activityToggle[aria-expanded='true'] svg:last-child {
+  transform: rotate(90deg);
+}
+
+:is(.responseTools, .activityDisclosure) + .answer,
+:is(.responseTools, .activityDisclosure) + div > .answer:first-child {
+  margin-block-start: 6px;
+}
+
+@media (forced-colors: active) {
+  .transcript .responseTools > button {
+    border-color: ButtonText;
+  }
+}

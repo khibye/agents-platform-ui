@@ -1,0 +1,6 @@
+:root {
+  --app-hint-surface: #fffbfa;
+  --app-hint-ink: #503d4c;
+  --app-hint-shadow: 0 5px 20px #381d341b, inset 0 0 0 1px #86667d26;
+  --app-hint-scrollbar: #907e8b65 transparent;
+}

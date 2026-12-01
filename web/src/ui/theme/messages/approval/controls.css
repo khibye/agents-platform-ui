@@ -1,0 +1,51 @@
+.proposal .buttons, .approvalEditActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+.proposal button {
+  min-height: 36px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 13px;
+  gap: 6px;
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+.proposal button svg { width: 14px; height: 14px; }
+.proposal button:hover {
+  background: var(--review-hover);
+  color: var(--text-primary);
+}
+.proposal button:focus-visible {
+  outline: 2px solid var(--review-focus);
+  outline-offset: 3px;
+}
+.proposal .buttons .approve, .proposal .saveEdit, .proposal > .approve {
+  background-color: var(--review-primary);
+  background-image: var(--review-primary-sheen);
+  color: var(--review-primary-ink);
+  box-shadow: var(--review-button-shadow);
+}
+.proposal .buttons .approve:hover, .proposal .saveEdit:hover, .proposal > .approve:hover {
+  background-color: var(--review-primary-hover);
+  background-image: var(--review-primary-sheen);
+  color: var(--review-primary-ink);
+}
+.proposal .buttons button:disabled, .proposal .saveEdit:disabled {
+  opacity: .4;
+  cursor: default;
+  box-shadow: none;
+}
+.proposal .buttons [aria-pressed="true"] {
+  background: var(--review-hover);
+  box-shadow: inset 0 0 0 1px var(--review-field-line);
+}
+@media (prefers-reduced-motion: reduce) {
+  .proposal button { transition: none; }
+}

@@ -1,0 +1,58 @@
+.activityFlow {
+  inline-size: fit-content;
+  max-inline-size: min(100%, 70ch);
+  padding-block: 6px 4px;
+}
+.activityFlow .timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.activityFlow .activityStep {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-block: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+.activityStep > svg {
+  align-self: start;
+  margin-block-start: 2px;
+  inline-size: 15px;
+  block-size: 15px;
+  color: var(--review-muted);
+}
+.activityStep + .activityStep::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 7px;
+  inset-block-start: -5px;
+  block-size: 9px;
+  inline-size: 1px;
+  background: var(--border-subtle);
+}
+.activityStep > small {
+  flex-shrink: 0;
+  color: var(--review-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+.activityFlow .activityDecision {
+  margin: 0;
+  padding-block: 7px;
+  gap: 10px;
+  min-height: 30px;
+  line-height: 1.5;
+}
+
+.reviewSummary {
+  margin-block-start: 6px;
+  color: var(--text-secondary);
+}
+.reviewSummary small {
+  font-size: 12px;
+}

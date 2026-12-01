@@ -1,0 +1,73 @@
+.approvalCode {
+  overflow: hidden;
+  min-width: 0;
+  border-radius: 16px;
+  background: var(--review-code-surface);
+  box-shadow: inset 0 0 0 1px var(--review-field-line);
+}
+.approvalCode:focus-within {
+  box-shadow: inset 0 0 0 1px var(--review-focus), 0 0 0 3px var(--review-focus-halo);
+}
+.jsonToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--review-code-toolbar);
+  color: var(--review-code-toolbar-ink);
+  font-size: 11px;
+}
+.jsonToolbarLabel, .jsonTools { display: inline-flex; align-items: center; gap: 7px; }
+.jsonToolbar svg { width: 13px; height: 13px; }
+.proposal .jsonToolbar button { min-height: 28px; padding: 5px 8px; font-size: 11px; }
+.approvalCode .cm-editor {
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12px;
+}
+.approvalCode .cm-editor.cm-focused { outline: none; }
+.approvalCode .cm-scroller {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  line-height: 1.85;
+  max-block-size: min(250px, 26dvh);
+  scrollbar-width: thin;
+  scrollbar-color: var(--review-field-line) transparent;
+  overscroll-behavior: contain;
+}
+.approvalCode .cm-content { padding-block: 12px 18px; caret-color: var(--review-focus); }
+.approvalCode .cm-line { padding-inline: 10px 16px; }
+.approvalCode .cm-gutters {
+  background: transparent;
+  border: 0;
+  color: var(--review-code-gutter);
+  padding-inline: 8px 2px;
+}
+.approvalCode .cm-activeLine, .approvalCode .cm-activeLineGutter { background: var(--review-code-active); }
+.approvalCode .cm-foldGutter .cm-gutterElement { padding-inline: 4px; cursor: pointer; }
+.approvalCode .cm-cursor { border-left-color: var(--review-focus); }
+.approvalCode .cm-selectionBackground,
+.approvalCode .cm-focused .cm-selectionBackground { background: var(--review-code-selection) !important; }
+.approvalCode .jsonKey { color: var(--review-code-key); }
+.approvalCode .jsonString { color: var(--review-code-string); }
+.approvalCode .jsonNumber { color: var(--review-code-number); }
+.approvalCode .jsonBoolean, .approvalCode .jsonNull { color: var(--review-code-literal); }
+.approvalCode .jsonPunctuation { color: var(--review-code-punctuation); }
+.approvalCode .cm-panels {
+  background: var(--review-code-toolbar);
+  color: var(--text-primary);
+  border: 0;
+}
+.approvalCode .cm-search { padding: 10px; font-size: 11px; }
+.proposal .cm-search input { width: auto; min-height: 30px; padding: 5px 8px; }
+.approvalCode .cm-tooltip { border: 0; border-radius: 10px; background: var(--review-field); color: var(--text-primary); }
+.approvalFieldError { color: var(--danger-ink, var(--text-attention)); font-size: 11px; line-height: 1.5; }
+.codeLoading { display: block; padding: 16px; color: var(--review-muted); font-size: 12px; }
+.approvalNested .approvalCode { margin-block-start: 10px; }
+.approvalMore .approvalFacts { padding-inline-end: 8px; }
+.approvalCode .cm-editor { direction: ltr; text-align: left; }
+.approvalCode .cm-scroller { min-block-size: 180px; }
+.approvalCode .cm-content { min-width: 0; }
+@media (max-width: 580px) {
+  .approvalCode .cm-scroller { min-block-size: 160px; }
+}

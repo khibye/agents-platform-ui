@@ -1,0 +1,69 @@
+.pinnedChatTitle h1.editingTitle {
+  text-decoration: none;
+}
+.resumeRow .listTitle,
+.historyItem .thread .listTitle {
+  min-width: 0;
+  flex: 0 1 auto;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  text-align: start;
+}
+.resumeRow .listTitle > span,
+.historyItem .thread .listTitle > span {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+.listTitle[data-overflow] {
+  mask-image: var(--title-fade-ltr);
+}
+.listTitle[data-overflow]:dir(rtl) {
+  mask-image: var(--title-fade-rtl);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .listTitle:dir(rtl) {
+    --read-toward: to left;
+  }
+  :is(.thread, .resumeRow):is(:hover, :focus-visible)
+    .listTitle[data-overflow] {
+    animation: revealTitleFade 1ms calc(0.45s + var(--travel-time)) step-end
+      forwards;
+  }
+  :is(.thread, .resumeRow):is(:hover, :focus-visible)
+    .listTitle[data-overflow]
+    > span {
+    animation: revealTitleEnd var(--travel-time) 0.45s linear forwards;
+  }
+}
+.editingTitle {
+  outline: 0;
+  caret-color: var(--editing-title-caret);
+}
+.pinnedChatTitle .editingTitle {
+  caret-color: var(--title-editor-caret);
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+}
+.historyItem .editingTitle {
+  caret-color: var(--title-editor-caret);
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font: inherit;
+  font-size: 13px;
+  padding: 10px 12px;
+}
+.historyItem .editingTitle::-webkit-scrollbar {
+  display: none;
+}

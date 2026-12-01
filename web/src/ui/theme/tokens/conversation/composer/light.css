@@ -1,0 +1,31 @@
+:root {
+  --delivery-rim: linear-gradient(145deg, #e1d7df, #c7b2c3 52%, #a3889d);
+  --delivery-surface: linear-gradient(145deg, #fffcff, #f5f2f5);
+  --delivery-ink: #574c60;
+  --composer-ink: #726568;
+  --queue-surface: #f8f3f2;
+  --composer-focus-line: #ac92a2;
+  --composer-surface: #f4eef1;
+  --composer-focus-shadow: 0 0 0 2px #a5899c40;
+  --run-icon-ink: #77586e;
+  --editor-surface: linear-gradient(135deg, #fffefa, #faf4f6);
+  --editor-shadow: 0 2px 14px #4d384813, inset 0 0 0 1px #73586b20;
+  --editor-focus-outline: 0 4px 18px #4d384817, inset 0 0 0 1px #a78b9e80;
+  --editor-hint: #7b6c76;
+  --send-button-surface: #62455b;
+  --send-disabled-surface: #e5dfe4;
+  --send-disabled-ink: #887d86;
+  --editor-scrollbar: #b9a7b5 transparent;
+  --editor-scrollbar-thumb: #b9a7b5;
+  --scroll-thumb: #99839690;
+  --scroll-thumb-hover: #806777;
+  --send-ink: #fff9fb;
+  --send-surface: linear-gradient(145deg, #88697e, #634859);
+  --send-shadow: 0 2px 5px #50384824;
+  --queue-frame-surface: #f5eef1;
+  --queue-scrollbar: #b8a3b440 transparent;
+  --stop-shadow: 0 1px 3px #4c374215;
+  --delivery-disabled-shadow: 0 2px 7px #78537c29, inset 0 0 8px #d0b4db20;
+  --delivery-button-disabled-line: #b8adb650;
+  --delivery-button-disabled-ink: #9c939d;
+}

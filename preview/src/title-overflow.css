@@ -1,0 +1,45 @@
+/* The measured edge fades also work for mixed reading and interface directions. */
+.chatShell .pinnedChatTitle h1 {
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: .08em;
+  max-height: none;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  mask-image: linear-gradient(to right,transparent,black var(--title-left,0px),black calc(100% - var(--title-right,0px)),transparent);
+}
+.pinnedChatTitle h1::-webkit-scrollbar { display: none; }
+.pinnedChatTitle h1[tabindex]:focus-visible { outline: none; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.pinnedChatTitle h1.editingTitle { text-decoration: none; }
+.resumeRow .listTitle,.historyItem .thread .listTitle {
+  min-width: 0;
+  flex: 0 1 auto;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  text-align: start;
+}
+.resumeRow .listTitle>span,.historyItem .thread .listTitle>span {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+.listTitle[data-overflow] { mask-image: linear-gradient(to right,black calc(100% - 12px),transparent); }
+.listTitle[data-overflow]:dir(rtl) { mask-image: linear-gradient(to left,black calc(100% - 12px),transparent); }
+@keyframes revealTitleEnd { to { transform: translateX(var(--travel)); } }
+@keyframes revealTitleFade {
+  to { mask-image: linear-gradient(var(--read-toward,to right),transparent,black 12px); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .listTitle:dir(rtl) { --read-toward: to left; }
+  :is(.thread,.resumeRow):is(:hover,:focus-visible) .listTitle[data-overflow] {
+    animation: revealTitleFade 1ms calc(.45s + var(--travel-time)) step-end forwards;
+  }
+  :is(.thread,.resumeRow):is(:hover,:focus-visible) .listTitle[data-overflow]>span {
+    animation: revealTitleEnd var(--travel-time) .45s linear forwards;
+  }
+}

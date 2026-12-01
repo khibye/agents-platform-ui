@@ -1,0 +1,63 @@
+.shell .proposal {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  width: min(100%, 640px);
+  max-width: 100%;
+  padding: 22px;
+  margin-block: 18px 6px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--review-surface);
+  box-shadow: var(--review-shadow);
+  text-align: start;
+}
+.proposal .request { min-width: 0; }
+.proposal .request .status {
+  width: fit-content;
+  color: var(--review-muted);
+  font-size: 11px;
+  font-weight: 500;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.proposal .status svg { width: 15px; height: 15px; }
+.proposal .request strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 560;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.proposal .request small {
+  display: block;
+  color: var(--review-muted);
+  font-size: 12px;
+  line-height: 1.65;
+  margin-top: 5px;
+}
+.approvalFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin: 18px 0 0;
+}
+.approvalFact { min-width: 0; flex: 1 1 90px; }
+.approvalFact dt {
+  font-size: 11px;
+  color: var(--review-muted);
+  margin-bottom: 5px;
+}
+.approvalFact dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 580px) {
+  .shell .proposal { padding: 18px; border-radius: 22px; gap: 18px; }
+  .approvalFacts { gap: 14px 20px; }
+}

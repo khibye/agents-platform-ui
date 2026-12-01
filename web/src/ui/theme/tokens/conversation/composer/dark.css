@@ -1,0 +1,13 @@
+html[data-theme="dark"] {
+  --queue-frame-surface: #423943;
+  --queue-surface: #39353c;
+  --queue-scrollbar: #a397a975 transparent;
+  --delivery-surface: linear-gradient(145deg, #59505e, #49414f);
+  --delivery-ink: #fff4fc;
+  --delivery-rim: linear-gradient(145deg, #c9aabd, #8f7c89);
+  --editor-active-surface: linear-gradient(130deg, #49444f, #3d3943);
+  --editor-shadow: inset 0 0 0 1px var(--border-subtle), 0 3px 14px #14141728;
+  --editor-focus-shadow: inset 0 0 0 1px #8f808a, 0 3px 14px #14141728;
+  --editor-thumb: #88818b;
+  --editor-thumb-hover: #afa5af;
+}

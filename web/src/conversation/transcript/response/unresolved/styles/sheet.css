@@ -1,0 +1,54 @@
+.readingSheet {
+  --entry-x: 14px;
+  --entry-y: 0px;
+  position: fixed;
+  z-index: 11;
+  inset-inline-end: clamp(14px, 2vw, 32px);
+  inset-block: 0;
+  margin-block: auto;
+  display: flex;
+  flex-direction: column;
+  inline-size: min(440px, 46vw);
+  block-size: fit-content;
+  max-block-size: min(740px, calc(100dvh - 48px));
+  overflow: hidden;
+  color: var(--text-primary);
+  background: var(--surface-canvas);
+  border: 1px solid color-mix(in srgb, var(--border-subtle) 65%, transparent);
+  border-radius: 28px;
+  box-shadow: var(--sheet-shadow);
+  animation: readingArrive var(--motion-reveal) ease-out both;
+}
+:where(html[dir='rtl']) .readingSheet { --entry-x: -14px; }
+
+@keyframes readingArrive {
+  from { opacity: 0; translate: var(--entry-x) var(--entry-y); }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (max-width: 650px) {
+  .readingSheet,
+  :where(html[dir='rtl']) .readingSheet {
+    --entry-x: 0px;
+    --entry-y: 16px;
+    inset-inline: 8px;
+    inset-block: auto max(8px, env(safe-area-inset-bottom));
+    margin: 0;
+    inline-size: auto;
+    max-block-size: min(78dvh, 660px);
+    border-radius: 26px;
+  }
+}
+
+.readingSheet[data-positioned] {
+  inset: auto;
+  left: var(--reader-x);
+  top: var(--reader-y);
+  margin: 0;
+  animation: none;
+}
+@media (max-width: 650px) {
+  .readingSheet[data-positioned] { inline-size: calc(100% - 16px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .readingSheet { animation: none; }
+}

@@ -1,0 +1,60 @@
+import type { Locator } from "@playwright/test";
+import { expect, test } from "../../../../../coverage/fixture";
+import { prepareCandidate } from "../../../visual/reference/states";
+
+const labels = {
+  en: { menu: "Pages", workspace: "Workspace", schedule: "Schedules" },
+  he: { menu: "דפים", workspace: "סביבת עבודה", schedule: "תזמונים" },
+};
+
+async function checkHover(link: Locator, title: string) {
+  await link.hover();
+  const tooltip = link.page().getByRole("tooltip");
+  await expect(tooltip).toHaveText(title);
+  expect((await tooltip.boundingBox())!.x).toBeGreaterThan(
+    (await link.boundingBox())!.x,
+  );
+}
+
+for (const language of ["en", "he"] as const) {
+  const names = labels[language];
+  for (const size of ["desktop", "mobile"] as const) {
+    test(`${size} ${language} pages menu reflects the route and browser history`, async ({
+      page,
+    }) => {
+      await prepareCandidate(page, { language, dark: language === "he" }, size);
+      await expect(page.locator("html")).toHaveAttribute("lang", language);
+      const menu = { name: names.menu, exact: true };
+      const nav = page.getByRole("navigation", menu);
+      const toggle = page.getByRole("button", menu);
+      const current = nav.locator('[aria-current="page"]');
+      if (size === "mobile") await toggle.click();
+      await expect(nav).toBeVisible();
+      expect((await nav.boundingBox())!.x).toBeLessThan(32);
+      await expect(current).toHaveAccessibleName(names.workspace);
+      const schedule = nav.getByRole("link", {
+        name: names.schedule,
+        exact: true,
+      });
+      await expect(schedule).toHaveAttribute("href", /#\/schedules$/);
+      if (size === "desktop") await checkHover(schedule, names.schedule);
+      await schedule.focus();
+      await page.keyboard.press("Enter");
+      await expect(page).toHaveURL(/schedules$/);
+      if (size === "mobile") {
+        await expect(toggle).toHaveAttribute("aria-expanded", "false");
+        await toggle.click();
+      }
+      await expect(current).toHaveAccessibleName(names.schedule);
+      if (size === "mobile") await page.keyboard.press("Escape");
+      await page.goBack();
+      if (size === "mobile") await toggle.click();
+      await expect(current).toHaveAccessibleName(names.workspace);
+      expect(
+        await page
+          .locator("html")
+          .evaluate((el) => el.scrollWidth <= el.clientWidth),
+      ).toBe(true);
+    });
+  }
+}

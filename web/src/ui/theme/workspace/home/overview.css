@@ -1,0 +1,94 @@
+.resumeRow svg:last-child {
+  width: 14px;
+  margin-inline-start: auto;
+  color: var(--recent-chat-arrow);
+}
+.resumeHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: nowrap !important;
+  min-height: 37px;
+}
+.resumeRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: start;
+  justify-content: start;
+  padding: 11px 9px;
+  margin-top: 6px;
+}
+.resourceMenu summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: fit-content;
+  cursor: pointer;
+  border-radius: 20px;
+  list-style: none;
+  gap: 7px;
+  padding: 7px 9px;
+}
+.resumeHeading h2 {
+  font: 460 22px var(--font-editorial);
+  letter-spacing: -0.6px;
+  margin: 0;
+}
+.resumeHeading button {
+  font-size: 12px;
+  color: var(--recent-heading-ink);
+  padding: 6px 9px;
+}
+.resumeRow svg:first-child {
+  color: var(--recent-chat-icon);
+}
+.resourceMenu {
+  margin: 28px 8px 0;
+  color: var(--resource-menu-ink);
+  font-size: 13px;
+}
+.resourceMenu summary::-webkit-details-marker {
+  display: none;
+}
+.resourceMenu summary:hover,
+.resumeRow:hover {
+  background: var(--resource-menu-summary-hover-surface);
+}
+.resourceMenu summary svg {
+  width: 14px;
+  transition: transform 0.2s;
+}
+.resourceMenu[open] summary svg {
+  transform: rotate(180deg);
+}
+.resourceMenu > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 10px 0;
+  gap: 5px;
+}
+.resourceMenu button {
+  justify-content: start;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .resourceMenu > div {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .resumeHeading h2 {
+    font-size: 20px;
+  }
+}
+.work main.workspaceOverview {
+  width: min(100% - 56px, 860px);
+  padding: clamp(30px, 6vh, 62px) 0 40px;
+}
+.workspaceOverview h1 {
+  font-size: clamp(42px, 5.2vw, 66px);
+  letter-spacing: -0.055em;
+  margin: 0 0 24px;
+}

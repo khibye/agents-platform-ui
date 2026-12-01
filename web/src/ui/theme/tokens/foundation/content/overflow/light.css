@@ -1,0 +1,14 @@
+:root {
+  --title-fade-ltr: linear-gradient(
+    to right,
+    black calc(100% - 12px),
+    transparent
+  );
+  --title-fade-rtl: linear-gradient(
+    to left,
+    black calc(100% - 12px),
+    transparent
+  );
+  --editing-title-caret: #855e77;
+  --title-editor-caret: #794c6c;
+}

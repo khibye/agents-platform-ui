@@ -1,0 +1,105 @@
+html[data-theme="dark"] .chatShell .dock form.writingDesk:focus-within {
+  box-shadow: var(--editor-focus-shadow);
+}
+html[data-theme="dark"] .writingDesk .writerHint {
+  color: var(--text-muted);
+}
+html[data-theme="dark"] .shell .modeChoices button {
+  color: var(--text-primary);
+  background: var(--mode-card-active-surface);
+}
+html[data-theme="dark"] .shell .modeChoices button:nth-child(2) {
+  background: var(--orchestration-card-surface);
+}
+html[data-theme="dark"]
+  :is(
+    .work h1,
+    .pinnedChatTitle h1,
+    .shell .modeChoices strong,
+    .sheet .panelTitle h2
+  ) {
+  color: var(--heading-emphasis);
+}
+html[data-theme="dark"] .workspaceOverview .modeChoices button:first-child {
+  background: var(--workspace-agent-surface);
+}
+html[data-theme="dark"] .workspaceOverview .modeChoices button:nth-child(2) {
+  background: var(--workspace-orchestration-surface);
+}
+html[data-theme="dark"]:root body [role="menu"].actionList {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+}
+html[data-theme="dark"] body .actionList [role="menuitem"][data-highlighted] {
+  background: var(--surface-hover);
+  color: var(--heading-emphasis);
+}
+html[data-theme="dark"] .actionList,
+html[data-theme="dark"] .turnNav .turnPreview {
+  box-shadow: var(--action-list-shadow);
+}
+html[data-theme="dark"] .shell .modeChoices button:hover {
+  box-shadow: var(--mode-card-hover-shadow);
+}
+html[data-theme="dark"]
+  :is(
+    .modeChoices small,
+    .resumeRow,
+    .resumeHeading h2,
+    .resourceMenu summary
+  ) {
+  color: var(--text-secondary);
+}
+html[data-theme="dark"] .workspaceShortcuts button {
+  background: var(--surface-panel);
+  color: var(--text-secondary);
+}
+html[data-theme="dark"] .workspaceOverview .resourceMenu summary:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+html[data-theme="dark"] .resumeRow .lastVisited {
+  color: var(--text-muted);
+}
+html[data-theme="dark"] .writingSurface .scrollHit i {
+  background: var(--editor-thumb);
+}
+html[data-theme="dark"] .writingSurface .scrollHit:hover i {
+  background: var(--editor-thumb-hover);
+}
+html[data-theme="dark"] button:focus-visible {
+  outline-color: var(--text-accent);
+}
+html[data-theme="dark"] .chatShell .transcript .citation a {
+  color: var(--text-link);
+  text-decoration-color: var(--evidence-link-underline);
+}
+html[data-theme="dark"] .shell .modeChoices button:first-child > svg {
+  color: var(--agent-card-icon);
+}
+html[data-theme="dark"] .shell .modeChoices button:nth-child(2) > svg {
+  color: var(--text-link);
+}
+html[data-theme="dark"] .workspaceShortcuts sup {
+  color: var(--text-attention);
+  background: var(--shortcut-counter-surface);
+}
+html[data-theme="dark"] .transcript .proposal {
+  background: var(--transcript-proposal-surface);
+}
+html[data-theme="dark"] .request .status {
+  color: var(--text-attention);
+}
+html[data-theme="dark"] .chatShell .transcript .citation a:hover {
+  color: var(--evidence-link-hover-ink);
+  text-decoration-color: currentColor;
+}
+html[data-theme="dark"] .appHint {
+  color: var(--app-hint-ink);
+  background: var(--app-hint-surface);
+  box-shadow: var(--app-hint-shadow);
+}
+html[data-theme="dark"] .serviceIssue {
+  color: var(--service-issue-ink);
+  background: var(--service-issue-surface);
+}

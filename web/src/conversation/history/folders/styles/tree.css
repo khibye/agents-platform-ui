@@ -1,0 +1,70 @@
+.folderBranch {
+  min-inline-size: 0;
+}
+.folderChildren {
+  margin-inline-start: 10px;
+}
+.folderChildren .folderChildren .folderChildren .folderChildren {
+  margin-inline-start: 0;
+}
+.folderRow {
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--motion-interaction);
+}
+.folderToggle {
+  flex: 1;
+  min-inline-size: 0;
+  justify-content: flex-start;
+  padding: 9px 6px;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 530;
+  text-align: start;
+}
+.folderToggle bdi {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.folderToggle svg,
+.folderRow .ico svg {
+  inline-size: 15px;
+  block-size: 15px;
+  color: var(--menu-trigger-ink);
+}
+.folderToggle .folderChevron {
+  inline-size: 11px;
+  block-size: 11px;
+  transition: transform var(--motion-interaction);
+}
+[dir='rtl'] .folderChevron {
+  transform: rotate(180deg);
+}
+.folderToggle[aria-expanded='true'] .folderChevron {
+  transform: rotate(90deg);
+}
+.folderRow .conversationMenu {
+  inline-size: 28px;
+  block-size: 28px;
+  margin-inline-end: 4px;
+}
+.folderRow:is(:hover, :focus-within) {
+  background: var(--menu-trigger-hover);
+}
+.folderRow .folderToggle:hover {
+  background: transparent;
+}
+@media (hover: hover) {
+  .folderRow:not(:hover, :focus-within)
+    .conversationMenu:not([data-state='open']) {
+    opacity: 0;
+  }
+}
+.folderEmpty {
+  display: block;
+  padding: 4px 12px 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}

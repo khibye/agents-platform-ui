@@ -1,0 +1,8 @@
+@media (prefers-color-scheme: dark) {
+  :root {
+    --startup-ink: #f5edf4;
+    --startup-surface: #34323a;
+    --startup-status-button-surface: #514651;
+    --startup-status-button-ink: #fff5fe;
+  }
+}
