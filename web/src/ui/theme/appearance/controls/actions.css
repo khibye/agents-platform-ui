@@ -37,7 +37,7 @@ html[data-theme="dark"] .sheet .confirmButtons [data-cancel] {
   background: var(--delete-cancel-surface);
   color: var(--text-primary);
 }
-html[data-theme="dark"] .sheet .confirmButtons [data-cancel]:hover {
+html[data-theme="dark"] .sheet .confirmButtons [data-cancel]:where(:not(:disabled, [aria-disabled="true"])):hover {
   background: var(--delete-cancel-hover-surface);
 }
 html[data-theme="dark"] .sheet .confirmButtons .destructive {
@@ -54,7 +54,7 @@ html[data-theme="dark"] :is(.buttons .approve, .sheet .approve) {
   background: var(--approval-confirm-surface);
   color: var(--approval-confirm-ink);
 }
-html[data-theme="dark"] :is(.buttons .approve, .sheet .approve):hover {
+html[data-theme="dark"] :is(.buttons .approve, .sheet .approve):where(:not(:disabled, [aria-disabled="true"])):hover {
   background: var(--approval-confirm-hover-surface);
 }
 html[data-theme="dark"]
@@ -74,7 +74,7 @@ html[data-theme="dark"] :is(.reject, .deleteSymbol, .dangerItem, .destructive) {
 html[data-theme="dark"] :is(.deleteSymbol, .destructive) {
   background: var(--delete-icon-surface);
 }
-html[data-theme="dark"] .deleteDialog .confirmButtons .destructive:hover {
+html[data-theme="dark"] .deleteDialog .confirmButtons .destructive:where(:not(:disabled, [aria-disabled="true"])):hover {
   background: var(--delete-confirm-hover-surface);
   color: var(--delete-confirm-hover-ink);
 }
@@ -83,9 +83,8 @@ html[data-theme="dark"]
     .actionList [data-highlighted],
     .option:hover,
     .resumeRow:hover,
-    .workspaceShortcuts button:hover,
     .resourceMenu button:hover
-  ) {
+  ):where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--surface-hover);
   color: var(--text-primary);
 }

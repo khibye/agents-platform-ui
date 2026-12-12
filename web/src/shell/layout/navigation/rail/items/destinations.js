@@ -1,9 +1,8 @@
 import { LayoutGrid, MessagesSquare } from 'lucide-react';
-import { destinationIcons, managementLinks, utilityLinks } from '../../../../../workspace/destinations';
+import { destinationIcons, managementLinks } from '../../../../../workspace/destinations';
 
 export const groups = [
   ['Workspace', 'Single agent', 'Orchestration'],
-  utilityLinks,
   managementLinks,
 ];
 

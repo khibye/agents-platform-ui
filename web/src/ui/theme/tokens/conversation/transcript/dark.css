@@ -1,4 +1,7 @@
 html[data-theme="dark"] {
+  --user-message-surface: #443b48;
+  --user-message-edge: #a98ba1;
+  --user-message-footer-ink: #c9b9c5;
   --pinned-agent-ink: #dfcfdd;
   --pinned-agent-surface: #403640;
   --transcript-question-surface: #514552;
@@ -19,7 +22,7 @@ html[data-theme="dark"] {
   --review-button-shadow: 0 2px 5px #16111b24, inset 0 1px 0 #ffffff1c;
   --review-field: #302b34;
   --review-field-line: #64505f;
-  --review-focus: #ba94b0;
+  --review-focus: #c5a0bc;
   --review-focus-halo: #b996b31f;
 }
 html[data-theme="dark"] {

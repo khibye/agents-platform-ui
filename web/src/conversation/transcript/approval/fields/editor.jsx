@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLocale } from "../../../../i18n";
 import { ArgumentField } from "./primitives/field";
 
-export function ArgumentEditor({ action, value, change, onValidityChange }) {
+export function ArgumentEditor({ action, value, change, onValidityChange, inert }) {
   const { t } = useLocale();
   const [validFields, setValidFields] = useState({});
   function validity(key, valid) {
@@ -19,6 +19,7 @@ export function ArgumentEditor({ action, value, change, onValidityChange }) {
   return (
     <div
       className="approvalFields"
+      inert={inert}
       role="group"
       aria-label={t("chat:approval.arguments")}
     >

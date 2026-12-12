@@ -1,0 +1,20 @@
+.approvalAnnouncement {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.proposal button[aria-disabled="true"] {
+  cursor: progress;
+}
+.approvalPendingIcon {
+  animation: approvalPending 0.85s linear infinite;
+}
+@keyframes approvalPending {
+  to { transform: rotate(1turn); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .approvalPendingIcon { animation: none; }
+}

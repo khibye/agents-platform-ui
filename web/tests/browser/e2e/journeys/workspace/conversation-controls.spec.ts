@@ -11,8 +11,8 @@ test("rename is inline, search can be dismissed and delete explicitly confirms t
   await expect(workspace.evidence.first()).toBeVisible();
   const title = "Inventory review – בקרת מלאי";
   const heading = page.locator(".pinnedChatTitle");
-  await heading.getByRole("button", { name: "Conversation options" }).click();
-  await page.getByRole("menuitem", { name: "Rename conversation" }).click();
+  await heading.getByRole("button", { name: "Chat options" }).click();
+  await page.getByRole("menuitem", { name: "Rename chat" }).click();
   const edit = heading.getByRole("textbox");
   await expect(edit).toBeFocused();
   await edit.fill(title);
@@ -22,26 +22,24 @@ test("rename is inline, search can be dismissed and delete explicitly confirms t
   await expect(
     side.getByRole("button", { name: title, exact: true }),
   ).toHaveAttribute("aria-current", "page");
-  await side
-    .getByRole("button", { name: "Search conversations", exact: true })
-    .click();
+  await side.getByRole("button", { name: "Search", exact: true }).click();
   const search = side.getByRole("textbox");
   await search.fill("  INVENTORY REVIEW  ");
   await expect(side.locator(".thread").first()).toContainText(title);
   await heading.click();
   await expect(search).toHaveCount(0);
-  await heading.getByRole("button", { name: "Conversation options" }).click();
-  await page.getByRole("menuitem", { name: "Delete conversation" }).click();
+  await heading.getByRole("button", { name: "Chat options" }).click();
+  await page.getByRole("menuitem", { name: "Delete chat" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toHaveAccessibleDescription(
-    "This permanently removes the conversation and its messages.",
+    "This permanently removes the chat and its messages.",
   );
   await expect(dialog).toContainText(title);
   await expect(
     dialog.getByRole("button", { name: "Cancel", exact: true }),
   ).toBeFocused();
   await dialog
-    .getByRole("button", { name: "Delete conversation", exact: true })
+    .getByRole("button", { name: "Delete chat", exact: true })
     .click();
   await expect(dialog).toHaveCount(0);
   await expect(page.locator(".thread").filter({ hasText: title })).toHaveCount(

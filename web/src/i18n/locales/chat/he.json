@@ -1,32 +1,59 @@
 {
+  "messageEdit": {
+    "action": "עריכת הודעה",
+    "field": "עריכת ההודעה שלך",
+    "save": "שמירה ויצירת תשובה מחדש",
+    "saving": "ההודעה נשמרת…",
+    "explanation": "ההודעה וכל מה שאחריה יוחלפו.",
+    "queueNote": "ההודעות שבתור יישארו בהשהיה.",
+    "composerPaused": "יש לסיים לערוך את ההודעה הקודמת כדי להמשיך לכתוב כאן.",
+    "conflict": "הצ'אט השתנה. הטיוטה שלך נשמרה. יש לבדוק את הצ'אט המעודכן לפני שמירה נוספת.",
+    "failed": "לא ניתן לשמור את ההודעה. הטיוטה שלך נשמרה. אפשר לנסות שוב.",
+    "unavailable": "כבר אי אפשר לערוך את ההודעה הזאת. הטיוטה שלך נשמרה ואפשר להעתיק אותה לפני הביטול."
+  },
   "thread": {
-    "details": "פרטי השיחה",
-    "loading": "פותח את השיחה…",
-    "unavailable": "השיחה אינה זמינה",
-    "new": "שיחה חדשה",
-    "messages": "הודעות השיחה",
-    "options": "אפשרויות שיחה",
-    "optionsFor": "אפשרויות שיחה · {{title}}"
+    "details": "פרטי הצ'אט",
+    "loading": "פותח את הצ'אט…",
+    "unavailable": "הצ'אט אינו זמין",
+    "new": "צ'אט חדש",
+    "messages": "הודעות הצ'אט",
+    "options": "אפשרויות צ'אט",
+    "optionsFor": "אפשרויות צ'אט · {{title}}"
   },
   "history": {
+    "conversations": "צ'אטים",
+    "working": "התשובה בהכנה",
+    "resizeSections": "שינוי גודל {{before}} ו{{after}}",
+    "browse": "עיון בצ'אטים",
     "title": "היסטוריה",
-    "search": "חיפוש שיחות",
-    "noMatches": "אין שיחות תואמות",
+    "search": "חיפוש",
+    "noMatches": "אין צ'אטים תואמים",
     "archived": "ארכיון",
-    "archivedTitle": "שיחות בארכיון",
-    "restore": "שחזור שיחה · {{title}}",
-    "noArchived": "אין שיחות בארכיון."
+    "archivedTitle": "צ'אטים בארכיון",
+    "restore": "שחזור צ'אט · {{title}}",
+    "noArchived": "אין צ'אטים בארכיון."
   },
   "actions": {
     "rename": "שינוי שם",
-    "share": "שיתוף שיחה · תצוגה מקדימה",
-    "export": "ייצוא שיחה · תצוגה מקדימה",
+    "share": "שיתוף צ'אט · תצוגה מקדימה",
+    "export": "ייצוא צ'אט · תצוגה מקדימה",
     "archive": "העברה לארכיון",
-    "delete": "מחיקת שיחה"
+    "delete": "מחיקת צ'אט"
   },
   "delete": {
-    "title": "למחוק את השיחה?",
-    "explanation": "השיחה וההודעות שלה יימחקו לצמיתות."
+    "title": "למחוק את הצ'אט?",
+    "explanation": "הצ'אט וההודעות שלו יימחקו לצמיתות."
+  },
+  "management": {
+    "deletePending": "הצ'אט נמחק…",
+    "deleteDone": "הצ'אט נמחק",
+    "deleteFailed": "לא ניתן למחוק את הצ'אט. אפשר לנסות שוב.",
+    "archivePending": "הצ'אט מועבר לארכיון…",
+    "archiveDone": "הצ'אט הועבר לארכיון",
+    "archiveFailed": "לא ניתן להעביר את הצ'אט לארכיון. אפשר לנסות שוב.",
+    "restorePending": "הצ'אט משוחזר…",
+    "restoreDone": "הצ'אט שוחזר",
+    "restoreFailed": "לא ניתן לשחזר את הצ'אט. אפשר לנסות שוב."
   },
   "approval": {
     "required": "נדרש אישור",
@@ -37,6 +64,7 @@
     "rejectedShort": "פעולה נדחתה",
     "rejected": "פעולת הכלי נדחתה",
     "confirmDecisions": "אישור ההחלטות",
+    "acknowledgementSending": "ההחלטה נשלחת…",
     "decrease": "הפחתת {{field}}",
     "increase": "הגדלת {{field}}",
     "arguments": "פרטי הפעולה",
@@ -71,14 +99,15 @@
   },
   "run": {
     "activity": "פעילות הסוכן",
-    "stop": "עצירת שיחה",
-    "stopping": "עוצר את השיחה…",
-    "continue": "המשך שיחה",
+    "stop": "עצירת צ'אט",
+    "stopping": "עוצר את הצ'אט…",
+    "continue": "המשך צ'אט",
     "steerAndContinue": "הכוונה והמשך",
     "liveActivity": "פעילות הסוכן · {{message}}",
     "working": "אני על זה",
     "completed": "התשובה מוכנה",
-    "stopped": "השיחה נעצרה"
+    "stopped": "הצ'אט נעצר",
+    "stoppedShort": "נעצר"
   },
   "queue": {
     "pause": "השהיית התור",
@@ -107,7 +136,7 @@
     "itemsInReply_two": "שני פריטים בתשובה זו",
     "itemsInReply_other": "{{count, number}} פריטים בתשובה זו",
     "movePanel": "הזזת החלונית",
-    "movePanelHelp": "הזזת החלונית. אפשר לגרור את הכותרת, ללחוץ למעבר לצד השני או להשתמש בחצים. מקש Home מחזיר למיקום המקורי.",
+    "movePanelHelp": "אפשר לגרור את הכותרת להזזת החלונית. במיקוד מקלדת, חצים מזיזים, Home מאפס ו־Enter מחליף צד.",
     "unresolvedCount": "נדרש טיפול נוסף ({{count, number}})",
     "unresolved": "נדרש טיפול נוסף"
   },
@@ -124,5 +153,13 @@
     },
     "calls_one": "קריאה אחת",
     "calls_other": "{{count, number}} קריאות"
+  },
+  "paging": {
+    "loadingOlder": "טוען הודעות קודמות…",
+    "loadingTarget": "פותח את ההודעה הזאת…",
+    "loadOlder": "טעינת הודעות קודמות",
+    "loadBetween": "טעינת ההודעות שביניהן",
+    "failed": "לא ניתן לטעון את ההודעות האלה. אפשר לנסות שוב.",
+    "retry": "ניסיון נוסף"
   }
 }

@@ -1,13 +1,13 @@
 import { writeFile } from "node:fs/promises";
 import { expect, test } from "../../../../../coverage/fixture";
 import type { Route } from "@playwright/test";
-import { atBottom, position, populatedChat } from "./geometry";
+import { atBottom, position, populatedChat, readOlder } from "./geometry";
 
 test("local send from an old marker follows the physical bottom before network acknowledgement through final rendering", async ({
   page,
 }) => {
   const chat = await populatedChat(page);
-  await page.locator(".turnMarks button").first().click();
+  await readOlder(page);
   await expect(
     page.getByRole("button", { name: "Jump to latest" }),
   ).toBeVisible();
@@ -47,7 +47,7 @@ test("returning to older messages during generation holds the reading position t
   await chat.send("Check Piranesi at West branch");
   await expect(page.locator(".live").last()).toBeVisible();
   await atBottom(page);
-  await page.locator(".turnMarks button").first().click();
+  await readOlder(page);
   await expect(
     page.getByRole("button", { name: "Jump to latest" }),
   ).toBeVisible();
@@ -71,7 +71,7 @@ test("queueing and editing retain an older reading anchor while explicit steerin
 }) => {
   const chat = await populatedChat(page);
   await chat.send("Check Piranesi at West branch");
-  await page.locator(".turnMarks button").first().click();
+  await readOlder(page);
   await expect(
     page.getByRole("button", { name: "Jump to latest" }),
   ).toBeVisible();
@@ -82,9 +82,9 @@ test("queueing and editing retain an older reading anchor while explicit steerin
   expect(
     Math.abs((await position(page)).anchor - older.anchor),
   ).toBeLessThanOrEqual(2);
-  await page.getByRole("button", { name: "Stop conversation" }).click();
+  await page.getByRole("button", { name: "Stop chat" }).click();
   await expect(
-    page.getByRole("button", { name: "Continue conversation" }),
+    page.getByRole("button", { name: "Continue chat" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Edit queued message" }).click();
   await expect(chat.editor).toHaveValue(original);

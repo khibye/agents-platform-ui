@@ -1,4 +1,4 @@
-export function conversationOptions(chat, fromList, route, t, remove) {
+export function conversationOptions(chat, fromList, route, t, { remove, operation, unfile }) {
   const { editRow, open, setTarget } = route;
   const disabled = ['running', 'approval'].includes(chat.state) || chat.id === 'draft';
   return [
@@ -17,17 +17,27 @@ export function conversationOptions(chat, fromList, route, t, remove) {
         open('MoveChat');
       },
     },
+    ...(chat.folderId ? [{ id: 'unfile', label: t('folders:removeFromFolder'), action: unfile, disabled: Boolean(operation) }] : []),
     { id: 'share', label: t('chat:actions.share'), disabled: true },
     { id: 'export', label: t('chat:actions.export'), disabled: true },
-    { id: 'archive', label: t('chat:actions.archive'), action: () => remove(chat), disabled },
+    {
+      id: 'archive',
+      groupStart: true,
+      label: t(operation?.id === chat.id && operation.action === 'archive'
+        ? 'chat:management.archivePending' : 'chat:actions.archive'),
+      action: () => remove(chat),
+      disabled: disabled || Boolean(operation),
+      restoreFocus: true,
+    },
     {
       id: 'delete',
+      opensDialog: true,
       label: t('chat:actions.delete'),
       action: () => {
         setTarget(chat.id);
         open('Delete');
       },
-      disabled,
+      disabled: disabled || Boolean(operation),
     },
   ];
 }

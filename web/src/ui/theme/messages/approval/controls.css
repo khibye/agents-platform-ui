@@ -18,11 +18,11 @@
   transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 .proposal button svg { width: 14px; height: 14px; }
-.proposal button:hover {
+.proposal button:where(:not(:disabled, [aria-disabled="true"])):hover {
   background: var(--review-hover);
   color: var(--text-primary);
 }
-.proposal button:focus-visible {
+:where(html[data-keyboard-navigation]) .proposal button:focus-visible {
   outline: 2px solid var(--review-focus);
   outline-offset: 3px;
 }
@@ -32,7 +32,9 @@
   color: var(--review-primary-ink);
   box-shadow: var(--review-button-shadow);
 }
-.proposal .buttons .approve:hover, .proposal .saveEdit:hover, .proposal > .approve:hover {
+.proposal .buttons .approve:where(:not(:disabled, [aria-disabled="true"])):hover,
+.proposal .saveEdit:where(:not(:disabled, [aria-disabled="true"])):hover,
+.proposal > .approve:where(:not(:disabled, [aria-disabled="true"])):hover {
   background-color: var(--review-primary-hover);
   background-image: var(--review-primary-sheen);
   color: var(--review-primary-ink);

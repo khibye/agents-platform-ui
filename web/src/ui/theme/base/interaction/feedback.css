@@ -1,0 +1,30 @@
+/* The press settles on release. Disabled controls retain their resting treatment. */
+@media (prefers-reduced-motion: no-preference) {
+  button:where(:enabled:not([aria-disabled="true"])):not(.ico, .railLauncher, .sendIcon, .queueGrip):active {
+    transform: scale(0.985);
+    transition-duration: 75ms;
+  }
+}
+
+button:where(:disabled, [aria-disabled="true"]) {
+  cursor: default;
+}
+
+:where(html[data-keyboard-navigation]) :is(button, input, select, textarea, summary, a):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+:where(html[data-keyboard-navigation]) .localSearch:has(input:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+:where(html[data-keyboard-navigation]) .proposal :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--review-focus);
+  outline-offset: 1px;
+}
+
+:where(html:not([data-keyboard-navigation])) :is(button, input, select, textarea, summary, a):focus-visible {
+  outline: none;
+}

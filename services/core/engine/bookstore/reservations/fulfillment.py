@@ -1,5 +1,7 @@
 """Resume a single tool call, then continue gathering evidence for the user's turn."""
 
+from services.core.store.editing.safety import dangerous_call
+
 from ..lookup.report import LookupReport
 from ..lookup.sections import answer
 from .decision.outcome import rejection, with_findings
@@ -35,7 +37,7 @@ class ReservationFlow:
             **pending["action_requests"][0]["args"],
             "request_id": pending.get("operation_id", run["id"]),
         }
-        receipt = await self.gateway.call("reserve_book", args, token)
+        receipt = await dangerous_call("reserve_book", self.gateway, args, token)
         if receipt == {"status": "insufficient_stock"}:
             saved = {**state, "stage": "reporting", "tool_outcome": answer(copy("stock_changed"))}
         else:

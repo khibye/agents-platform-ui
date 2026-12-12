@@ -2,71 +2,73 @@
   display: flex;
   align-items: center;
   min-inline-size: 0;
-  padding-inline: 6px;
-  border-radius: 16px;
-  background: var(--surface-panel);
+  gap: 3px;
+  min-block-size: 36px;
+  /* Match the folder glyph and text columns after the disclosure chevron. */
+  padding-inline: 24px 4px;
+  background: transparent;
 }
 .folderNameForm input {
   min-inline-size: 0;
   flex: 1;
-  padding: 9px 4px;
+  padding: 7px 4px;
   color: var(--text-primary);
   font: inherit;
   font-size: 13px;
+  font-weight: 530;
   background: transparent;
   border: 0;
+  border-bottom: 1px solid var(--border-subtle);
 }
 .folderNameForm button {
   color: var(--menu-trigger-ink);
   width: 27px;
   height: 27px;
+  flex: none;
 }
 .folderNameForm svg {
   width: 14px;
+  height: 14px;
+}
+.folderNameForm .folderNameMark {
+  width: 15px;
+  height: 15px;
+  color: var(--menu-trigger-ink);
+}
+.folderNameForm input::placeholder {
+  color: var(--text-muted);
+}
+.sidebar .folderNameForm button {
+  border-radius: 6px;
 }
 .folderNameForm input:focus-visible {
   outline: none;
 }
-.folderNameForm:focus-within {
-  box-shadow: inset 0 0 0 1px var(--border-subtle);
+:where(html[data-keyboard-navigation]) .folderNameForm input:focus-visible {
+  border-bottom: 2px solid var(--focus-ring);
 }
-.folderOperation {
-  margin-block: 4px 8px;
-  padding: 10px;
-  border-radius: 16px;
-  background: var(--surface-panel);
-  font-size: 12px;
+@media (forced-colors: active) {
+  .folderNameForm input:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
-.folderOperation p {
-  margin: 0 0 8px;
-  overflow-wrap: anywhere;
+@media (pointer: coarse) {
+  .folderNameForm button {
+    min-block-size: var(--touch-target);
+    min-inline-size: var(--touch-target);
+  }
 }
-.folderOperation .folderDestination {
-  display: grid;
-  gap: 4px;
-  margin: 0;
-  color: var(--text-secondary);
+.folderSavingIcon {
+  animation: folderSaving 0.85s linear infinite;
 }
-.folderOperation select {
-  inline-size: 100%;
-  min-inline-size: 0;
-  padding: 6px;
-  border-radius: 9px;
-  border: 1px solid var(--border-subtle);
-  color: var(--text-primary);
-  background: var(--surface-raised);
-  font: inherit;
+@keyframes folderSaving {
+  to {
+    transform: rotate(1turn);
+  }
 }
-.folderOperation > div {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: end;
-  gap: 4px;
-}
-.folderOperation button {
-  padding: 5px 9px;
-}
-.folderOperation button[type='submit'] {
-  color: var(--menu-trigger-active-ink);
-  background: var(--menu-trigger-hover);
+@media (prefers-reduced-motion: reduce) {
+  .folderSavingIcon {
+    animation: none;
+  }
 }

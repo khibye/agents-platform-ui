@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS pagination_secret(
+ id INTEGER PRIMARY KEY CHECK(id=1), secret BLOB NOT NULL
+);

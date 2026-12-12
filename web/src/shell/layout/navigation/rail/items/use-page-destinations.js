@@ -6,21 +6,19 @@ export function usePageDestinations(close) {
   const {
     route,
     chats,
-    session,
     appearance: { t },
   } = useWorkspace();
   const id = route.chatPage ? route.id : chats.chats.find((chat) => !chat.archived)?.id;
   return function destination(area) {
-    const current = route.area === area;
-    const needsAgent = area === 'Single agent' && !id && !session.folders?.length && !current;
+    const current = area === 'Single agent' ? route.chatPage || route.historyAtWorkspace : route.area === area && !route.historyAtWorkspace;
     return {
       label: workspaceName(area, t),
       current,
-      path: needsAgent ? undefined : pathFor(area, id),
+      path: pathFor(area, id),
       visit() {
         close();
-        if (needsAgent) route.open('Agents');
-        else route.nav(area, id, current);
+        if (area === 'Single agent' && !id) route.openHistory();
+        else { route.nav(area, id, current); if (area === 'Single agent') route.sidebar(true); }
       },
     };
   };

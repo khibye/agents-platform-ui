@@ -10,12 +10,18 @@ async def test_formatting_after_approved_write_keeps_evidence_and_never_repeats_
     namespace = harness.open.__func__.__wrapped__.__globals__
     original = namespace["completion"]
     formats = []
+    completed_answer = None
 
     def plain_completion(request):
+        nonlocal completed_answer
         payload = json.loads(request.content)
-        name, answer = next_tool(payload["messages"])
-        if name != "Answer":
-            return original(request)
+        if payload.get("response_format"):
+            answer = completed_answer
+        else:
+            name, answer = next_tool(payload["messages"])
+            if name != "Answer":
+                return original(request)
+            completed_answer = answer
         content = "Here is the branch stock record."
         if payload.get("response_format"):
             assert "tools" not in payload

@@ -1,37 +1,29 @@
-import { useState } from 'react';
-import { folderChoices } from '../../../../folders/paths/folder-choices';
 import { useLocale } from '../../../../../i18n';
 import { useFolders } from '../../state/context';
-import { FolderOperation } from './FolderOperation';
+import { parentChoices, folderMoveTarget } from '../../../../folders/placement/policy';
+import { MoveDestination } from '../../../../folders/picker/operation/MoveDestination';
+import { FolderDialog } from './dialog/FolderDialog';
 
-export function MoveFolder({ folder }) {
-  const { locale, t } = useLocale();
-  const { session, tree } = useFolders();
-  const options = folderChoices(session.folders, locale).filter(
-    (item) => !tree.index.ancestors(item.id).includes(folder.id),
-  );
-  const [target, choose] = useState(folder.parentId ?? '');
+export function MoveFolder({ folder, close, busy, onPending }) {
+  const { t } = useLocale();
+  const { session } = useFolders();
+  const choices = parentChoices(session.folders, folder.id);
+  function perform(parentId) {
+    const latest = folderMoveTarget(session.folders, folder.id, parentId);
+    return latest ? session.moveFolder(latest, parentId) : false;
+  }
   return (
-    <FolderOperation
-      action={t('folders:move')}
-      close={tree.close}
-      perform={() => session.moveFolder(folder, target || null)}
-    >
-      <label className="folderDestination">
-        {t('folders:destination')}
-        <select
-          autoFocus
-          value={target}
-          onChange={(event) => choose(event.target.value)}
-        >
-          <option value="">{t('folders:topLevel')}</option>
-          {options.map((item) => (
-            <option key={item.id} value={item.id}>
-              {item.label}
-            </option>
-          ))}
-        </select>
-      </label>
-    </FolderOperation>
+    <FolderDialog title={t('folders:moveFolder')} close={close} busy={busy}>
+      <MoveDestination
+        folders={choices}
+        current={folder.parentId ?? null}
+        subject={folder.name}
+        perform={perform}
+        close={close}
+        onPending={onPending}
+        topLevel
+        error={session.error}
+      />
+    </FolderDialog>
   );
 }

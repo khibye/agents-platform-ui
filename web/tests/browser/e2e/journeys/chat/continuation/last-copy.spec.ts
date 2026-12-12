@@ -34,7 +34,7 @@ test("two independent approvals for the final copy produce exactly one reservati
     await expect(turn.locator(".answer").first()).toBeVisible();
     await turn.getByRole("button", { name: "Run activity" }).click();
     await expect(
-      turn.getByText("Tool action approved", { exact: true }),
+      turn.getByRole("listitem").filter({ hasText: /^Tool action approved · / }),
     ).toBeVisible();
     const stock = turn.locator('a[href*="' + stockPath + '"]').last();
     await expect(stock).toHaveAttribute("href", store + stockPath);
@@ -42,7 +42,7 @@ test("two independent approvals for the final copy produce exactly one reservati
       /0 copies/,
     );
     await expect(
-      chat.page.getByRole("button", { name: "Stop conversation" }),
+      chat.page.getByRole("button", { name: "Stop chat" }),
     ).toHaveCount(0);
   }
   const results = await Promise.all(

@@ -14,15 +14,23 @@
   background: var(--mode-card-surface);
   color: var(--mode-card-ink);
   transition:
-    transform var(--motion-reveal),
-    box-shadow var(--motion-reveal);
+    transform var(--motion-reveal) var(--motion-settle),
+    box-shadow var(--motion-reveal) ease-out;
 }
 .modeChoices button:nth-child(2) {
   background: var(--orchestration-card-surface);
 }
-.modeChoices button:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--mode-card-hover-shadow);
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .shell .modeChoices button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--mode-card-hover-shadow);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell .modeChoices button:active {
+    transform: scale(0.985);
+    transition-duration: 80ms;
+  }
 }
 .modeChoices button > svg:first-child {
   width: 22px;
@@ -43,30 +51,14 @@
   grid-column: 2;
   grid-row: 1;
 }
-.workspaceShortcuts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 16px 0 38px;
-}
-.workspaceShortcuts button {
-  padding: 7px 11px;
-  color: var(--shortcut-ink);
-  background: var(--shortcut-surface);
-  font-size: 12px;
-}
-.workspaceShortcuts sup {
-  font: inherit;
-  color: var(--shortcut-counter-ink);
+.workspaceOverview .modeChoices {
+  margin-block-end: 32px;
 }
 .recentWork {
   padding: 0 7px;
 }
 .workspaceOverview .resourceMenu {
   margin-top: 22px;
-}
-.workspaceShortcuts button:hover {
-  background: var(--shortcut-hover-surface);
 }
 @media (max-width: 630px) {
   .work main.workspaceOverview {
@@ -84,14 +76,6 @@
   }
   .modeChoices small {
     grid-column: 1/-1;
-  }
-  .workspaceShortcuts {
-    gap: 2px;
-    margin-bottom: 25px;
-  }
-  .workspaceShortcuts button {
-    padding: 6px;
-    font-size: 11px;
   }
 }
 .recentWork .resumeHeading {

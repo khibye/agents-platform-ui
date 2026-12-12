@@ -10,18 +10,18 @@ test("a stale stop cannot stop the same run again after a different tab resumes 
   );
   const second = await openSecondTab(page);
   const stale = await delayControl(second.page);
-  await second.page.getByRole("button", { name: "Stop conversation" }).click();
+  await second.page.getByRole("button", { name: "Stop chat" }).click();
   const delayed = await stale.arrived;
   const old = delayed.request().postDataJSON();
   expect(old.expected_run_version).toEqual(expect.any(Number));
-  await page.getByRole("button", { name: "Stop conversation" }).click();
+  await page.getByRole("button", { name: "Stop chat" }).click();
   const command = page.waitForResponse(
     (r) =>
       r.url().endsWith("/control") &&
       r.request().method() === "POST" &&
       r.request().postDataJSON().action === "continue",
   );
-  await page.getByRole("button", { name: "Continue conversation" }).click();
+  await page.getByRole("button", { name: "Continue chat" }).click();
   const resumed = await command;
   expect(resumed.status()).toBe(200);
   const current = resumed.request().postDataJSON();
@@ -54,9 +54,9 @@ test("steering a silently revised queue item requires reviewing the new wording"
     updated = "Check North instead";
   await first.send(old);
   await expect(page.locator(".queue")).toContainText(old);
-  await page.getByRole("button", { name: "Stop conversation" }).click();
+  await page.getByRole("button", { name: "Stop chat" }).click();
   await expect(
-    page.getByRole("button", { name: "Continue conversation" }),
+    page.getByRole("button", { name: "Continue chat" }),
   ).toBeVisible();
   const second = await openSecondTab(page);
   const stale = await delayControl(second.page);
@@ -76,7 +76,7 @@ test("steering a silently revised queue item requires reviewing the new wording"
   await conflict;
   await expect(second.page.locator(".queue")).toContainText(updated);
   await expect(
-    second.page.getByRole("button", { name: "Continue conversation" }),
+    second.page.getByRole("button", { name: "Continue chat" }),
   ).toBeVisible();
   await expect(second.questions).toHaveCount(1);
   await second.page.getByRole("button", { name: "Steer now" }).click();

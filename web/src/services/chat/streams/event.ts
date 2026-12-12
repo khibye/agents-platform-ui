@@ -51,6 +51,7 @@ export function applyEvent(
   if (event.result) {
     const turn = {
       key: event.run + '-final',
+      position: null,
       format: 'sections',
       answer: event.result.sections.map((s) => s.content).join('\n'),
       result: event.result,

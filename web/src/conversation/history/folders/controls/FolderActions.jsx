@@ -18,20 +18,16 @@ export function FolderActions({ folder }) {
     },
     {
       id: 'moveFolder',
+      opensDialog: true,
       label: t('folders:moveFolder'),
-      action: () => tree.edit({ kind: 'move', id: folder.id }),
+      action: () => tree.edit({ kind: 'move', id: folder.id, folder }),
     },
     {
       id: 'delete',
+      opensDialog: true,
       label: t('folders:deleteFolder'),
-      action: () => tree.edit({ kind: 'delete', id: folder.id }),
+      action: () => tree.edit({ kind: 'delete', id: folder.id, folder }),
     },
   ];
-  return (
-    <Actions
-      historyRow
-      label={t('folders:options', { name: folder.name })}
-      items={items}
-    />
-  );
+  return <Actions historyRow label={t('folders:options', { name: folder.name })} items={items} />;
 }

@@ -74,16 +74,20 @@
   color: var(--delivery-ink);
   box-shadow: var(--stop-shadow);
   transition:
-    transform var(--motion-fast) ease,
+    transform var(--motion-fast) var(--motion-settle),
     box-shadow var(--motion-interaction) ease;
 }
-.chatShell .delivery button:hover:not(:disabled) {
-  filter: none;
-  transform: translateY(-1px);
-  box-shadow: var(--delivery-disabled-shadow);
+@media (hover: hover) {
+  .chatShell .delivery button:hover:enabled {
+    filter: none;
+    box-shadow: var(--delivery-disabled-shadow);
+  }
 }
-.chatShell .delivery button:active:not(:disabled) {
-  transform: scale(0.95);
+@media (prefers-reduced-motion: no-preference) {
+  .chatShell .delivery button:active:enabled {
+    transform: scale(0.95);
+    transition-duration: 75ms;
+  }
 }
 .chatShell .delivery .runIcon svg {
   fill: none;

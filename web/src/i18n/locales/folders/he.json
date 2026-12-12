@@ -1,4 +1,5 @@
 {
+  "section": "תיקיות",
   "newFolder": "תיקייה חדשה",
   "newSubfolder": "תיקיית משנה חדשה",
   "name": "שם התיקייה",
@@ -10,10 +11,23 @@
   "move": "העברה",
   "unfiled": "ללא תיקייה",
   "topLevel": "ברמה העליונה",
-  "noDestinations": "אפשר ליצור תיקייה בהיסטוריה כדי לארגן את השיחה הזאת.",
+  "noDestinations": "אפשר ליצור תיקייה בהיסטוריה כדי לארגן את הצ'אט הזה.",
   "deleteFolder": "מחיקת תיקייה",
-  "deleteHint": "למחוק את התיקייה ״{{name}}״? השיחות ותיקיות המשנה שבתוכה יועברו רמה אחת למעלה.",
+  "deleteHint": "הצ'אטים ותיקיות המשנה יועברו רמה אחת למעלה.",
   "empty": "תיקייה ריקה",
   "save": "שמירה",
-  "cancel": "ביטול"
+  "acknowledgementSaved": "התיקייה נשמרה",
+  "acknowledgementSaving": "התיקייה נשמרת…",
+  "cancel": "ביטול",
+  "dragChat": "גרירת צ'אט לתיקייה",
+  "dragSaving": "מעביר צ'אט…",
+  "dragSaved": "הצ'אט הועבר",
+  "removeFromFolder": "הסרה מהתיקייה",
+  "destinationSearch": "נתיב תיקייה",
+  "destinationPathHelp": "חיפוש לפי שם תיקייה או נתיב",
+  "expandFolder": "הרחבת {{name}}",
+  "collapseFolder": "כיווץ {{name}}",
+  "noMatchingDestinations": "לא נמצאו תיקיות התואמות לנתיב.",
+  "dragFolderSaving": "מעביר תיקייה…",
+  "dragFolderSaved": "התיקייה הועברה"
 }

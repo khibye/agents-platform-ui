@@ -1,0 +1,45 @@
+.notificationSettings {
+  max-width: 580px;
+  margin-block-start: 30px;
+  color: var(--text-secondary);
+}
+.notificationHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-primary);
+}
+.notificationHeading h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 560;
+}
+.notificationSettings p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.notificationSettings .notificationStatus {
+  margin-block: 24px 8px;
+  color: var(--text-primary);
+  font-weight: 560;
+}
+.notificationSettings .notificationAction {
+  min-height: 44px;
+  margin-block: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--surface-panel);
+  color: var(--text-accent);
+  font-weight: 560;
+}
+.notificationSettings .notificationAction:where(:not(:disabled)):hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+.notificationSettings .notificationScope {
+  margin-block-start: 28px;
+}
+.notificationSettings .notificationError {
+  color: var(--danger-ink);
+}

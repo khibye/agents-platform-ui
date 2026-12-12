@@ -1,14 +1,16 @@
 .historyItem {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 1px;
   min-width: 0;
   position: relative;
-  margin-block: 2px;
-  border-radius: 18px;
-  transition: background var(--motion-fast) ease;
+  margin-block: 1px;
+  border-radius: 12px;
+  transition: background-color var(--motion-interaction) ease;
   background: transparent;
 }
+.historyItem:has(.editingTitle) { grid-template-columns: minmax(0, 1fr); }
 .historyItem .thread {
   min-width: 0;
   flex: 1;
@@ -16,8 +18,8 @@
   box-shadow: none;
   background: transparent;
   margin: 0;
-  padding: 10px 30px 10px 12px;
-  padding-inline: 12px 31px;
+  padding: 8px 4px 8px 12px;
+  padding-inline: 12px 4px;
   position: relative;
 }
 .historyItem .ico {
@@ -31,28 +33,31 @@
 .sidebar .sideTitle > span:first-child {
   margin-inline-end: auto;
 }
-.historyItem:is(:hover, :focus-within, .current) {
-  background: var(--thread-action-hover);
+.historyItem:not(.current):is(:hover, :focus-within) {
+  background-color: var(--history-item-hover-surface);
+}
+.historyItem.current {
+  background-color: var(--history-item-current-surface);
 }
 .shell .historyItem .thread.chosen {
   width: 100%;
   box-shadow: none;
   background: transparent;
   margin: 0;
-  padding: 10px 30px 10px 12px;
-  padding-inline: 12px 31px;
+  padding: 8px 4px 8px 12px;
+  padding-inline: 12px 4px;
 }
 .historyItem > .ico {
-  position: absolute;
-  inset-inline-end: 4px;
-  top: 50%;
-  transform: translateY(-50%);
+  position: static;
+  margin-inline-end: 2px;
+  justify-self: end;
+  transform: none;
   opacity: 0;
   transition:
     opacity 0.14s,
     background 0.14s;
 }
-.historyItem:is(:hover, :focus-within, .current) > .ico,
+.historyItem:is(:hover, :focus-within) > .ico,
 .historyItem > .ico[data-state="open"] {
   opacity: 1;
 }
@@ -66,35 +71,12 @@
   gap: 3px;
   margin-inline: 2px;
 }
-.historyItem:is(:hover, :focus-within) {
-  background: transparent;
-}
-.historyItem::before {
-  content: "";
-  position: absolute;
-  inset: 1px 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--motion-interaction);
-  background: var(--history-item-surface);
-  box-shadow: var(--history-item-shadow);
-}
-.historyItem:is(:hover, :focus-within)::before {
-  opacity: 1;
-}
-.historyItem.current {
-  background: var(--history-item-current-surface);
-}
 .shell .historyItem .thread:hover {
   background: transparent;
   transform: none;
 }
-.historyItem:is(:hover, :focus-within) .thread {
+.historyItem:not(.current):is(:hover, :focus-within) .thread {
   color: var(--thread-hover-ink);
-}
-.historyItem.current:hover::before {
-  background: var(--thread-selected-hover-surface);
 }
 .resumeRow .lastVisited {
   margin-inline-start: auto;
@@ -110,4 +92,12 @@
     inset-block-start: 59px;
     height: calc(100dvh - 65px);
   }
+}
+
+.sidebar button.conversationMenu.ico {
+  border-radius: 8px;
+}
+.sidebar
+  button.conversationMenu.ico:is(:hover, :focus-visible, [data-state="open"]) {
+  background: var(--menu-trigger-hover);
 }

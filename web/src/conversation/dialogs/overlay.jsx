@@ -1,23 +1,49 @@
-import { usePanelFocus } from './focus/use-panel-focus';
+import { useLayoutEffect, useRef } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-export function Overlay({ active, modal, onClose, children }) {
-  const focus = usePanelFocus(modal);
+import { usePanelFocus } from './focus/use-panel-focus';
+
+function keepEscape(event, panel) {
+  return event.isComposing || event.keyCode === 229 ||
+    event.target.closest?.('[role="menu"], [role="listbox"]') ||
+    event.target.closest?.('[role="dialog"]') !== panel;
+}
+
+export function Overlay({ active, modal, stage, blocked, onClose, children }) {
+  const focus = usePanelFocus(modal, stage);
+  const isBlocked = () => blocked || Boolean(focus.ref.current?.querySelector('[data-mutation-pending="true"]'));
+  const previous = useRef({ modal, children });
+  useLayoutEffect(() => {
+    if (active) previous.current = { modal, children };
+  }, [active, modal, children]);
+  const content = active ? { modal, children } : previous.current;
+
+  const deleting = ['Delete', 'DeleteFolder'].includes(content.modal);
+  const description = content.modal === 'DeleteFolder' ? 'delete-folder-description' : 'delete-conversation-description';
   return (
-    <Dialog.Root
-      open={active}
-      onOpenChange={(v) => {
-        if (!v) onClose();
-      }}
-    >
+    <Dialog.Root open={active} onOpenChange={(value) => {
+      if (!value && !isBlocked()) onClose();
+    }}>
       <Dialog.Portal>
         <Dialog.Overlay className="veil" />
         <Dialog.Content
-          className={'sheet taskDialog ' + (modal === 'Delete' ? 'deleteDialog' : '')}
+          className={'sheet taskDialog ' + (deleting ? 'deleteDialog' : '')}
+          inert={!active}
           aria-labelledby="panel-heading"
-          aria-describedby={modal === 'Delete' ? 'delete-conversation-description' : undefined}
+          aria-describedby={deleting ? description : undefined}
+          onPointerDownOutside={(event) => { if (isBlocked()) event.preventDefault(); }}
+          onEscapeKeyDown={(event) => {
+            if (isBlocked() || keepEscape(event, focus.ref.current)) event.preventDefault();
+          }}
+          onKeyDownCapture={(event) => {
+            if (event.key !== 'Escape' || keepEscape(event.nativeEvent, event.currentTarget)) return;
+            // Autofocus can precede Radix's document Escape listener while a menu exits.
+            event.preventDefault();
+            event.stopPropagation();
+            if (!isBlocked()) onClose();
+          }}
           {...focus}
         >
-          {children}
+          {content.children}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

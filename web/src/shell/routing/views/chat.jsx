@@ -1,3 +1,4 @@
+import { ChatPresentation } from './transition/ChatPresentation';
 import { Thread } from '../../../conversation/thread';
 import { LoadingStatus } from '../../layout/feedback/status';
 import { useWorkspace } from '../../state/context';
@@ -22,6 +23,7 @@ export function ExistingConversation() {
       </main>
     );
   return (
+    <ChatPresentation identity={[thread.id, agent.id, thread.instance].join('-')}>
     <Thread
       key={[thread.id, agent.id, thread.instance].join('-')}
       chat={thread}
@@ -38,5 +40,6 @@ export function ExistingConversation() {
       }}
       onCreate={(id) => route.nav('Single agent', id, true)}
     />
+    </ChatPresentation>
   );
 }

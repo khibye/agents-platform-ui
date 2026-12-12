@@ -1,0 +1,4 @@
+.historyBoundary { display: flex; justify-content: center; margin-block: 12px; }
+.historyBoundary button { min-height: 36px; padding: 6px 12px; border: 0; background: transparent; color: var(--text-secondary); font-size: 12px; }
+.historyLoading { position: absolute; z-index: 3; inset-block-start: 8px; inset-inline: 16px; width: fit-content; max-width: calc(100% - 32px); margin-inline: auto; padding: 8px 12px; border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--text-secondary); font-size: 12px; }
+.historyLoading button { margin-inline-start: 8px; border: 0; color: var(--text-link); }

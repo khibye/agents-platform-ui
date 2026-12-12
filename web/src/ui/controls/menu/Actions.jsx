@@ -4,13 +4,13 @@ import { MoreHorizontal, Plus } from 'lucide-react';
 import { useLocale } from '../../../i18n';
 import { MenuItem } from './MenuItem';
 
-function MenuTrigger({ label, composer, trigger }) {
+function MenuTrigger({ label, hint, composer, trigger }) {
   return (
     <Dropdown.Trigger
       ref={trigger}
       className={composer ? 'ico' : 'ico conversationMenu'}
       aria-label={label}
-      data-hint={label}
+      data-hint={hint}
     >
       {composer ? <Plus /> : <MoreHorizontal />}
     </Dropdown.Trigger>
@@ -18,12 +18,12 @@ function MenuTrigger({ label, composer, trigger }) {
 }
 
 export function Actions({ label, items, composer = false, historyRow = false }) {
-  const { dir } = useLocale();
+  const { dir, t } = useLocale();
   const selected = useRef(false);
   const trigger = useRef(null);
   function choose(item) {
     selected.current = true;
-    if (item.opensDialog) trigger.current?.focus({ preventScroll: true });
+    if (item.opensDialog || item.restoreFocus) trigger.current?.focus({ preventScroll: true });
     item.action?.();
   }
   function restoreFocus(event) {
@@ -32,7 +32,7 @@ export function Actions({ label, items, composer = false, historyRow = false }) 
   }
   return (
     <Dropdown.Root modal={false} dir={dir}>
-      <MenuTrigger label={label} composer={composer} trigger={trigger} />
+      <MenuTrigger label={label} hint={composer ? label : t('common:actions.more')} composer={composer} trigger={trigger} />
       <Dropdown.Portal>
         <Dropdown.Content
           className="actionList"

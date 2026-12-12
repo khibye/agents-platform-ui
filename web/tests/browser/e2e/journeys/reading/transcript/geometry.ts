@@ -56,3 +56,19 @@ export function responseBoxes(page: Page, selector: string) {
     selector,
   );
 }
+
+export async function readOlder(page: Page, index = 0) {
+  const destination = await page.locator(".transcript").evaluate((pane, index) => {
+    const anchor = pane.querySelectorAll("[data-turn-anchor]")[index]!;
+    const top =
+      pane.scrollTop +
+      anchor.getBoundingClientRect().top -
+      pane.getBoundingClientRect().top -
+      20;
+    return Math.min(Math.max(0, top), pane.scrollHeight - pane.clientHeight);
+  }, index);
+  await page.locator(".turnMarks button").nth(index).click();
+  await expect
+    .poll(async () => (await position(page)).top)
+    .toBeCloseTo(destination, 0);
+}

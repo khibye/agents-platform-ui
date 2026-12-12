@@ -2,7 +2,7 @@ import { useRef } from 'react';
 
 export function useRequestGuard(cache, refresh, report, setError) {
   const inflight = useRef(new Set());
-  async function guarded(key, action, scope) {
+  async function guarded(key, action, scope, onError = report) {
     if (inflight.current.has(key)) return false;
     inflight.current.add(key);
     setError('');
@@ -10,7 +10,7 @@ export function useRequestGuard(cache, refresh, report, setError) {
       await action();
       return true;
     } catch (e) {
-      report(e, scope);
+      onError(e, scope);
       cache.invalidate(key);
       cache.tag = undefined;
       void refresh().catch(report);

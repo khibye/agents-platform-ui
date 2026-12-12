@@ -1,17 +1,25 @@
 import React from 'react';
-import { X } from 'lucide-react';
+import { LoadingSkeleton } from './loading/LoadingSkeleton';
+import { CircleCheck, X } from 'lucide-react';
 import { Icon } from '../../../ui/controls/icon/button';
 import { useWorkspace } from '../../state/context';
 export function Notice() {
   const {
     session,
+    chats,
     appearance: { t },
   } = useWorkspace();
-  if (!session.error) return null;
+  const notice = session.error ? { key: session.error, error: true } : chats.notice;
+  if (!notice) return null;
+  const confirmed = !notice.pending && !notice.error;
+  const dismiss = session.error ? () => session.setError('') : chats.dismissNotice;
+  const undo = !session.error && chats.undoArchive;
   return (
-    <aside role="alert" className="serviceIssue">
-      <span dir="auto">{t(session.error)}</span>
-      <Icon icon={X} label={t('common:actions.dismiss')} click={() => session.setError('')} />
+    <aside role={notice.error ? 'alert' : 'status'} className="serviceIssue">
+      {confirmed && <CircleCheck key={notice.key} className="noticeConfirmed" aria-hidden="true" />}
+      <span dir="auto">{t(notice.key)}</span>
+      {undo && <button className="noticeUndo" onClick={undo}>{t('common:actions.undo')}</button>}
+      {!notice.pending && <Icon icon={X} label={t('common:actions.dismiss')} click={dismiss} />}
     </aside>
   );
 }
@@ -25,6 +33,7 @@ export function LoadingStatus({ chat = false }) {
   return (
     <main aria-busy="true">
       <p role="status">{label}</p>
+      <LoadingSkeleton />
       {session.error && (
         <div className="confirmButtons">
           <button onClick={() => session.guarded('reload', () => session.refresh())}>

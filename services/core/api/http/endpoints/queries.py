@@ -4,6 +4,7 @@ from fastapi import Header, Query
 from services.core.api.contracts import Id
 from services.core.store.threads.index import summaries
 from services.core.store.threads.snapshot import Threads
+from services.core.store.threads.pagination.pages import page
 from services.core.api.http.stream import stream
 
 
@@ -46,3 +47,17 @@ def register_queries(router, store, access, User):
         cursor = after if after is not None else last_event_id or 0
         return stream(store, thread_id, run_id, user.subject, cursor)
 
+
+    @router.get("/threads/{thread_id}/messages")
+    async def messages(
+        thread_id: Id, user: User,
+        before: Annotated[str | None, Query(min_length=1, max_length=1024)] = None,
+        after: Annotated[str | None, Query(min_length=1, max_length=1024)] = None,
+        around: Id | None = None,
+        limit: Annotated[int, Query(ge=1, le=100)] = 40,
+    ):
+        with store.read() as db:
+            db.execute("BEGIN")
+            Threads.get(db, user.subject, thread_id)
+            return page(db, user.subject, thread_id, before=before, after=after, around=around,
+                        limit=limit)

@@ -1,12 +1,14 @@
 import { useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { LiveEdge } from './reading/live-edge';
 import { observeTranscript } from './reading/observe';
+import { useSendHandoff } from './reading/use-send-handoff';
 
 export function useTranscriptScroll(chat) {
   const feed = useRef(null);
   const observer = useRef(null);
   const [showJump, setShowJump] = useState(false);
   const [edge] = useState(() => new LiveEdge(setShowJump));
+  const handoff = useSendHandoff(edge);
   const [sent, markSent] = useState(false);
   const [readerRevision, dismissPreview] = useReducer((value) => value + 1, 0);
 
@@ -19,7 +21,11 @@ export function useTranscriptScroll(chat) {
     attach();
     dismissPreview();
     markSent(true);
-    if (feed.current) edge.sync(feed.current);
+    handoff.begin();
+    if (feed.current) {
+      feed.current.scrollTo({ top: feed.current.scrollHeight, behavior: 'instant' });
+      edge.sync(feed.current);
+    }
   }
 
   useLayoutEffect(() => {
@@ -41,9 +47,10 @@ export function useTranscriptScroll(chat) {
     bottom,
     readerRevision,
     dismissPreview,
+    cancelHandoff: handoff.cancel,
     detach: edge.detach,
     attach,
-    onScroll: (event) => edge.observe(event.currentTarget),
+    onScroll: handoff.observe,
     running: sent || ['running', 'stopped'].includes(chat.state),
   };
 }

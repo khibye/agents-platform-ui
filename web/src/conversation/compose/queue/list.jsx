@@ -9,7 +9,7 @@ export function Queue({ chat, commands }) {
   const { editing } = commands.draft;
   const rows = chat.queue.filter((item) => item.id !== editing);
   const reorder = useReorder(chat, rows, editing, commands.queue);
-  if (!chat.queue.length && !chat.queuePaused) return null;
+  if (!chat.queue.length) return null;
   const toggle = () => commands.queue({ action: chat.queuePaused ? 'resume' : 'pause' });
   const delivery = chat.state !== 'approval' && (
     <QueueDelivery paused={chat.queuePaused} toggle={toggle} />

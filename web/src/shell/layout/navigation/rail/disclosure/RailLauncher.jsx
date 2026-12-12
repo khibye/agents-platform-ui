@@ -1,4 +1,4 @@
-import { PanelLeft } from 'lucide-react';
+import { PanelLeft, X } from 'lucide-react';
 import { useLocale } from '../../../../../i18n';
 
 export function RailLauncher({ disclosure }) {
@@ -13,7 +13,10 @@ export function RailLauncher({ disclosure }) {
       aria-expanded={disclosure.open}
       onClick={disclosure.toggle}
     >
-      <PanelLeft aria-hidden="true" />
+      <span className="railLauncherIcon" aria-hidden="true">
+        <PanelLeft />
+        <X />
+      </span>
     </button>
   );
 }

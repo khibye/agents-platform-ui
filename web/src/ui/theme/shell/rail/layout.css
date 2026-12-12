@@ -11,9 +11,10 @@
   z-index: 4;
   top: var(--toolbar-height);
   bottom: 0;
-  left: 0;
+  inset-inline-start: 0;
   width: var(--page-rail-width);
-  padding: 18px 6px 18px 8px;
+  padding-block: 18px;
+  padding-inline: 8px 6px;
   background: var(--surface-frame);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -21,7 +22,7 @@
   scrollbar-color: var(--border-subtle) transparent;
 }
 .workspaceRail ~ .shell {
-  margin-left: var(--page-rail-width);
+  margin-inline-start: var(--page-rail-width);
 }
 .railDestinations,
 .railGroup {
@@ -29,6 +30,7 @@
   justify-items: center;
 }
 .railDestinations {
+  position: relative;
   gap: 20px;
 }
 .railGroup {
@@ -42,7 +44,7 @@
   position: fixed;
   z-index: 9;
   top: 6px;
-  left: 8px;
+  inset-inline-start: 8px;
   padding: 9px 15px;
   border-radius: var(--radius-pill);
   background: var(--surface-raised);

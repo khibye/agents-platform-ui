@@ -25,11 +25,11 @@ test("locale changes preserve interpolated mixed-script user content", () => {
   const title = "דו״ח Project A";
   assert.equal(
     forLocale("he")("chat:thread.optionsFor", { title }),
-    "אפשרויות שיחה · " + title,
+    "אפשרויות צ'אט · " + title,
   );
   assert.equal(
     forLocale("en")("chat:thread.optionsFor", { title }),
-    "Conversation options · " + title,
+    "Chat options · " + title,
   );
   assert.equal(directionOf("he"), "rtl");
   assert.equal(formatsFor("en").formatPercent(0.98), "98%");
@@ -47,6 +47,25 @@ test("each language selects its own plural categories", () => {
     forLocale("en")("chat:queue.count", { count: 1 }),
     "1 queued message",
   );
+});
+
+test("interface labels consistently call saved threads chats in both languages", () => {
+  function values(value) {
+    return typeof value === "string"
+      ? [value]
+      : Object.values(value).flatMap(values);
+  }
+  assert.deepEqual(
+    values(resources.en).filter((value) => /\bconversations?\b/i.test(value)),
+    [],
+  );
+  assert.deepEqual(
+    values(resources.he).filter((value) => /שיחה|שיחות/.test(value)),
+    [],
+  );
+  assert.equal(forLocale("en")("chat:thread.new"), "New chat");
+  assert.equal(forLocale("he")("chat:thread.new"), "צ'אט חדש");
+  assert.equal(forLocale("he")("chat:management.restoreDone"), "הצ'אט שוחזר");
 });
 
 test("production interface copy uses semantic keys present in every language", async () => {

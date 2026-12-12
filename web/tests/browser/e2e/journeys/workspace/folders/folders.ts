@@ -39,13 +39,18 @@ export class Folders {
   async moveChat(path: string) {
     await this.page
       .locator(".pinnedChatTitle")
-      .getByRole("button", { name: "Conversation options" })
+      .getByRole("button", { name: "Chat options" })
       .click();
     await this.page.getByRole("menuitem", { name: "Move to folder" }).click();
     const picker = this.page.getByRole("dialog", { name: "Move to folder" });
+    await expect(
+      picker.getByRole("button", { name: "Unfiled", exact: true }),
+    ).toHaveCount(0);
+    await picker.getByRole("textbox", { name: "Folder path" }).fill(path);
     await picker
       .getByRole("button", { name: path, exact: true })
       .press("Enter");
+    await picker.getByRole("button", { name: "Move", exact: true }).click();
     await expect(picker).toBeHidden();
   }
 }

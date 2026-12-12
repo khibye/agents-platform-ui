@@ -3,8 +3,8 @@ import { expect, test } from "../../../../../coverage/fixture";
 import { prepareCandidate } from "../../../visual/reference/states";
 
 const labels = {
-  en: { menu: "Pages", workspace: "Workspace", schedule: "Schedules" },
-  he: { menu: "דפים", workspace: "סביבת עבודה", schedule: "תזמונים" },
+  en: { menu: "Pages", workspace: "Workspace", notifications: "Notifications" },
+  he: { menu: "דפים", workspace: "סביבת עבודה", notifications: "התראות" },
 };
 
 async function checkHover(link: Locator, title: string) {
@@ -32,20 +32,20 @@ for (const language of ["en", "he"] as const) {
       await expect(nav).toBeVisible();
       expect((await nav.boundingBox())!.x).toBeLessThan(32);
       await expect(current).toHaveAccessibleName(names.workspace);
-      const schedule = nav.getByRole("link", {
-        name: names.schedule,
+      const notifications = nav.getByRole("link", {
+        name: names.notifications,
         exact: true,
       });
-      await expect(schedule).toHaveAttribute("href", /#\/schedules$/);
-      if (size === "desktop") await checkHover(schedule, names.schedule);
-      await schedule.focus();
+      await expect(notifications).toHaveAttribute("href", /#\/notifications$/);
+      if (size === "desktop") await checkHover(notifications, names.notifications);
+      await notifications.focus();
       await page.keyboard.press("Enter");
-      await expect(page).toHaveURL(/schedules$/);
+      await expect(page).toHaveURL(/notifications$/);
       if (size === "mobile") {
         await expect(toggle).toHaveAttribute("aria-expanded", "false");
         await toggle.click();
       }
-      await expect(current).toHaveAccessibleName(names.schedule);
+      await expect(current).toHaveAccessibleName(names.notifications);
       if (size === "mobile") await page.keyboard.press("Escape");
       await page.goBack();
       if (size === "mobile") await toggle.click();

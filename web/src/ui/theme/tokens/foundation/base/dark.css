@@ -1,4 +1,5 @@
 html[data-theme="dark"] {
+  --focus-ring: #c5a0bc;
   --button-hover-surface: #51414e;
   --button-hover-ink: #fff;
   --page-scrollbar: #616166 transparent;

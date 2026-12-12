@@ -1,12 +1,12 @@
-import { useLayoutEffect, useRef, type RefObject } from 'react';
+import { useLayoutEffect, type RefObject } from 'react';
 import { previewTop } from '../geometry';
 
 export function usePreviewPosition(
+  card: RefObject<HTMLDivElement | null>,
   rail: RefObject<HTMLDivElement | null>,
   index: number,
   count: number,
 ) {
-  const card = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const preview = card.current,
       list = rail.current;
@@ -31,6 +31,5 @@ export function usePreviewPosition(
       observer.disconnect();
       list.removeEventListener('scroll', place);
     };
-  }, [rail, index, count]);
-  return card;
+  }, [card, rail, index, count]);
 }

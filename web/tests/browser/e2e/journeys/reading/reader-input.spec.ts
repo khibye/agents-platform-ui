@@ -47,7 +47,15 @@ test('composition commit and multiline editing preserve the draft across viewpor
   await editor.evaluate((element) => {
     element.scrollTop = 0;
   });
-  await expect(page.locator('.sidebar')).toHaveCount(0);
+  const history = page.locator('.historyRail');
+  await expect(history).toHaveAttribute('data-open', 'false');
+  await expect(history).toHaveAttribute('aria-hidden', 'true');
+  await expect(history).toHaveAttribute('inert', '');
+  await expect(page.locator('.sidebar')).toBeHidden();
+  await expect.poll(() => history.evaluate(element => {
+    const bounds = element.getBoundingClientRect();
+    return Math.max(0, Math.min(innerWidth, bounds.right) - Math.max(0, bounds.left));
+  })).toBeLessThanOrEqual(1);
   await expect(thumb).toBeInViewport({ ratio: 1 });
   await expect.poll(() => editor.evaluate((element) => element.clientHeight)).toBeGreaterThan(100);
   await thumb.hover();
@@ -77,9 +85,15 @@ test.describe('touch reader', () => {
     await marks.nth(31).tap();
     await expect(page.locator('.turnPreview')).toBeVisible();
     expect(await feed.evaluate((el) => el.scrollTop)).toBe(top);
+    const destination = await feed.evaluate(pane => {
+      const anchor = pane.querySelectorAll('[data-turn-anchor]')[31];
+      const top = pane.scrollTop + anchor.getBoundingClientRect().top - pane.getBoundingClientRect().top - 20;
+      return Math.min(Math.max(0, top), pane.scrollHeight - pane.clientHeight);
+    });
     await page.locator('.turnPrompt').tap();
     await expect(marks.nth(31)).toHaveAttribute('aria-current', 'location');
     await expect(page.locator('.turnPreview')).toHaveCount(0);
-    expect(await feed.evaluate((el) => el.scrollTop)).toBeLessThan(top);
+    await expect.poll(() => feed.evaluate((el) => el.scrollTop)).toBeCloseTo(destination, 0);
+    expect(destination).toBeLessThan(top);
   });
 });

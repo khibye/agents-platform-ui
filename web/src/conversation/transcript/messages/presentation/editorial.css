@@ -1,0 +1,134 @@
+:root .chatShell .transcript .question.userMessage {
+  --message-edit-size: 24px;
+  --message-edit-gap: 10px;
+  --edit-actions-gap: 4px;
+  --message-inline-padding: 14px;
+  position: relative;
+  background: var(--user-message-surface);
+  color: var(--text-primary);
+  border: 0;
+  border-right: 2px solid var(--user-message-edge);
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--message-edit-gap);
+  min-width: 168px;
+  --message-max-width: 90%;
+  --message-edit-limit: 540px;
+  max-width: var(--message-max-width);
+  padding: 8px var(--message-inline-padding);
+  white-space: normal;
+  margin-left: auto;
+  margin-right: 0;
+}
+:root
+  .chatShell
+  .transcript
+  .question.userMessage:is(
+    :has(.messageEditor),
+    :not(:has(.userMessageFooter))
+  ) {
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 0;
+}
+.userMessage .messageEditor {
+  grid-column: 1 / -1;
+}
+.userMessageText {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.userMessageFooter {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  margin: 0;
+  align-self: end;
+  min-height: var(--message-edit-size);
+  min-width: var(--message-edit-size);
+  color: var(--user-message-footer-ink);
+}
+.userMessage :is(.messageEditButton, .messageCancelButton) {
+  min-width: var(--message-edit-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  min-height: var(--message-edit-size);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--user-message-footer-ink);
+}
+.userMessage :is(.messageEditButton, .messageCancelButton):active {
+  transform: none;
+}
+:is(.messageEditButton, .messageCancelButton) svg {
+  width: 13px;
+  height: 13px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .userMessage .messageEditButton {
+    opacity: 0;
+    transition: opacity var(--motion-fast);
+  }
+  .userMessage:is(:hover, :focus-within) .messageEditButton {
+    opacity: 1;
+  }
+}
+.userMessage :is(.messageEditButton, .messageCancelButton):hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+@media (pointer: coarse) {
+  :root .chatShell .transcript .question.userMessage {
+    --message-edit-size: 44px;
+  }
+}
+@media (max-width: 820px) {
+  :root .chatShell .transcript .question.userMessage {
+    --message-max-width: 96%;
+    --message-inline-padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .userMessage :is(.messageEditButton, .messageCancelButton) {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  :root .chatShell .transcript .question.userMessage {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    border-right-width: 2px;
+  }
+  .userMessageFooter,
+  .userMessage :is(.messageEditButton, .messageCancelButton) {
+    color: CanvasText;
+  }
+}
+
+.userMessage[data-edit-anchor] > .userMessageFooter {
+  position: absolute;
+  inset-inline-end: var(--message-inline-padding);
+  z-index: 1;
+}
+.userMessage[data-edit-anchor="bottom"] > .userMessageFooter {
+  inset-block-end: var(--edit-trigger-offset);
+}
+.userMessage[data-edit-anchor="top"] > .userMessageFooter {
+  inset-block-start: var(--edit-trigger-offset);
+}
+
+.userMessage[data-edit-anchor] {
+  inline-size: var(--edit-draft-width, var(--edit-message-width));
+}
+.userMessage[data-edit-anchor="top"] {
+  --edit-control-start: var(--edit-trigger-offset);
+}
+.userMessage[data-edit-anchor="bottom"] {
+  --edit-control-end: var(--edit-trigger-offset);
+}

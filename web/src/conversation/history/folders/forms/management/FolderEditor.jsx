@@ -1,22 +1,33 @@
-import { useLocale } from '../../../../../i18n';
+import { useEffect, useState } from 'react';
 import { useFolders } from '../../state/context';
+import { Overlay } from '../../../../dialogs/overlay';
 import { MoveFolder } from './MoveFolder';
 import { FolderOperation } from './FolderOperation';
 
-export function FolderEditor({ folder }) {
+export function FolderEditor() {
   const { session, tree } = useFolders();
-  const { t } = useLocale();
-  if (tree.editor?.id !== folder.id) return null;
-  if (tree.editor.kind === 'move') return <MoveFolder folder={folder} />;
-  if (tree.editor.kind !== 'delete') return null;
+  const [busy, setBusy] = useState(false);
+  const { folder, kind } = tree.editor ?? {};
+  const stale =
+    folder &&
+    !busy &&
+    !session.folders.some((item) => item.id === folder.id && item.revision === folder.revision);
+  function close() {
+    tree.close({ restoreFocus: false });
+  }
+  useEffect(() => {
+    if (stale) close();
+  }, [stale]);
+  const active = Boolean(folder && !stale);
+  const props = { folder, close, busy, onPending: setBusy };
   return (
-    <FolderOperation
-      focusCancel
-      action={t('folders:deleteFolder')}
-      perform={() => session.deleteFolder(folder)}
-      close={tree.close}
+    <Overlay
+      active={active}
+      modal={kind === 'move' ? 'MoveFolder' : 'DeleteFolder'}
+      blocked={busy}
+      onClose={close}
     >
-      <p>{t('folders:deleteHint', { name: folder.name })}</p>
-    </FolderOperation>
+      {kind === 'move' ? <MoveFolder {...props} /> : <FolderOperation {...props} />}
+    </Overlay>
   );
 }

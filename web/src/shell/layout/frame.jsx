@@ -1,4 +1,6 @@
 import { Tooltips } from '../../ui/hints/TooltipLayer';
+import { usePointerFeedback } from '../../ui/controls/pointer/use-pointer-feedback';
+import { useKeyboardNavigation } from '../../ui/controls/focus/use-keyboard-navigation';
 import { useWorkspace } from '../state/context';
 import { WorkspaceContent } from './content/WorkspaceContent';
 import { Notice } from './feedback/status';
@@ -11,6 +13,8 @@ import { useRailDisclosure } from './navigation/rail/disclosure/use-rail-disclos
 
 export function WorkspaceShell() {
   const disclosure = useRailDisclosure();
+  usePointerFeedback();
+  useKeyboardNavigation();
   const {
     route,
     appearance: { lang },

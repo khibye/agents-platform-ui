@@ -1,7 +1,10 @@
-import { Sidebar } from '../../../conversation/history/sidebar';
-import { useWorkspace } from '../../state/context';
+import "./history-rail.css";
+import { useHistoryWidth } from "./history/use-width";
+import { WidthDivider } from "./history/WidthDivider";
+import { Sidebar } from "../../../conversation/history/sidebar";
+import { useWorkspace } from "../../state/context";
 
-export function HistoryPanel({ collapsible = false }) {
+function HistoryPanel({ resizeHandle }) {
   const {
     route,
     appearance: { t },
@@ -11,12 +14,15 @@ export function HistoryPanel({ collapsible = false }) {
   return (
     <Sidebar
       t={t}
+      resizeHandle={resizeHandle}
       chats={chats.chats}
       selected={route.id}
       select={route.select}
+      selectSearchChat={route.selectSearchChat}
+      selectSearchFolder={route.selectSearchFolder}
+      historyTarget={route.historyTarget}
       account={account}
       open={route.open}
-      collapse={collapsible ? () => route.sidebar(false) : undefined}
       searching={route.searching}
       query={route.query}
       filter={route.filter}
@@ -30,6 +36,30 @@ export function HistoryPanel({ collapsible = false }) {
 }
 
 export function HistoryRail() {
-  const { route } = useWorkspace();
-  return route.side && route.chatPage ? <HistoryPanel collapsible /> : null;
+  const {
+    route,
+    account,
+    appearance: { t },
+  } = useWorkspace();
+  const sizing = useHistoryWidth(account.subject);
+  if (!route.chatPage && !route.historyAtWorkspace) return null;
+  return (
+    <div
+      id="workspace-history"
+      className="historyRail"
+      data-open={route.side}
+      aria-hidden={!route.side}
+      inert={!route.side ? true : undefined}
+      style={{ "--history-width": `${sizing.width}px` }}
+    >
+      <HistoryPanel
+        resizeHandle={
+          <WidthDivider
+            sizing={sizing}
+            label={t("common:navigation.resizeHistory")}
+          />
+        }
+      />
+    </div>
+  );
 }

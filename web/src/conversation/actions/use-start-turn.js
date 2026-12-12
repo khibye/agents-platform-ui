@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { expectArrival } from '../transcript/arrival/intent';
 
 export function useStartTurn({ chat, agent, lang, session, onCreate }) {
   const newId = useRef(null);
@@ -14,7 +15,12 @@ export function useStartTurn({ chat, agent, lang, session, onCreate }) {
     const id = creating ? (newId.current ??= crypto.randomUUID()) : chat.id;
     const accepted = await session.submit(id, agent, prompt, lang);
     if (creating) {
-      if (mounted.current) onCreate(id);
+      // Only an active draft needs to carry the arrival across a route change.
+      // Acknowledgements after navigation must reopen as ordinary history.
+      if (mounted.current) {
+        expectArrival(id);
+        onCreate(id);
+      }
       if (chat.title) await session.metadata(accepted, { title: chat.title });
     }
   };

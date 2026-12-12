@@ -10,7 +10,7 @@ tools/tact start
 
 Add `ZAI_API_KEY=your-key-here` to `services/core/.env` to enable the Deep Agent. The Core reads that file at run time.
 
-Open [the workspace](http://localhost:5173/). The local launcher binds services to loopback. Its mock issuer signs in the example organizational user. Ask Bookstore “Is Piranesi available at Central?” and open its stock record. Try “Reserve one copy of Piranesi at West” to inspect the approval workflow. These actions use local demo inventory and conversation storage under `.data/`. Ctrl-C stops the supervised stack. Use `tools/tact dev` for frontend hot reload.
+Open [the workspace](http://localhost:5173/). The local launcher binds services to loopback. Its mock issuer signs in the example organizational user. Ask Bookstore “Is Piranesi available at Central?” and open its stock record. Try “Reserve one copy of Piranesi at West” to inspect the approval workflow. These actions use local demo inventory and chat storage under `.data/`. Ctrl-C stops the supervised stack. Use `tools/tact dev` for frontend hot reload.
 
 ## Release checks
 
@@ -29,7 +29,7 @@ The end-to-end runner builds a production bundle on a separate set of loopback p
 
 Deploy the static client from `web/dist/` after configuring the public service URLs at build time. Set `VITE_CORE_URL`, `VITE_WORKSPACE_URL`, `VITE_AGENT_ORIGINS` and `VITE_EVIDENCE_ORIGINS` for the relevant destinations. Use comma-separated origin lists for agent and evidence destinations. Configure `VITE_OIDC_ISSUER`, `VITE_OIDC_CLIENT_ID`, `VITE_OIDC_RESOURCE` and `VITE_OIDC_SCOPE` with the organization's identity team. Values prefixed VITE are public. Register the exact callback and sign-out URLs. Serve the release through HTTPS with the matching explicit connect origins in `TACT_BROWSER_CONNECT_ORIGINS`. The bundled host serves only the application entry routes and fingerprinted assets. Publish new assets before replacing the HTML entry, and retain previous hashed assets for established tabs.
 
-Corporate rollout needs acceptance against the real issuer, signing keys, scopes, redirect registration, enterprise browser policies and downstream OBO exchange. The local sign-in service and bookstore Deep Agent are development fixtures. The real Core requires the stream, interrupt, versioning, idempotency and recovery contract documented in [the Core guide](../../services/core/README.md). Configure, retain and back up organizational conversation data according to the operator's policies. Exercise restore, key rotation and failover in that environment. The local mock Core uses one SQLite worker. The [workspace guide](../../services/workspace/docs/README.md) describes the PostgreSQL option and ownership boundaries.
+Corporate rollout needs acceptance against the real issuer, signing keys, scopes, redirect registration, enterprise browser policies and downstream OBO exchange. The local sign-in service and bookstore Deep Agent are development fixtures. The real Core requires the stream, interrupt, versioning, idempotency and recovery contract documented in [the Core guide](../../services/core/README.md). Configure, retain and back up organizational chat data according to the operator's policies. Exercise restore, key rotation and failover in that environment. The local mock Core uses one SQLite worker. The [workspace guide](../../services/workspace/docs/README.md) describes the PostgreSQL option and ownership boundaries.
 
 ## Design decisions checked against external guidance
 

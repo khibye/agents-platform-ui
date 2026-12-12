@@ -1,32 +1,59 @@
 {
+  "messageEdit": {
+    "action": "Edit message",
+    "field": "Edit your message",
+    "save": "Save and regenerate",
+    "saving": "Saving message…",
+    "explanation": "Replaces this message and everything after it.",
+    "queueNote": "Queued messages stay paused.",
+    "composerPaused": "Finish editing the earlier message to continue writing here.",
+    "conflict": "This chat changed. Your draft is kept. Review the refreshed chat before saving again.",
+    "failed": "Couldn’t save the message. Your draft is kept. Try again.",
+    "unavailable": "This message can no longer be edited. Your draft is kept so you can copy it before cancelling."
+  },
   "thread": {
-    "details": "Conversation details",
-    "loading": "Opening conversation…",
-    "unavailable": "Conversation unavailable",
-    "new": "New conversation",
-    "messages": "Conversation messages",
-    "options": "Conversation options",
-    "optionsFor": "Conversation options · {{title}}"
+    "details": "Chat details",
+    "loading": "Opening chat…",
+    "unavailable": "Chat unavailable",
+    "new": "New chat",
+    "messages": "Chat messages",
+    "options": "Chat options",
+    "optionsFor": "Chat options · {{title}}"
   },
   "history": {
+    "conversations": "Chats",
+    "working": "Answer in progress",
+    "resizeSections": "Resize {{before}} and {{after}}",
+    "browse": "Browse chats",
     "title": "History",
-    "search": "Search conversations",
-    "noMatches": "No matching conversations",
+    "search": "Search",
+    "noMatches": "No matching chats",
     "archived": "Archived",
-    "archivedTitle": "Archived conversations",
-    "restore": "Restore conversation · {{title}}",
-    "noArchived": "No archived conversations."
+    "archivedTitle": "Archived chats",
+    "restore": "Restore chat · {{title}}",
+    "noArchived": "No archived chats."
   },
   "actions": {
-    "rename": "Rename conversation",
-    "share": "Share conversation · preview",
+    "rename": "Rename chat",
+    "share": "Share chat · preview",
     "export": "Export transcript · preview",
-    "archive": "Archive conversation",
-    "delete": "Delete conversation"
+    "archive": "Archive chat",
+    "delete": "Delete chat"
   },
   "delete": {
-    "title": "Delete conversation?",
-    "explanation": "This permanently removes the conversation and its messages."
+    "title": "Delete chat?",
+    "explanation": "This permanently removes the chat and its messages."
+  },
+  "management": {
+    "deletePending": "Deleting chat…",
+    "deleteDone": "Chat deleted",
+    "deleteFailed": "Couldn’t delete the chat. Try again.",
+    "archivePending": "Archiving chat…",
+    "archiveDone": "Chat archived",
+    "archiveFailed": "Couldn’t archive the chat. Try again.",
+    "restorePending": "Restoring chat…",
+    "restoreDone": "Chat restored",
+    "restoreFailed": "Couldn’t restore the chat. Try again."
   },
   "approval": {
     "required": "Approval required",
@@ -37,6 +64,7 @@
     "rejectedShort": "Action rejected",
     "rejected": "Tool action rejected",
     "confirmDecisions": "Confirm decisions",
+    "acknowledgementSending": "Submitting decision…",
     "decrease": "Decrease {{field}}",
     "increase": "Increase {{field}}",
     "arguments": "Action arguments",
@@ -69,14 +97,15 @@
   },
   "run": {
     "activity": "Run activity",
-    "stop": "Stop conversation",
-    "stopping": "Stopping conversation…",
-    "continue": "Continue conversation",
+    "stop": "Stop chat",
+    "stopping": "Stopping chat…",
+    "continue": "Continue chat",
     "steerAndContinue": "Steer and continue",
     "liveActivity": "Run activity · {{message}}",
     "working": "I’m on it",
     "completed": "Response ready",
-    "stopped": "Conversation stopped"
+    "stopped": "Chat stopped",
+    "stoppedShort": "Stopped"
   },
   "queue": {
     "pause": "Pause queue",
@@ -103,7 +132,7 @@
     "itemsInReply_one": "One item in this response",
     "itemsInReply_other": "{{count, number}} items in this response",
     "movePanel": "Move panel",
-    "movePanelHelp": "Move panel. Drag the header, click to switch sides, or use arrow keys. Home resets its position.",
+    "movePanelHelp": "Drag this heading to move the panel. With keyboard focus, use arrow keys to move, Home to reset, or Enter to switch sides.",
     "unresolvedCount": "Unresolved ({{count, number}})",
     "unresolved": "Unresolved"
   },
@@ -120,5 +149,13 @@
     },
     "calls_one": "One call",
     "calls_other": "{{count, number}} calls"
+  },
+  "paging": {
+    "loadingOlder": "Loading earlier messages…",
+    "loadingTarget": "Opening this turn…",
+    "loadOlder": "Load earlier messages",
+    "loadBetween": "Load messages in between",
+    "failed": "Couldn’t load these messages. Try again.",
+    "retry": "Try again"
   }
 }

@@ -1,10 +1,13 @@
 @media (max-width: 820px) {
   .workspaceRail ~ .shell {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
   .globalbar:has(.railLauncher) {
     position: sticky;
     padding-left: 52px;
+  }
+  .globalbar:has(.toolbarNavigation[dir="rtl"]) {
+    padding-left: var(--toolbar-inline-padding);
   }
   .globalbar .railLauncher {
     display: grid;
@@ -16,13 +19,34 @@
     padding: 0;
     color: var(--menu-trigger-ink);
   }
+  .toolbarNavigation[dir="rtl"] .railLauncher {
+    position: static;
+    flex: none;
+  }
   .railLauncher[aria-expanded="true"] {
     background: var(--menu-trigger-hover);
   }
+  .railLauncherIcon {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+  }
+  .railLauncherIcon svg {
+    grid-area: 1 / 1;
+  }
+  .railLauncherIcon svg:last-child,
+  .railLauncher[aria-expanded="true"] .railLauncherIcon svg:first-child {
+    opacity: 0;
+  }
+  .railLauncher[aria-expanded="true"] .railLauncherIcon svg:last-child {
+    opacity: 1;
+  }
   .workspaceRail {
+    --pages-safe-start: env(safe-area-inset-left);
     display: none;
     top: calc(var(--toolbar-height-compact) + 4px);
-    left: max(8px, env(safe-area-inset-left));
+    inset-inline-start: max(8px, var(--pages-safe-start));
     bottom: auto;
     width: min(232px, calc(100vw - 16px));
     max-height: calc(
@@ -36,9 +60,11 @@
     box-shadow: var(--action-list-shadow);
     z-index: 8;
   }
+  [dir="rtl"] .workspaceRail {
+    --pages-safe-start: env(safe-area-inset-right);
+  }
   .workspaceRail[data-open="true"] {
     display: block;
-    animation: surfaceIn var(--motion-fast) ease-out;
   }
   .railDestinations,
   .railGroup {
@@ -59,8 +85,36 @@
     font-size: 14px;
     font-weight: 520;
   }
-  .railDestination[aria-current="page"]::before {
+  .railCurrent::before {
     content: none;
+  }
+}
+@media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
+  .workspaceRail {
+    opacity: 0;
+    translate: 0 3px;
+    pointer-events: none;
+    interactivity: inert;
+    transition:
+      opacity var(--motion-fast) ease-out,
+      translate var(--motion-fast) ease-out,
+      display var(--motion-fast) allow-discrete;
+  }
+  .workspaceRail[data-open="true"] {
+    opacity: 1;
+    translate: none;
+    pointer-events: auto;
+    interactivity: auto;
+  }
+  @starting-style {
+    .workspaceRail[data-open="true"] {
+      opacity: 0;
+      translate: 0 3px;
+    }
+  }
+  .railLauncherIcon svg {
+    transition:
+      opacity var(--motion-fast) ease-out;
   }
 }
 @media (max-width: 400px) {

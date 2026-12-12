@@ -23,7 +23,7 @@ button.liveStatus:is(:hover, :focus-visible, [aria-expanded="true"]) {
   color: var(--text-accent);
   background: color-mix(in srgb, var(--live-ink) 9%, transparent);
 }
-button.liveStatus:focus-visible {
+:where(html[data-keyboard-navigation]) button.liveStatus:focus-visible {
   outline: 2px solid var(--live-ink);
   outline-offset: 2px;
 }

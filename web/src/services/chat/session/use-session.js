@@ -44,6 +44,7 @@ export function useSession(selected) {
     ...folderActions,
     folders: cache.folders,
     chats,
+    subscribeCompletions: cache.subscribeCompletions,
     error,
     setError,
     guarded,

@@ -28,8 +28,7 @@
   font-size: 13px;
   line-height: 1.55;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .appHint {
-    animation: hintReveal 0.13s ease-out;
-  }
+.appHint {
+  --surface-shift: 0 2px;
+  --surface-duration: 130ms;
 }

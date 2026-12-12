@@ -1,8 +1,5 @@
 import {
-  Brain,
-  CalendarDays,
   ChartNoAxesColumn,
-  Clock3,
   Globe2,
   Mail,
   Palette,
@@ -12,8 +9,6 @@ import {
 
 export const screenRows = {
   Orchestration: { performance: ChartNoAxesColumn, correspondence: Mail, briefing: Workflow },
-  Schedules: { briefing: CalendarDays, digest: Clock3 },
-  Memory: { pickup: Brain, timezone: Globe2 },
   Preferences: { language: Globe2, appearance: Palette, account: ShieldCheck },
 };
 export function screenValue(area, row, t, { dark, principal }) {

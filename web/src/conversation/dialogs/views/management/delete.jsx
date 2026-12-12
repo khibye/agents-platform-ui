@@ -1,6 +1,15 @@
-import React from 'react';
+import { useState } from 'react';
 import { MessageCircle } from 'lucide-react';
-export function DeleteConversation({ target, remove, close, t }) {
+
+export function DeleteConversation({ target, remove, close, t, busy }) {
+  const [failed, setFailed] = useState(false);
+
+  async function confirm() {
+    if (busy || !target) return;
+    setFailed(false);
+    if (!(await remove(target, true))) setFailed(true);
+  }
+
   return (
     <>
       <p className="deleteTarget" dir="auto">
@@ -10,14 +19,16 @@ export function DeleteConversation({ target, remove, close, t }) {
       <p className="deleteNote" id="delete-conversation-description">
         {t('chat:delete.explanation')}
       </p>
-      <div className="confirmButtons">
-        <button data-cancel onClick={close}>
+      <div className="confirmButtons" aria-busy={busy}>
+        <button data-cancel aria-disabled={busy} onClick={close}>
           {t('common:actions.cancel')}
         </button>
-        <button className="destructive" disabled={!target} onClick={() => remove(target, true)}>
+        <button className="destructive" aria-disabled={busy || !target} onClick={confirm}>
           {t('chat:actions.delete')}
         </button>
       </div>
+      {busy && <p role="status">{t('chat:management.deletePending')}</p>}
+      {failed && <p role="alert">{t('chat:management.deleteFailed')}</p>}
     </>
   );
 }

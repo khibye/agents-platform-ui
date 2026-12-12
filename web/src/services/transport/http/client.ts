@@ -11,7 +11,7 @@ export class ServiceError extends Error {
           401: 'Your sign-in has expired.',
           403: 'Access was denied.',
           404: 'The item is no longer available.',
-          409: 'This conversation changed. Review its latest state.',
+          409: 'This chat changed. Review its latest state.',
         }[status] ||
         'The service could not complete this request.',
     );

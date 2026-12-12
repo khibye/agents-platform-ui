@@ -16,7 +16,7 @@
   border: none;
 }
 .areaLabel span {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: 11px;
   color: var(--workspace-section-caption);
 }
@@ -39,6 +39,25 @@
   place-items: center;
   border-radius: var(--radius-pill);
 }
+.platformRow > .glyph {
+  flex: none;
+}
+.platformRow > div {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.platformRow .signOutAction {
+  margin-inline-start: auto;
+  flex: none;
+  padding: 7px 10px;
+  background: var(--surface-panel);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 530;
+}
+.platformRow .signOutAction:hover {
+  background: var(--surface-hover);
+}
 .platformRow strong {
   font-weight: 560;
 }
@@ -48,7 +67,7 @@
   color: var(--destination-caption);
 }
 .end {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: 12px;
   color: var(--destination-arrow);
 }

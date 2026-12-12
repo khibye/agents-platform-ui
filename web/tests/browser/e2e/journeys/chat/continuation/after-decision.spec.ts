@@ -34,7 +34,7 @@ for (const decision of ["Approve", "Reject"] as const) {
         /checking current stock after the tool decision/i,
       );
       await expect(
-        page.getByRole("button", { name: "Stop conversation" }),
+        page.getByRole("button", { name: "Stop chat" }),
       ).toBeVisible();
       await expect(turn.locator(".proposal")).toHaveCount(0);
       await expect(turn.locator(".streamingAnswer")).toBeVisible();

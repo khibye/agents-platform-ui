@@ -1,4 +1,5 @@
 import { expect, test } from "../../../../coverage/fixture";
+import { readOlder } from "./transcript/geometry";
 import { openLongConversation } from "../../support/long-thread";
 
 test("reading an older message, growing the composer and returning to the live edge", async ({
@@ -13,7 +14,7 @@ test("reading an older message, growing the composer and returning to the live e
   await expect(
     page.getByRole("button", { name: "Jump to latest" }),
   ).toHaveCount(0);
-  await markers.nth(16).click();
+  await readOlder(page, 16);
   await expect(markers.nth(16)).toHaveAttribute("aria-current", "location");
   await expect(page.locator(".turnMarks .highlighted")).toHaveCount(1);
   const latest = page.getByRole("button", { name: "Jump to latest" });

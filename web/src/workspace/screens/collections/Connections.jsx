@@ -1,7 +1,7 @@
 import { ChevronRight, LogIn, Plug } from 'lucide-react';
 import { useLocale } from '../../../i18n';
 
-export function Connections({ agents, open }) {
+export function Connections({ agents, visit }) {
   const { t, locale } = useLocale();
   return (
     <>
@@ -13,7 +13,7 @@ export function Connections({ agents, open }) {
             {t('workspace:status.connected', { name: agent.names?.[locale] || agent.name })}
           </div>
         ))}
-      <button className="hubrow" onClick={() => open('Account')}>
+      <button className="hubrow" onClick={() => visit('Preferences')}>
         <LogIn />
         {t('workspace:status.signIn')}
         <ChevronRight />

@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useId } from 'react';
+import { LockKeyhole } from 'lucide-react';
 import { Actions } from '../../ui/controls/menu/Actions.jsx';
 import { Delivery } from './controls/delivery';
 import { MessageInput } from './input/editor';
 import { DraftHint } from './controls/hint';
+import { useNavigationFocus } from './input/focus/use-navigation-focus';
 function MessageTools({ t }) {
   const items = [
     { id: 'attach', label: t('chat:composer.attach'), disabled: true },
@@ -15,15 +17,23 @@ function MessageTools({ t }) {
   );
 }
 export function Desk(props) {
-  const { agent, he, chat, send, t } = props;
+  const focus = useNavigationFocus();
+  const hint = useId();
+  const { agent, he, chat, send, t, paused } = props;
   const name = agent.names?.[he ? 'he' : 'en'] || agent.name,
     busy = chat.state === 'running';
   return (
-    <form className="writingDesk" onSubmit={send}>
+    <form className="writingDesk" data-edit-paused={paused || undefined} onSubmit={send} {...focus}>
       <MessageTools t={t} />
-      <MessageInput {...props} name={name} busy={busy} />
+      <MessageInput {...props} name={name} busy={busy} pauseHint={paused ? hint : undefined} />
       <DraftHint {...props} name={name} busy={busy} />
       <Delivery {...props} />
+      {paused && (
+        <small className="messagePauseReason" id={hint}>
+          <LockKeyhole aria-hidden="true" size={13} />
+          {t('chat:messageEdit.composerPaused')}
+        </small>
+      )}
     </form>
   );
 }

@@ -21,6 +21,8 @@
 }
 .proposal :is(input,select,textarea):focus {
   outline: none;
+}
+:where(html[data-keyboard-navigation]) .proposal :is(input,select,textarea):focus-visible {
   border-color: var(--review-focus);
   box-shadow: 0 0 0 3px var(--review-focus-halo);
 }

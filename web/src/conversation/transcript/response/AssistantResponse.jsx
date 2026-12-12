@@ -9,7 +9,7 @@ export function AssistantResponse({ message, run, agent, account, control }) {
   const awaitingAnswer = streaming && !run?.partial && !message;
 
   return (
-    <ResponseFrame agent={agent} awaitingAnswer={awaitingAnswer}>
+    <ResponseFrame agent={agent} awaitingAnswer={awaitingAnswer} anchor={message?.key || (run ? run.runId + '-pending' : undefined)} stopped={run?.state === 'stopped' && !run?.stopRequested}>
       <RunActivity
         lines={activity?.progress ?? []}
         receipts={activity?.receipts}

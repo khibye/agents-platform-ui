@@ -11,7 +11,7 @@ test("queued edits borrow the composer and dispatch in the revised order after c
   const first = "Check availability of Piranesi at West branch";
   const second = "Check availability of Piranesi at North branch";
   await chat.send(initial);
-  const stop = page.getByRole("button", { name: "Stop conversation" });
+  const stop = page.getByRole("button", { name: "Stop chat" });
   await expect(stop).toBeVisible();
   const queue = page.locator(".queue");
   await chat.send(first);
@@ -19,7 +19,7 @@ test("queued edits borrow the composer and dispatch in the revised order after c
   await chat.send(second);
   await expect(queue).toContainText(second);
   await stop.click();
-  const resume = page.getByRole("button", { name: "Continue conversation" });
+  const resume = page.getByRole("button", { name: "Continue chat" });
   await expect(resume).toBeVisible();
   const rows = queue.getByRole("group");
   const grip = rows.nth(1).locator(".queueGrip");

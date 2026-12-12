@@ -11,6 +11,8 @@ from services.core.store.database import new_id
 from services.core.store.runs.checkpoints import Superseded
 from services.core.store.runs.lifecycle import event
 
+from .history import history_inputs
+
 
 class DeepRuntime(ConversationWorker):
     def __init__(self, store, graph):
@@ -44,14 +46,7 @@ class DeepRuntime(ConversationWorker):
                 event(db, run["id"], "progress", {"text": text})
 
     def inputs(self, run):
-        with self.store.read() as db:
-            rows = db.execute(
-                """SELECT m.role,m.content FROM messages m JOIN runs r ON m.run_id=r.id
-                   WHERE r.owner=? AND r.thread_id=? AND (m.role!='assistant' OR m.content!='')
-                ORDER BY m.rowid""",
-                (run["owner"], run["thread_id"]),
-            )
-            return [dict(row) for row in rows]
+        return history_inputs(self.store, run)
 
     async def prepare(self, run, user, state):
         if not state.get("graph_key"):

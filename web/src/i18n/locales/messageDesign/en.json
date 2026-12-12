@@ -1,0 +1,31 @@
+{
+  "title": "A quieter way to edit",
+  "intro": "Three directions for your messages. Try editing, compare how the actions appear, then choose the one that feels right.",
+  "temporary": "Design preview · Your chats stay unchanged",
+  "sample": "Check Piranesi at the West branch, and let me know how many copies are available.",
+  "reply": "I’ll check the current availability at West.",
+  "agent": "Bookstore assistant",
+  "edit": "Edit message",
+  "show": "Show message actions",
+  "hide": "Hide message actions",
+  "save": "Save preview",
+  "cancel": "Cancel",
+  "field": "Preview message",
+  "choose": "Choose this direction",
+  "chosen": "Selected",
+  "selection": "Selected: {{name}}. This is a preview choice; your chats have not changed.",
+  "back": "Back to workspace",
+  "saved": "Preview updated",
+  "margin": {
+    "name": "Quiet margin",
+    "detail": "Text first. A small edit action sits beside the message, keeping the reading line clear."
+  },
+  "shelf": {
+    "name": "Soft capsule",
+    "detail": "A gently tinted message with actions in a quiet shelf underneath. Familiar, with more breathing room."
+  },
+  "footer": {
+    "name": "Editorial",
+    "detail": "A wider, softly tinted block with a fine accent edge and a small edit action."
+  }
+}

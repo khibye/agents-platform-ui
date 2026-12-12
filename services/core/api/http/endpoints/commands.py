@@ -1,6 +1,7 @@
-from services.core.api.contracts import Completion, Control, Id, QueueChange
+from services.core.api.contracts import Completion, Control, Id, MessageEdit, QueueChange
 from services.core.api.http.stream import stream
 from services.core.store.commands.controls import control
+from services.core.store.editing.commands import edit
 from services.core.store.commands.queue import change
 from services.core.store.runs.lifecycle import command, start
 from services.core.store.threads.snapshot import Threads
@@ -19,7 +20,7 @@ def register_commands(router, runtime, access, User):
         runtime.schedule(run_id, user)
         return stream(store, body.thread_id, run_id, user.subject, 0)
 
-    def mutate(user, thread_id, body, operation):
+    def mutate(user, thread_id, body, operation, *, discriminator=None):
         access.require(user)
         with store.write() as db:
             run_id = command(
@@ -28,6 +29,7 @@ def register_commands(router, runtime, access, User):
                 thread_id,
                 body,
                 lambda: operation(db, user.subject, thread_id, body),
+                discriminator=discriminator,
             )
             snapshot = Threads.snapshot(db, user.subject, thread_id)
         runtime.schedule(run_id, user)
@@ -41,3 +43,9 @@ def register_commands(router, runtime, access, User):
     async def queue(thread_id: Id, body: QueueChange, user: User):
         return mutate(user, thread_id, body, change)
 
+
+    @router.post("/threads/{thread_id}/messages/{message_id}/edit")
+    async def edit_message(thread_id: Id, message_id: Id, body: MessageEdit, user: User):
+        return mutate(user, thread_id, body,
+                      lambda db, owner, thread, cmd: edit(db, owner, thread, message_id, cmd),
+                      discriminator=message_id)

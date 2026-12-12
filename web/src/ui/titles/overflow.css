@@ -1,6 +1,8 @@
 .pinnedChatTitle h1.editingTitle {
   text-decoration: none;
 }
+.folderToggle .listTitle,
+.folderDestination .listTitle,
 .resumeRow .listTitle,
 .historyItem .thread .listTitle {
   min-width: 0;
@@ -11,6 +13,8 @@
   text-overflow: clip;
   text-align: start;
 }
+.folderToggle .listTitle > span,
+.folderDestination .listTitle > span,
 .resumeRow .listTitle > span,
 .historyItem .thread .listTitle > span {
   display: block;
@@ -29,12 +33,12 @@
   .listTitle:dir(rtl) {
     --read-toward: to left;
   }
-  :is(.thread, .resumeRow):is(:hover, :focus-visible)
+  :is(.thread, .resumeRow, .folderToggle, .folderDestination):is(:hover, :focus-visible)
     .listTitle[data-overflow] {
     animation: revealTitleFade 1ms calc(0.45s + var(--travel-time)) step-end
       forwards;
   }
-  :is(.thread, .resumeRow):is(:hover, :focus-visible)
+  :is(.thread, .resumeRow, .folderToggle, .folderDestination):is(:hover, :focus-visible)
     .listTitle[data-overflow]
     > span {
     animation: revealTitleEnd var(--travel-time) 0.45s linear forwards;

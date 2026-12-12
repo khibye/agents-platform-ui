@@ -5,7 +5,7 @@
   background: var(--review-code-surface);
   box-shadow: inset 0 0 0 1px var(--review-field-line);
 }
-.approvalCode:focus-within {
+:where(html[data-keyboard-navigation]) .approvalCode:focus-within {
   box-shadow: inset 0 0 0 1px var(--review-focus), 0 0 0 3px var(--review-focus-halo);
 }
 .jsonToolbar {

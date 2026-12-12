@@ -12,17 +12,17 @@ test("stop pauses dispatch and steering a queued request continues the thread", 
   const next = "Check the North branch instead";
   await workspace.send(original);
   await expect(
-    page.getByRole("button", { name: "Stop conversation" }),
+    page.getByRole("button", { name: "Stop chat" }),
   ).toBeVisible();
   await workspace.send(next);
   await expect(page.locator(".queue")).toContainText(next);
-  await page.getByRole("button", { name: "Stop conversation" }).click();
+  await page.getByRole("button", { name: "Stop chat" }).click();
   await expect(
-    page.getByRole("button", { name: "Continue conversation" }),
+    page.getByRole("button", { name: "Continue chat" }),
   ).toBeVisible();
   await page.reload();
   await expect(
-    page.getByRole("button", { name: "Continue conversation" }),
+    page.getByRole("button", { name: "Continue chat" }),
   ).toBeVisible();
   await expect(workspace.questions).toHaveCount(1);
   await page.getByRole("button", { name: "Steer now" }).click();
@@ -52,7 +52,7 @@ test("cross-system request displays the unresolved point and reason", async ({
   const next = second + " and " + third;
   const options = page
     .locator(".pinnedChatTitle")
-    .getByRole("button", { name: "Conversation options" });
+    .getByRole("button", { name: "Chat options" });
   await options.click();
   await expect(page.getByRole("menuitem", { name: /Unresolved/i })).toHaveCount(
     0,

@@ -13,3 +13,22 @@
   color: var(--service-issue-ink);
   box-shadow: var(--service-issue-shadow);
 }
+
+.serviceIssue .noticeUndo {
+  min-block-size: 44px;
+  padding-inline: 10px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.noticeConfirmed {
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  animation: noticeConfirmed var(--motion-interaction) both;
+}
+@keyframes noticeConfirmed {
+  from { opacity: 0; scale: 0.8; filter: blur(1px); }
+  to { opacity: 1; scale: 1; filter: none; }
+}

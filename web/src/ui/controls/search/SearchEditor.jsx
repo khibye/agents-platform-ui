@@ -3,14 +3,15 @@ import { useOutsideClick } from './use-outside-click';
 import { Search, X } from 'lucide-react';
 import { useLocale } from '../../../i18n';
 
-export function SearchEditor({ value, onChange, label, close, restore }) {
-  const field = useRef(null),
-    input = useRef(null);
+export function SearchEditor({ field, expanded, value, onChange, label, close, restore }) {
+  const input = useRef(null);
   const { t } = useLocale();
-  useLayoutEffect(() => input.current?.focus(), []);
-  useOutsideClick(field, close);
+  useLayoutEffect(() => {
+    if (expanded) input.current?.focus();
+  }, [expanded]);
+  useOutsideClick(field, expanded ? close : null);
   return (
-    <div ref={field} className="localSearch">
+    <div ref={field} inert={!expanded} className="localSearch">
       <Search />
       <input
         ref={input}
@@ -32,4 +33,3 @@ export function SearchEditor({ value, onChange, label, close, restore }) {
     </div>
   );
 }
-

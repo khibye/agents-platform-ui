@@ -34,12 +34,12 @@
   flex: none;
 }
 
-.activityToggle svg:last-child {
+.activityToggle > svg:last-child {
   inline-size: 12px;
   transition: transform var(--motion-interaction) ease;
 }
 
-.activityToggle[aria-expanded='true'] svg:last-child {
+.activityToggle[aria-expanded='true'] > svg:last-child {
   transform: rotate(90deg);
 }
 

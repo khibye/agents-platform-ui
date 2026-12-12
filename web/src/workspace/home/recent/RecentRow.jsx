@@ -2,11 +2,11 @@ import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { useLocale } from '../../../i18n';
 import { ListTitle } from '../../../ui/titles/list/ListTitle.jsx';
 
-export function RecentRow({ chat, select }) {
+export function RecentRow({ rowRef, chat, select }) {
   const { formatDate } = useLocale();
   const updated = chat.lastMessageAt && new Date(chat.lastMessageAt);
   return (
-    <button className="resumeRow" onClick={() => select(chat.id)}>
+    <button ref={rowRef} className="resumeRow" onClick={() => select(chat.id)}>
       <MessageCircle />
       <ListTitle title={chat.title} />
       {updated ? (

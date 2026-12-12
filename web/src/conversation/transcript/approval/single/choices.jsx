@@ -1,31 +1,35 @@
 import React from "react";
 import { Check, SlidersHorizontal, X } from "lucide-react";
 import { useLocale } from "../../../../i18n";
-export function DecisionButtons({ action, decide, edit }) {
+import { DecisionIcon } from "../status/feedback";
+
+export function DecisionButtons({ action, decide, edit, pending }) {
   const { t } = useLocale();
   return (
     <div className="buttons">
       <button
         className="approve"
-        disabled={!action.allowed.includes("approve")}
+        disabled={!action.allowed.includes("approve") || (!!pending && pending !== "approve")}
+        aria-disabled={pending === "approve" || undefined}
         onClick={() => decide("approve")}
       >
-        <Check />
+        <DecisionIcon pending={pending === "approve"} icon={Check} />
         {t("chat:approval.approve")}
       </button>
       <button
         data-review-edit=""
-        disabled={!action.allowed.includes("edit")}
+        disabled={!!pending || !action.allowed.includes("edit")}
         onClick={edit}
       >
         <SlidersHorizontal />
         {t("common:actions.edit")}
       </button>
       <button
-        disabled={!action.allowed.includes("reject")}
+        disabled={!action.allowed.includes("reject") || (!!pending && pending !== "reject")}
+        aria-disabled={pending === "reject" || undefined}
         onClick={() => decide("reject")}
       >
-        <X aria-hidden="true" />
+        <DecisionIcon pending={pending === "reject"} icon={X} />
         {t("chat:approval.reject")}
       </button>
     </div>

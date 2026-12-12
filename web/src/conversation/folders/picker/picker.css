@@ -1,6 +1,6 @@
 .folderMoveSubject,
 .folderMoveHelp {
-  margin-block: 4px 12px;
+  margin-block: 4px 14px;
   color: var(--text-secondary);
   font-size: 13px;
   overflow-wrap: anywhere;
@@ -11,29 +11,107 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.folderDestinations {
-  max-block-size: min(52dvh, 360px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-subtle) transparent;
+.folderPathSearch {
+  display: grid;
+  gap: 6px;
+  margin-block-end: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
 }
-.folderDestination {
-  gap: 10px;
-}
-.folderDestination bdi {
-  overflow-wrap: anywhere;
+.sheet .folderPathSearch input {
   min-inline-size: 0;
+  margin: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--surface-panel);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+.folderDestinations {
+  max-block-size: clamp(88px, 100dvh - 340px, 320px);
+  outline-offset: -2px;
+}
+.folderDestinationBranches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.folderDestinationBranches[data-indent] {
+  margin-inline-start: 14px;
+  padding-inline-start: 3px;
+  border-inline-start: 1px solid var(--border-subtle);
+}
+.folderDestinationRow {
+  display: flex;
+  align-items: center;
+}
+.sheet .folderDestination {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-inline-size: 0;
+  padding: 9px 10px;
+  gap: 9px;
+  border-radius: 9px;
+  text-align: start;
+}
+.folderDestination .listTitle {
+  flex: 1;
 }
 .folderDestination svg {
+  flex: none;
   color: var(--text-accent);
 }
-.folderDestination .currentFolder {
-  margin-inline-start: auto;
-}
 .folderDestination[aria-current] {
-  background: var(--surface-panel);
+  color: var(--text-accent);
 }
-.folderMoveHelp {
-  margin-block: 12px 0;
+.folderDestination[aria-pressed='true'] {
+  background: var(--menu-trigger-hover);
+  color: var(--menu-trigger-active-ink);
+}
+.pickerBranchToggle,
+.pickerBranchSpacer {
+  flex: 0 0 max(28px, var(--touch-target, 0px));
+}
+.pickerBranchToggle {
+  block-size: 36px;
+  padding: 5px;
+  color: var(--text-secondary);
+  outline-offset: -2px;
+}
+.pickerBranchToggle svg {
+  inline-size: 12px;
+  block-size: 12px;
+  transition: transform var(--motion-interaction);
+}
+[dir='rtl'] .pickerBranchToggle svg {
+  transform: rotate(180deg);
+}
+.pickerBranchToggle[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+.folderMovePath:not(:empty) {
+  display: grid;
+  gap: 4px;
+  margin-block-start: 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.folderMovePath bdi {
+  color: var(--text-primary);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.folderMoveConfirm {
+  margin-block-start: 18px;
+}
+.folderMoveConfirm button {
+  padding: 8px 16px;
+}
+.folderMoveConfirm button[type='submit'] {
+  background: var(--approval-confirm-surface);
+  color: var(--approval-confirm-ink);
+}
+.folderMoveConfirm button[type='submit']:enabled:hover {
+  background: var(--approval-confirm-hover-surface);
 }

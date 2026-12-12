@@ -1,0 +1,21 @@
+.messageEditorLine .overlayScrollbar {
+  position: relative;
+  align-self: stretch;
+  justify-self: start;
+  margin-inline-start: calc(-1 * var(--message-edit-gap));
+  padding-block: 0;
+  cursor: ns-resize;
+}
+.messageEditorLine .overlayScrollThumb {
+  position: absolute;
+  inset-inline: 3px;
+  min-block-size: 0;
+}
+.messageEditorLine:has(.overlayScrollbar) textarea {
+  overscroll-behavior: contain;
+}
+@media (hover: hover) and (pointer: fine) {
+  .messageEditorLine:not(:hover, :focus-within) .overlayScrollbar:not(:active) {
+    opacity: 0;
+  }
+}

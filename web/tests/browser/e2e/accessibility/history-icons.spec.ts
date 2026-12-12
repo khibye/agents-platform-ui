@@ -22,7 +22,8 @@ for (const appearance of ["light", "dark"]) {
       appearance,
     );
     const controls = page.locator(".historyHeading button svg");
-    await expect(controls).toHaveCount(4);
+    await expect(controls).toHaveCount(3);
+    await expect(page.locator(".historyToggle svg")).toBeVisible();
     for (const icon of await controls.all()) {
       await expect(icon).toHaveCSS(
         "stroke",

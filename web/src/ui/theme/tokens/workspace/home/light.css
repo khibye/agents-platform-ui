@@ -9,7 +9,6 @@
   --destination-arrow: #6d5968;
 
   --destination-icon: #906d81;
-  --report-bar-fill: #ab8599;
   --recent-heading-ink: #71616d;
   --recent-chat-arrow: #887a82;
   --recent-chat-icon: #82747c;
@@ -22,8 +21,4 @@
     radial-gradient(at 85% 100%, #e1dceb, transparent 70%), #f1e8ed;
   --mode-card-hover-shadow: 0 9px 22px -16px #71566d75;
   --mode-card-description: #6e606a;
-  --shortcut-ink: #65545f;
-  --shortcut-surface: #f3efeb;
-  --shortcut-counter-ink: #724868;
-  --shortcut-hover-surface: #eadfe5;
 }

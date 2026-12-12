@@ -23,6 +23,8 @@ export class QueueDrag {
 
   move = (event) => {
     if (event.pointerId !== this.pointer) return;
+    const direction = Math.sign(event.clientY - (this.point ?? this.start).y);
+    if (direction) this.direction = direction;
     this.point = { x: event.clientX, y: event.clientY };
     if (!this.dragging) {
       if (Math.hypot(this.point.x - this.start.x, this.point.y - this.start.y) < 4) return;
@@ -50,6 +52,11 @@ export class QueueDrag {
   scroll = (time) => {
     this.frame = 0;
     const speed = edgeScroll(this.list, this.point.x, this.point.y);
+    // An edge only scrolls while the gesture leads toward it.
+    if (Math.sign(speed) !== this.direction) {
+      this.time = undefined;
+      return;
+    }
     const top = this.list.scrollTop;
     const elapsed = Math.min(32, time - (this.time ?? time - 16));
     this.time = time;

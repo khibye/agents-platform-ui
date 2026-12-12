@@ -1,9 +1,10 @@
 import { conversationOptions } from './conversation/options';
+import { useConversationManagement } from './conversation/use-management';
 import { useState } from 'react';
 import { draft } from '../../services/chat/schema/snapshot';
 
 export function useConversations(session, route, t) {
-  const { id, close, select, nav } = route;
+  const { id, select } = route;
   const [draftAgent, pickAgent] = useState(null),
     [draftTitle, setDraftTitle] = useState(null);
   const [instance, newInstance] = useState(0);
@@ -20,17 +21,7 @@ export function useConversations(session, route, t) {
       ? { ...draft(draftId), instance, title: draftTitle || '' }
       : chats.find((c) => c.id === id);
   const agent = thread && session.agents.find((a) => a.id === thread.agentId);
-  async function remove(chat, deleting = false) {
-    if (!chat) return;
-    const task = () =>
-      deleting ? session.remove(chat) : session.metadata(chat, { archived: true });
-    if (!(await session.guarded(chat.id, task))) return;
-    close();
-    if (chat.id !== id) return;
-    const next = chats.find((other) => other.id !== id && !other.archived);
-    if (next) select(next.id);
-    else nav('Workspace');
-  }
+  const management = useConversationManagement(session, route, chats);
   async function rename(chat, title) {
     if (chat.id === 'draft') {
       setDraftTitle(title);
@@ -38,10 +29,6 @@ export function useConversations(session, route, t) {
     }
     return session.guarded(chat.id, () => session.metadata(chat, { title }));
   }
-  async function restore(chat) {
-    if (await session.guarded(chat.id, () => session.metadata(chat, { archived: false })))
-      select(chat.id);
-  }
-  const options = (chat, fromList = false) => conversationOptions(chat, fromList, route, t, remove);
-  return { chats, agent, thread, start, rename, restore, remove, options };
+  const options = (chat, fromList = false) => conversationOptions(chat, fromList, route, t, { ...management, unfile: () => session.moveChat(chat, null) });
+  return { chats, agent, thread, start, rename, options, ...management };
 }

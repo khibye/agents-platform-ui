@@ -2,9 +2,24 @@ html[data-theme="dark"] {
   --menu-trigger-ink: #e0c8d9;
   --menu-trigger-active-ink: #fff0fa;
   --menu-trigger-hover: rgba(235, 198, 225, 0.15);
-  --document-surface: #292329;
-  --toolbar-surface: #30272e;
-  --toolbar-ink: #f2eaf0;
-  --home-conversations-surface: #39303a;
+  --document-surface: var(--surface-frame);
+  --workspace-ambient:
+    radial-gradient(
+      ellipse 108% 130% at 11% 0,
+      color-mix(in srgb, var(--surface-blush) 13%, var(--surface-frame)),
+      color-mix(in srgb, var(--surface-blush) 6%, var(--surface-frame)) 42%,
+      var(--surface-frame) 92%
+    ) fixed,
+    var(--surface-frame);
+  --toolbar-surface: var(--workspace-ambient);
+  --workspace-canvas:
+    radial-gradient(
+      ellipse at 90% 0,
+      color-mix(in srgb, var(--surface-blush) 7%, var(--surface-canvas)),
+      color-mix(in srgb, var(--surface-blush) 3%, var(--surface-canvas)) 32%,
+      var(--surface-canvas) 74%
+    );
+  --toolbar-ink: var(--text-primary);
+  --home-conversations-surface: #2d2329;
   --home-conversations-ink: #ede5eb;
 }

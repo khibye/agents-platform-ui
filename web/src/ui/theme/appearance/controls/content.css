@@ -1,12 +1,16 @@
-html[data-theme="dark"] :is(.globalbar, .shell) {
-  background: var(--surface-frame);
+html[data-theme="dark"] :is(.shell, .workspaceRail) {
+  background: var(--workspace-ambient);
   color: var(--text-primary);
 }
 html[data-theme="dark"] .shell .sidebar {
   background: var(--sidebar-canvas);
 }
-html[data-theme="dark"] :is(.shell .work, .chatShell .dock:has(form)) {
-  background: var(--surface-canvas);
+html[data-theme="dark"] .shell .work {
+  background: var(--workspace-canvas);
+  color: var(--text-primary);
+}
+html[data-theme="dark"] .chatShell .dock:has(form) {
+  background: transparent;
   color: var(--text-primary);
 }
 html[data-theme="dark"]
@@ -43,7 +47,6 @@ html[data-theme="dark"]
     .lastVisited,
     .writerHint,
     .historyItem .ico,
-    .sidebar .sidefoot small,
     .option small,
     .receipt small,
     .citation span,
@@ -51,7 +54,7 @@ html[data-theme="dark"]
     .end
   ),
 html[data-theme="dark"]
-  :is(.sidefoot, .thread, .request small, .tools .ico) {
+  :is(.thread, .request small, .tools .ico) {
   color: var(--text-secondary);
 }
 html[data-theme="dark"] .sidebar .composeIcon {
@@ -73,13 +76,6 @@ html[data-theme="dark"]
   color: var(--text-primary);
   background: var(--surface-hover);
 }
-html[data-theme="dark"] .sidebar .historyItem.current {
-  background: var(--sidebar-selected-surface);
-}
-html[data-theme="dark"] .historyItem::before,
-html[data-theme="dark"] .sidefoot::before {
-  background: var(--history-item-surface);
-}
 html[data-theme="dark"] .sidebar .historyHeading .localSearch,
 html[data-theme="dark"] .recentWork .localSearch {
   background: var(--surface-panel);
@@ -95,7 +91,7 @@ html[data-theme="dark"]
   color: var(--text-muted);
 }
 html[data-theme="dark"]
-  :is(.pinnedChatTitle .agentIdentity, .agent span, .initial, .glyph) {
+  :is(.pinnedChatTitle .agentIdentity, .agent span, .glyph) {
   color: var(--text-accent);
   background: var(--identity-badge-surface);
 }

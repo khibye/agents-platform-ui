@@ -1,4 +1,7 @@
 :root {
+  --user-message-surface: #f0e8ed;
+  --user-message-edge: #ad90a4;
+  --user-message-footer-ink: #75616f;
 
   --agent-caption: #6c6c72;
   --status-ink: #776034;
@@ -51,7 +54,7 @@
   --review-button-shadow: 0 2px 5px #65445d1c, inset 0 1px 0 #ffffff17;
   --review-field: #fffcfd;
   --review-field-line: #dfd1db;
-  --review-focus: #987c91;
+  --review-focus: #74536a;
   --review-focus-halo: #a4879c17;
 }
 :root {

@@ -7,6 +7,7 @@ import re
 from services.core.engine.bookstore.gateway import ToolFailure
 from services.core.engine.locales.copy import Copy
 from services.core.store.commands.queue.delivery import drain
+from services.core.store.editing.safety import execution_scope
 from services.core.store.runs.checkpoints import Checkpoints, Superseded
 from services.core.store.runs.lifecycle import add_message, event
 
@@ -59,6 +60,7 @@ class ConversationWorker:
             self.checkpoints.check(db, run)
 
     async def execute(self, run, user):
+        scope = execution_scope.set((self.store, run))
         try:
             state = json.loads(run["state"])
             if "result" not in state:
@@ -73,6 +75,8 @@ class ConversationWorker:
                     "Mock run %s failed (%s)", run["id"], type(exc).__name__
                 )
             self.checkpoints.fail(run, self.failure_message(run, exc))
+        finally:
+            execution_scope.reset(scope)
 
     def failure_message(self, run, exc):
         return Copy(run["locale"])("source_error" if isinstance(exc, ToolFailure) else "run_error")

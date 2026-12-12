@@ -102,10 +102,11 @@ def start(db, owner, cmd):
     return begin(db, owner, cmd.thread_id, prompt, cmd.locale)
 
 
-def command(db, owner, thread, body, apply):
-    fingerprint = hashlib.sha256(
-        dump([thread, type(body).__name__, body.model_dump()]).encode()
-    ).hexdigest()
+def command(db, owner, thread, body, apply, *, discriminator=None):
+    identity = [thread, type(body).__name__, body.model_dump()]
+    if discriminator is not None:
+        identity = [*identity, discriminator]
+    fingerprint = hashlib.sha256(dump(identity).encode()).hexdigest()
     row = db.execute(
         "SELECT * FROM commands WHERE owner=? AND request_id=?", (owner, body.request_id)
     ).fetchone()

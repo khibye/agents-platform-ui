@@ -7,6 +7,7 @@ export function WorkspacePage() {
     route,
     appearance,
     account,
+    signOut,
     session,
     chats: { chats },
   } = useWorkspace();
@@ -19,11 +20,12 @@ export function WorkspacePage() {
     visit: route.nav,
     chats,
     select: route.select,
-    searching: route.searching,
+    selectSearchChat: route.selectSearchChat,
+    searching: route.searching && !route.historyAtWorkspace,
     query: route.query,
     filter: route.filter,
     closeSearch: route.closeSearch,
   };
-  if (areas.some(([key]) => key === route.area)) return <PlatformScreen {...props} />;
+  if (areas.some(([key]) => key === route.area)) return <PlatformScreen {...props} signOut={signOut} />;
   return <Workspace {...props} />;
 }

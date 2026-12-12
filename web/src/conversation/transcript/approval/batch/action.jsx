@@ -17,11 +17,12 @@ export function ActionChoice({
   value,
   change,
   validity,
+  inert,
 }) {
   const { t } = useLocale();
   const group = useArgumentFocus(choice === "edit");
   return (
-    <fieldset ref={group} className="batchAction">
+    <fieldset ref={group} className="batchAction" inert={inert}>
       <legend dir="auto">{action.title}</legend>
       {action.subtitle && <small dir="auto">{action.subtitle}</small>}
       {choice !== "edit" && <ApprovalFacts action={action} />}
@@ -34,6 +35,7 @@ export function ActionChoice({
               <button
                 key={key}
                 type="button"
+                disabled={inert}
                 data-review-edit={key === "edit" ? "" : undefined}
                 aria-pressed={choice === key}
                 onClick={() => choose(key)}

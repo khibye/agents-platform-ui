@@ -10,13 +10,13 @@ test("two tabs racing to steer one stopped queue item deliver it once and recove
   const first = await startConversation(page, prompt);
   await first.send(followUp);
   await expect(page.locator(".queue")).toContainText(followUp);
-  await page.getByRole("button", { name: "Stop conversation" }).click();
+  await page.getByRole("button", { name: "Stop chat" }).click();
   await expect(
-    page.getByRole("button", { name: "Continue conversation" }),
+    page.getByRole("button", { name: "Continue chat" }),
   ).toBeVisible();
   const second = await openSecondTab(page);
   await expect(
-    second.page.getByRole("button", { name: "Continue conversation" }),
+    second.page.getByRole("button", { name: "Continue chat" }),
   ).toBeVisible();
   await expect(second.page.locator(".queue")).toContainText(followUp);
   const stale = await delayControl(second.page);
@@ -53,12 +53,12 @@ test("a delayed stop from an older tab cannot stop the replacement run", async (
   const first = await startConversation(page, "Check availability of Piranesi");
   const second = await openSecondTab(page);
   const stale = await delayControl(second.page);
-  await second.page.getByRole("button", { name: "Stop conversation" }).click();
+  await second.page.getByRole("button", { name: "Stop chat" }).click();
   const delayed = await stale.arrived;
   const oldRun = delayed.request().postDataJSON().run_id;
-  await page.getByRole("button", { name: "Stop conversation" }).click();
+  await page.getByRole("button", { name: "Stop chat" }).click();
   await expect(
-    page.getByRole("button", { name: "Continue conversation" }),
+    page.getByRole("button", { name: "Continue chat" }),
   ).toBeVisible();
   const next = "Schedule a meeting in the calendar";
   const newRun = page.waitForResponse(
@@ -79,7 +79,7 @@ test("a delayed stop from an older tab cannot stop the replacement run", async (
   for (const view of [first, second]) {
     await inspectUnresolved(view.page, [next]);
     await expect(
-      view.page.getByRole("button", { name: "Continue conversation" }),
+      view.page.getByRole("button", { name: "Continue chat" }),
     ).toHaveCount(0);
     await expect(view.questions).toHaveCount(2);
   }

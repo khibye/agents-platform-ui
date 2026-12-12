@@ -4,7 +4,9 @@ import { useLocale } from "../../../../i18n";
 import { useArgumentFocus } from "../focus/use-argument-focus";
 import { ArgumentEditor } from "../fields/editor";
 
-export function EditProposal({ action, save, cancel }) {
+import { DecisionIcon } from "../status/feedback";
+
+export function EditProposal({ action, save, cancel, pending }) {
   const { t } = useLocale();
   const [args, change] = useState(action.args);
   const [valid, setValid] = useState(true);
@@ -12,7 +14,10 @@ export function EditProposal({ action, save, cancel }) {
 
   function submit(event) {
     event.preventDefault();
-    if (args !== null && valid) void save(args);
+    if (!pending && args !== null && valid) {
+      event.nativeEvent.submitter?.focus({ preventScroll: true });
+      void save(args);
+    }
   }
 
   return (
@@ -23,7 +28,7 @@ export function EditProposal({ action, save, cancel }) {
       onKeyDown={(event) => {
         if (event.key === "Escape" && !event.defaultPrevented && !event.nativeEvent.isComposing) {
           event.preventDefault();
-          cancel();
+          if (!pending) cancel();
         }
       }}
     >
@@ -32,14 +37,15 @@ export function EditProposal({ action, save, cancel }) {
         value={args}
         change={change}
         onValidityChange={setValid}
+        inert={pending}
       />
       <div className="approvalEditActions">
-        <button type="button" onClick={cancel}>
+        <button type="button" onClick={cancel} disabled={pending}>
           <X aria-hidden="true" />
           {t("common:actions.cancel")}
         </button>
-        <button className="saveEdit" disabled={args === null || !valid}>
-          <Check aria-hidden="true" />
+        <button type="submit" className="saveEdit" disabled={args === null || !valid} aria-disabled={pending || undefined}>
+          <DecisionIcon pending={pending} icon={Check} />
           {t("common:actions.save")}
         </button>
       </div>

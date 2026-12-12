@@ -1,0 +1,70 @@
+.messageEditor {
+  display: grid;
+}
+.messageEditDetails {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.messageEditDetailsClip {
+  min-block-size: 0;
+  overflow: clip;
+}
+.messageEditor [role="alert"] {
+  margin: 0;
+  padding-block-start: var(--message-edit-gap);
+  color: var(--danger-ink);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.messageEditActions {
+  position: absolute;
+  z-index: 1;
+  inset-block: var(--edit-control-start, auto) var(--edit-control-end, auto);
+  inset-inline-end: calc(
+    var(--message-inline-padding) + var(--message-edit-size) +
+      var(--edit-actions-gap)
+  );
+  display: flex;
+}
+.messageEditActions button {
+  inline-size: var(--message-edit-size);
+  block-size: var(--message-edit-size);
+  padding: 0;
+  border-radius: 6px;
+  color: var(--text-accent);
+}
+.messageEditActions button[aria-disabled="true"] {
+  opacity: 0.48;
+}
+.messageEditActions button svg {
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+.messageEditor[data-closing] .messageEditDetails {
+  grid-template-rows: 0fr;
+}
+.messageEditor[data-closing] .messageEditActions {
+  opacity: 0;
+  scale: 0.94;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .messageEditDetails {
+    transition: grid-template-rows var(--motion-interaction) ease-out;
+  }
+  .messageEditActions {
+    transition:
+      opacity var(--motion-interaction) ease-out,
+      scale var(--motion-interaction) ease-out;
+  }
+  @starting-style {
+    .messageEditor:not([data-closing]) .messageEditActions {
+      opacity: 0;
+      scale: 0.94;
+    }
+    .messageEditor:not([data-closing]) .messageEditDetails {
+      grid-template-rows: 0fr;
+    }
+  }
+}

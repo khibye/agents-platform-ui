@@ -1,4 +1,4 @@
-import { useLayoutEffect, type RefObject } from 'react';
+import { useLayoutEffect, useRef, type RefObject } from 'react';
 import { editorHeight } from './measure';
 import { resizeEditor } from './transition';
 
@@ -8,6 +8,7 @@ export function useComposerSize(
   text: string,
   context: string,
 ) {
+  const initialized = useRef<HTMLTextAreaElement | null>(null);
   useLayoutEffect(() => {
     const editor = writer.current,
       pane = feed.current;
@@ -17,7 +18,15 @@ export function useComposerSize(
     const viewport = window.visualViewport;
     const resize = () => {
       cancel?.();
-      cancel = resizeEditor(editor, pane, editorHeight(editor));
+      const height = editorHeight(editor);
+      if (initialized.current !== editor) {
+        // Native rows are only a fallback; a new chat must paint its measured
+        // height immediately instead of briefly shrinking an empty writer.
+        initialized.current = editor;
+        editor.style.height = `${height}px`;
+        return;
+      }
+      cancel = resizeEditor(editor, pane, height);
     };
     const checkWidth = () => {
       if (editor.clientWidth !== lastWidth) {

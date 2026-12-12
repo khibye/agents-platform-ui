@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 
-export function useMarkerScroll(active: number, chatId: string) {
+export function useMarkerScroll(chatId: string, visible: boolean) {
   const rail = useRef<HTMLDivElement>(null);
 
   function reveal(index: number) {
@@ -16,7 +16,9 @@ export function useMarkerScroll(active: number, chatId: string) {
   }
 
   useLayoutEffect(() => {
-    reveal(active);
-  }, [active, chatId]);
+    // Open alongside the latest turns. Once mounted, only direct index input scrolls this list.
+    const node = rail.current;
+    if (node) node.scrollTop = node.scrollHeight;
+  }, [chatId, visible]);
   return { rail, reveal };
 }

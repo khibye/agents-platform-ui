@@ -12,7 +12,7 @@ for (const language of ["en", "he"]) {
         appearance: he ? "dark" : "light",
       });
       const opener = page.getByRole("button", {
-        name: he ? "שיחה חדשה" : "New conversation",
+        name: he ? "צ'אט חדש" : "New chat",
         exact: true,
       });
       const dialog = page.getByRole("dialog");
@@ -39,6 +39,12 @@ for (const language of ["en", "he"]) {
         .getByRole("button", { name: he ? /^סוכן יחיד/ : /^Single agent/ })
         .click();
       await expect(title).toHaveText(he ? "ספריית סוכנים" : "Agent directory");
+      await expect(title).toBeFocused();
+      await dialog.getByRole("button", { name: he ? "חזרה" : "Back", exact: true }).click();
+      await expect(title).toHaveText(he ? "צ'אט חדש" : "New chat");
+      const single = dialog.getByRole("button", { name: he ? /^סוכן יחיד/ : /^Single agent/ });
+      await expect(single).toBeFocused();
+      await single.press("Enter");
       await expect(title).toBeFocused();
       await page.keyboard.press("Escape");
       await expect(opener).toBeFocused();

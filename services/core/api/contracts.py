@@ -76,6 +76,14 @@ class Control(Command):
     decisions: list[Decision] | None = Field(default=None, min_length=1)
 
 
+class MessageEdit(Command):
+    text: Text
+    expected_revision: int = Field(ge=0, strict=True)
+    run_id: Id
+    expected_run_version: int = Field(ge=0, strict=True)
+    locale: Locale = "en"
+
+
 class QueueChange(Command):
     action: Literal["add", "remove", "move", "edit", "save", "cancel", "pause", "resume"]
     revision: int = Field(ge=0)

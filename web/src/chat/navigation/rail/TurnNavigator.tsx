@@ -1,7 +1,8 @@
 import { useMemo, useRef, type RefObject } from 'react';
+import { useExitValue } from '../../../ui/motion/use-exit-value';
 import { useLocale } from '../../../i18n';
 import { useRailInput } from './input/use-rail-input';
-import { turnIndex, type ReaderChat } from './turn-index';
+import { readerIndex, type ReaderChat } from './turn-index';
 import { MarkerList } from './markers/MarkerList';
 import { useMarkerScroll } from './markers/use-marker-scroll';
 import { useReadingPosition } from './markers/use-reading-position';
@@ -14,22 +15,28 @@ interface NavigatorProps {
   onJump: () => void;
   feed: RefObject<HTMLElement | null>;
   mark: (key: string) => void;
+  ensure?: (key: string) => Promise<boolean>;
 }
 
-export function TurnNavigator({ chat, feed, mark, revision, onJump }: NavigatorProps) {
+export function TurnNavigator({ chat, feed, mark, revision, onJump, ensure }: NavigatorProps) {
   const { t } = useLocale();
   const unresolved = t('workspace:reader.unresolved');
-  const items = useMemo(() => turnIndex(chat.turns, unresolved), [chat.turns, unresolved]);
+  const items = useMemo(
+    () => readerIndex(chat, unresolved),
+    [chat.turns, chat.messageIndex, unresolved],
+  );
   const nav = useRef<HTMLElement>(null);
   const preview = usePreviewState(nav, revision);
-  const reading = useReadingPosition(feed, chat.id, chat.turns.length);
-  const { rail, reveal } = useMarkerScroll(reading.active, chat.id);
+  const reading = useReadingPosition(feed, chat.id, revision, items);
+  const { rail, reveal } = useMarkerScroll(chat.id, items.length >= 2);
   const selected = preview.index ?? reading.active;
-  const item = items[selected];
+  const card = useRef<HTMLDivElement>(null);
+  const shown = useExitValue(preview.index, card);
+  const item = shown === null ? null : items[shown];
   function jump(index: number) {
     onJump();
-    reading.jump(items[index].key, index);
     preview.close();
+    reading.jump(index, ensure);
   }
 
   const input = useRailInput(preview, reading.active, items.length, reveal, jump);
@@ -51,16 +58,18 @@ export function TurnNavigator({ chat, feed, mark, revision, onJump }: NavigatorP
         inspect={preview.inspect}
         {...input.markers}
       />
-      {preview.index !== null && item && (
+      {shown !== null && item && (
         <TurnPreview
           rail={rail}
           count={items.length}
-          index={selected}
+          card={card}
+          closing={preview.index === null}
+          index={shown}
           item={item}
           saved={chat.bookmarks.includes(item.key)}
           onEnter={preview.cancelLeave}
           onBookmark={() => mark(item.key)}
-          onJump={() => jump(selected)}
+          onJump={() => jump(shown)}
         />
       )}
     </nav>

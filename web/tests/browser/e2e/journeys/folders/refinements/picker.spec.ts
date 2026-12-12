@@ -1,0 +1,22 @@
+import { expect, test } from '../../../../../coverage/fixture';
+import { install, longName } from './fixture';
+for (const language of ['en', 'he']) test(`nested folder picker filters full paths and keeps keyboard selection (${language})`, async ({ page }) => {
+  const state = await install(page, language);
+  await page.locator('.historyItem .conversationMenu').click();
+  await page.getByRole('menuitem', { name: language === 'en' ? 'Move to folder' : 'העברה לתיקייה', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.locator('.folderDestination')).toHaveCount(2);
+  const expand = dialog.locator('.pickerBranchToggle');
+  await expand.press('Enter');
+  await expect(dialog.getByRole('button', { name: longName + ' / Plans', exact: true })).toBeVisible();
+  const input = dialog.getByRole('textbox');
+  await input.fill(longName + '/Plans');
+  await expect(dialog.locator('.folderDestination')).toHaveCount(2);
+  await expect(dialog.getByRole('button', { name: 'Reading', exact: true })).toHaveCount(0);
+  await dialog.getByRole('button', { name: longName + ' / Plans', exact: true }).press('Enter');
+  expect(state.writes).toHaveLength(0);
+  await dialog.getByRole('button', { name: language === 'en' ? 'Move' : 'העברה', exact: true }).click();
+  await expect(dialog).toBeHidden();
+  expect(state.writes).toHaveLength(1);
+  expect(state.writes[0]).toMatchObject({ folder_id: 'plans' });
+});

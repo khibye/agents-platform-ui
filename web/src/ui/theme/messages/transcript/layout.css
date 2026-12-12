@@ -63,6 +63,10 @@
 .chatShell .runningTranscript {
   align-content: safe end;
 }
+.chatShell .transcriptStage main.transcript[data-edit-inset] {
+  align-content: start;
+  padding-block-start: calc(var(--edit-top-inset) - var(--edit-upward-shift, 0px));
+}
 .transcriptStage {
   position: relative;
   display: flex;

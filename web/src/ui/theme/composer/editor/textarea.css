@@ -29,6 +29,10 @@
 .chatShell .dock .writingDesk:focus-within {
   box-shadow: var(--editor-focus-outline);
 }
+.chatShell .dock .writingDesk[data-keyboard-focus] {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
 .writingDesk textarea {
   grid-area: text;
   width: 100%;

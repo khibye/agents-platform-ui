@@ -6,6 +6,8 @@ import type { IndexedTurn } from '../turn-index';
 import { usePreviewPosition } from './use-preview-position';
 
 interface PreviewProps {
+  card: RefObject<HTMLDivElement | null>;
+  closing: boolean;
   rail: RefObject<HTMLDivElement | null>;
   index: number;
   count: number;
@@ -17,6 +19,8 @@ interface PreviewProps {
 }
 
 export function TurnPreview({
+  card,
+  closing,
   rail,
   index,
   count,
@@ -27,9 +31,9 @@ export function TurnPreview({
   onEnter,
 }: PreviewProps) {
   const { t } = useLocale();
-  const card = usePreviewPosition(rail, index, count);
+  usePreviewPosition(card, rail, index, count);
   return (
-    <div ref={card} className="turnPreview" onPointerEnter={onEnter}>
+    <div ref={card} inert={closing} className="turnPreview" onPointerEnter={onEnter}>
       <div className="turnMeta">
         <small>{t('workspace:reader.position', { number: index + 1, total: count })}</small>
         <button

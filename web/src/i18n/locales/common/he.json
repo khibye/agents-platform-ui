@@ -1,16 +1,18 @@
 {
   "actions": {
+    "undo": "ביטול הפעולה",
+    "back": "חזרה",
     "cancel": "ביטול",
     "close": "סגירה",
     "dismiss": "סגירה",
     "edit": "עריכה",
     "remove": "הסרה",
     "save": "שמירה",
-    "retry": "נסו שוב"
+    "retry": "נסו שוב",
+    "more": "עוד",
+    "restore": "שחזור"
   },
   "account": {
-    "organization": "חשבון ארגוני",
-    "signIn": "כניסה ארגונית",
     "signOut": "יציאה מהחשבון"
   },
   "navigation": {
@@ -20,11 +22,12 @@
     "workspace": "סביבת עבודה",
     "preferences": "העדפות",
     "singleAgent": "סוכן יחיד",
-    "conversations": "שיחות",
+    "conversations": "צ'אטים",
     "appearance": "שינוי מראה",
     "changeLanguage": "Switch to English",
     "openSidebar": "פתיחת סרגל הצד",
-    "collapseSidebar": "סגירת סרגל הצד"
+    "collapseSidebar": "סגירת סרגל הצד",
+    "resizeHistory": "שינוי רוחב ההיסטוריה"
   },
   "boot": {
     "loadingWorkspace": "פותח את סביבת העבודה…",

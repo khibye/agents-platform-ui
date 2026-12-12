@@ -1,0 +1,67 @@
+.scrollRegion.messageEditorLine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(
+      2 * var(--message-edit-size) + var(--edit-actions-gap)
+    );
+  align-items: center;
+  gap: var(--message-edit-gap);
+  min-block-size: var(--message-edit-size);
+  overflow: visible;
+}
+.messageEditor[data-closing] .messageEditorLine {
+  grid-template-columns: minmax(0, 1fr) var(--message-edit-size);
+}
+.messageEditorField {
+  position: relative;
+  block-size: var(
+    --message-frame-height,
+    var(--edit-original-text-height, 1lh)
+  );
+  overflow: clip;
+}
+/* Measure each draft line before it wraps in the field. */
+.messageEditorField > span {
+  position: absolute;
+  inline-size: max-content;
+  white-space: pre;
+  visibility: hidden;
+}
+.messageEditorField textarea {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: var(--message-field-width, 100%);
+  block-size: var(
+    --message-field-height,
+    var(--edit-original-text-height, 1lh)
+  );
+  min-block-size: 1lh;
+  max-block-size: 12lh;
+  resize: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.messageEditorField textarea::-webkit-scrollbar {
+  display: none;
+}
+.messageEditorField .composerMeasure {
+  min-block-size: 0;
+  max-block-size: none;
+  visibility: hidden;
+  pointer-events: none;
+}
+html[data-keyboard-navigation] .messageEditorField:has(textarea:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+.messageEditor[data-closing] .messageEditorField {
+  block-size: var(--edit-original-text-height);
+}

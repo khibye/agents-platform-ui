@@ -25,6 +25,15 @@ for (const [language, workspace, preferences] of [
     await settingsButton.click();
     await expect(page).toHaveURL(/preferences$/);
     await expect(settingsButton).toHaveAttribute("aria-current", "page");
+    const signOut = page.getByRole("button", {
+      name: language === "en" ? "Sign out" : "יציאה מהחשבון",
+      exact: true,
+    });
+    await expect(signOut).toBeVisible();
+    await page.setViewportSize({ width: 320, height: 680 });
+    await signOut.scrollIntoViewIfNeeded();
+    await expect(signOut).toBeInViewport({ ratio: 1 });
+    await page.setViewportSize({ width: 1280, height: 800 });
     await page.getByRole("link", home).click();
     await expect(settingsButton).not.toHaveAttribute("aria-current", "page");
     await expect(page.getByRole("heading", home)).toBeVisible();

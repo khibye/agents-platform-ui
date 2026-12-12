@@ -40,13 +40,25 @@
   width: min(54%, 235px);
   margin: 0;
   min-height: 30px;
-  animation: searchReveal var(--motion-interaction) ease-out;
+  --surface-shift: 3px 0;
+  --surface-duration: var(--motion-interaction);
+}
+[dir="rtl"] .localSearch {
+  --surface-shift: -3px 0;
+}
+.resumeHeading, .historyHeading {
+  position: relative;
+}
+.localSearch[inert] {
+  position: absolute;
+  inset-inline-end: 0;
+  z-index: 1;
 }
 .sidebar .sideTitle .localSearch {
   width: 72%;
   max-width: 168px;
 }
-.sidebar .sideTitle:has(.localSearch) > span {
+.sidebar .sideTitle:has(.localSearch:not([inert])) > span {
   font-size: 13px;
 }
 .searchTrigger {

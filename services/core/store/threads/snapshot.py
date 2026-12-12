@@ -3,6 +3,7 @@ import json
 from fastapi import HTTPException
 
 from .activity import ThreadActivity
+from .pagination.pages import page, index
 
 
 class Threads:
@@ -24,12 +25,8 @@ class Threads:
     def snapshot(cls, db, owner, thread):
         row = cls.get(db, owner, thread)
         run = cls.current(db, owner, thread)
-        activity = ThreadActivity(db, owner, thread)
-        messages = db.execute(
-            """SELECT m.* FROM messages m JOIN runs r ON r.id=m.run_id
-            WHERE r.owner=? AND r.thread_id=? ORDER BY m.rowid""",
-            (owner, thread),
-        )
+        activity = ThreadActivity(db, owner, thread, run_ids={run["id"]} if run else set())
+        message_window = page(db, owner, thread)
         queue = db.execute(
             "SELECT * FROM queue WHERE owner=? AND thread_id=? ORDER BY position", (owner, thread)
         )
@@ -47,7 +44,9 @@ class Threads:
             "bookmarks": json.loads(row["bookmarks"]),
             "last_message_at": row["last_message_at"],
             "metadataRevision": row["metadata_revision"],
-            "messages": list(activity.messages(messages)),
+            "messages": message_window["messages"],
+            "message_page": message_window["page"],
+            "message_index": index(db, owner, thread),
             "queue": [
                 {"id": q["id"], "text": q["text"], "editing": bool(q["editing"])} for q in queue
             ],

@@ -4,6 +4,7 @@ import hashlib
 import json
 
 from langchain_core.tools import StructuredTool
+from services.core.store.editing.safety import dangerous_call
 
 
 class ReplaySafeTool(StructuredTool):
@@ -26,7 +27,10 @@ def bind(spec, gateway, token, run_id, before_call):
     async def execute(**args):
         if before_call is not None:
             await before_call(name)
-        value = await gateway.call(name, args, token)
+        if policy.get("dangerous") is True:
+            value = await dangerous_call(name, gateway, args, token)
+        else:
+            value = await gateway.call(name, args, token)
         artifact = {"run": run_id, "source": value} if policy.get("evidence") is True else None
         return json.dumps(value, ensure_ascii=False), artifact
 

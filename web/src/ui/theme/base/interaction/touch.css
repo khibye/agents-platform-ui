@@ -1,0 +1,84 @@
+/* Keep the compact visuals and use layout space for distinct hit targets. */
+@media (pointer: coarse) {
+  :root {
+    --touch-target: 44px;
+  }
+
+  :where(button, summary, [role="menuitem"]) {
+    min-block-size: var(--touch-target);
+    min-inline-size: var(--touch-target);
+  }
+
+  .globalbar .tools .ico,
+  .sidebar :is(.sideTitle, .historyItem) .ico,
+  .localSearch button,
+  .queueFrame :is(.ico, .queueGrip, .queuePaging button),
+  .chatShell .delivery :is(.sendIcon, .runIcon) {
+    inline-size: var(--touch-target);
+    block-size: var(--touch-target);
+    min-inline-size: var(--touch-target);
+  }
+
+  .globalbar .tools > button {
+    flex: none;
+  }
+
+  .sidebar .historyItem > button.ico {
+    position: relative;
+    inset: auto;
+    transform: none;
+    flex: none;
+  }
+
+  .sidebar .historyItem .thread {
+    inline-size: auto;
+    padding-inline-end: 0;
+  }
+
+  .actionList [role="menuitem"],
+  .sheet .option,
+  .proposal button,
+  .proposal :is(select, textarea, input:not([type="checkbox"])),
+  .transcript .responseTools > button,
+  .turnNav .turnMeta button,
+  .citation a {
+    min-block-size: var(--touch-target);
+  }
+
+  .proposal .stepper button,
+  .turnNav .turnMeta button {
+    min-inline-size: var(--touch-target);
+  }
+
+  .approvalNested summary,
+  .approvalMore > summary {
+    align-content: center;
+  }
+
+  .citation a {
+    min-inline-size: var(--touch-target);
+  }
+
+  .transcriptStage .turnNav {
+    width: var(--touch-target);
+  }
+}
+
+@media (pointer: coarse) and (max-width: 820px) {
+  .globalbar .wordmark {
+    flex: none;
+  }
+
+  .globalbar .location {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (pointer: coarse) and (max-height: 420px) {
+  .chatShell .work > .pageHeading:has(button) {
+    height: var(--touch-target);
+  }
+}

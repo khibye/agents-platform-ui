@@ -1,14 +1,15 @@
 html[data-theme="dark"] {
-  --surface-frame: #292830;
-  --surface-canvas: #34323a;
-  --surface-panel: #3e3b45;
-  --surface-raised: #494550;
-  --surface-hover: #57525f;
+  --surface-frame: #17161a;
+  --surface-blush: #e9b8d1;
+  --surface-canvas: #242127;
+  --surface-panel: #30282f;
+  --surface-raised: #3a3038;
+  --surface-hover: #493c46;
   --border-subtle: #716976;
   --text-primary: #f3eff4;
   --text-secondary: #ded6df;
   --text-muted: #c5bdc8;
-  --text-accent: #f1cee3;
+  --text-accent: #edccdf;
   --text-link: #e2cfee;
   --text-attention: #e5c698;
 }

@@ -23,7 +23,7 @@ export function RailDestination({ area, destination, showHint }) {
     'aria-current': current ? 'page' : undefined,
     'aria-label': label,
     'data-hint': showHint ? label : undefined,
-    'data-hint-side': 'right',
+    'data-hint-side': 'inline-end',
   };
   const content = (
     <>

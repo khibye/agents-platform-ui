@@ -1,0 +1,72 @@
+.scrollRegion {
+  --scroll-track-size: 8px;
+  --scroll-content-inset: 2px;
+  position: relative;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+.scrollRegion[hidden] {
+  display: none;
+}
+.scrollViewport {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  overscroll-behavior: contain;
+  padding-inline-start: var(--scroll-content-inset);
+  padding-inline-end: calc(var(--scroll-content-inset) + var(--scroll-track-size));
+}
+.scrollViewport > div {
+  display: block !important;
+}
+.overlayScrollbar {
+  display: flex;
+  inline-size: var(--scroll-track-size);
+  padding: 3px;
+  background: transparent;
+  touch-action: none;
+  user-select: none;
+}
+.overlayScrollThumb {
+  flex: 1;
+  min-block-size: 24px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--text-secondary) 28%, transparent);
+}
+.overlayScrollbar:hover .overlayScrollThumb,
+.overlayScrollbar:active .overlayScrollThumb {
+  background: color-mix(in srgb, var(--text-secondary) 48%, transparent);
+}
+.overlayScrollbar[data-state="visible"] {
+  animation: overlayScrollIn 100ms ease-out;
+}
+.overlayScrollbar[data-state="hidden"] {
+  animation: overlayScrollOut 140ms ease-in;
+}
+@keyframes overlayScrollIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes overlayScrollOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlayScrollbar {
+    animation: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .overlayScrollThumb {
+    background: CanvasText;
+  }
+}

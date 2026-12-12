@@ -13,7 +13,7 @@ export function useMovement() {
   function pointerDown(event) {
     if (!event.isPrimary || event.button !== 0 || event.target.closest('.readingClose')) return;
     const rect = sheet().getBoundingClientRect();
-    const target = event.target.closest('.readingMove') ?? header.current;
+    const target = header.current;
     target.setPointerCapture(event.pointerId);
     dragged.current = false;
     gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY, rect };
@@ -43,11 +43,12 @@ export function useMovement() {
       onPointerUp: finish,
       onLostPointerCapture: finish,
       onPointerCancel: finish,
-    },
-    handle: {
-      onKeyDown: (event) => moveWithKeys(sheet(), event),
-      onClick: (event) => {
-        if (!dragged.current || event.detail === 0) switchSide(sheet());
+      onKeyDown: (event) => {
+        if (event.target !== event.currentTarget) return;
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          switchSide(sheet());
+        } else moveWithKeys(sheet(), event);
       },
     },
   };

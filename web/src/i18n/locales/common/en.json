@@ -1,16 +1,18 @@
 {
   "actions": {
+    "undo": "Undo",
+    "back": "Back",
     "cancel": "Cancel",
     "close": "Close",
     "dismiss": "Dismiss",
     "edit": "Edit",
     "remove": "Remove",
     "save": "Save",
-    "retry": "Try again"
+    "retry": "Try again",
+    "more": "More",
+    "restore": "Restore"
   },
   "account": {
-    "organization": "Organization account",
-    "signIn": "Organization sign-in",
     "signOut": "Sign out"
   },
   "navigation": {
@@ -20,11 +22,12 @@
     "workspace": "Workspace",
     "preferences": "Preferences",
     "singleAgent": "Single agent",
-    "conversations": "Conversations",
+    "conversations": "Chats",
     "appearance": "Change appearance",
     "changeLanguage": "Switch to Hebrew · עברית",
     "openSidebar": "Open sidebar",
-    "collapseSidebar": "Collapse sidebar"
+    "collapseSidebar": "Collapse sidebar",
+    "resizeHistory": "Resize History"
   },
   "boot": {
     "loadingWorkspace": "Opening workspace…",

@@ -109,3 +109,31 @@
   line-height: 1.4;
 }
 .pausedDesk svg { flex: none; }
+
+/* Retain the measured writing and action rows while an earlier message owns focus. */
+.writingDesk[data-edit-paused] {
+  position: relative;
+}
+.writingDesk[data-edit-paused] :is(.composeTools, .writerHint, .delivery, .scrollHit) {
+  visibility: hidden;
+}
+.writingDesk[data-edit-paused] textarea {
+  color: var(--text-muted);
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+}
+.messagePauseReason {
+  position: absolute;
+  grid-area: 2 / 1 / 3 / -1;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+.messagePauseReason svg {
+  inline-size: 13px;
+  block-size: 13px;
+}

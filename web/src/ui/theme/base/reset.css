@@ -26,17 +26,16 @@ button {
     background var(--motion-interaction),
     color var(--motion-interaction),
     box-shadow var(--motion-interaction),
-    transform var(--motion-interaction);
+    transform var(--motion-interaction) var(--motion-settle);
 }
 input {
   font: inherit;
   color: inherit;
 }
-button:hover {
-  background: var(--button-hover-surface);
-}
-button:active {
-  transform: scale(0.97);
+@media (hover: hover) {
+  button:where(:enabled:not([aria-disabled="true"])):hover {
+    background: var(--button-hover-surface);
+  }
 }
 button:disabled {
   opacity: 0.48;
@@ -121,12 +120,6 @@ h1 {
   h1 {
     font-size: 36px;
   }
-}
-button:focus-visible,
-input:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
 }
 ::selection {
   background: var(--selection-surface);

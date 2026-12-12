@@ -24,15 +24,33 @@ test("touch controls remain reachable with fallback fonts and Hebrew chrome", as
   expect(
     await page.locator("html").evaluate((el) => el.scrollWidth),
   ).toBeLessThanOrEqual(320);
-  for (const control of await page.locator(".globalbar .tools button").all()) {
+  const toolbar = page.locator(".globalbar");
+  for (const control of await toolbar.locator("button").all()) {
     await expect(control).toBeInViewport({ ratio: 1 });
     const bounds = await control.boundingBox();
-    expect(bounds!.width).toBeGreaterThanOrEqual(24);
-    expect(bounds!.height).toBeGreaterThanOrEqual(24);
+    expect(bounds!.width).toBeGreaterThanOrEqual(44);
+    expect(bounds!.height).toBeGreaterThanOrEqual(44);
+    expect(
+      await control.evaluate((button) => {
+        const { left, right, top, bottom } = button.getBoundingClientRect();
+        const x = (left + right) / 2;
+        const y = (top + bottom) / 2;
+        return [
+          [left + 1, y],
+          [right - 1, y],
+          [x, top + 1],
+          [x, bottom - 1],
+        ].every(([pointX, pointY]) =>
+          button.contains(document.elementFromPoint(pointX, pointY)),
+        );
+      }),
+    ).toBe(true);
   }
   const marker = page.locator(".turnMarks button.highlighted");
-  expect((await marker.boundingBox())!.height).toBeGreaterThanOrEqual(24);
-  await page.locator(".chatShell .work > .pageHeading button").tap();
+  const markerBounds = (await marker.boundingBox())!;
+  expect(markerBounds.width).toBeGreaterThanOrEqual(44);
+  expect(markerBounds.height).toBeGreaterThanOrEqual(44);
+  await page.locator(".historyToggle").tap();
   const menu = page.locator(".sidebar .historyItem .conversationMenu").first();
   await expect(menu).toHaveCSS("opacity", "1");
   await menu.tap();

@@ -1,0 +1,60 @@
+.historyWorking,
+.historyCompleted {
+  margin-inline-start: auto;
+  inline-size: 13px;
+  block-size: 13px;
+  color: var(--text-accent);
+  stroke-width: 2.25;
+}
+.historyCompleted .historyRing path {
+  opacity: 0;
+}
+.historyCompleted > path {
+  stroke: var(--history-completed-ink);
+  stroke-width: 2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .historyRing {
+    transform-origin: center;
+    animation: historyProgress 1.8s linear infinite;
+  }
+  .historyCompleted .historyRing {
+    animation-play-state: paused;
+  }
+  .historyCompleted .historyRing path {
+    animation: historyRingExit var(--motion-interaction) ease-out;
+  }
+  .historyCompleted > path {
+    stroke-dasharray: 1;
+    animation:
+      historyCheck var(--motion-reveal) 70ms ease-out backwards,
+      historyRingExit var(--motion-interaction) 1550ms ease-out forwards;
+  }
+}
+@keyframes historyProgress {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes historyRingExit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes historyCheck {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (forced-colors: active) {
+  .historyWorking,
+  .historyCompleted > path {
+    stroke: ButtonText;
+  }
+}

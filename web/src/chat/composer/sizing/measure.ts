@@ -1,5 +1,5 @@
 /** Measure the wrapped text independently of the animated editor. */
-export function editorHeight(writer: HTMLTextAreaElement): number {
+export function editorHeight(writer: HTMLTextAreaElement, width = writer.offsetWidth): number {
   const measure = writer.cloneNode(false) as HTMLTextAreaElement;
   measure.removeAttribute('id');
   measure.removeAttribute('name');
@@ -7,7 +7,7 @@ export function editorHeight(writer: HTMLTextAreaElement): number {
   measure.tabIndex = -1;
   measure.value = writer.value;
   measure.classList.add('composerMeasure');
-  measure.style.width = `${writer.offsetWidth}px`;
+  measure.style.width = `${width}px`;
   measure.style.height = '0px';
   writer.after(measure);
   try {

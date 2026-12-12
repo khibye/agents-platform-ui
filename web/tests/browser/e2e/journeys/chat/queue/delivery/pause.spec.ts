@@ -8,7 +8,7 @@ test("paused follow-ups stay queued when the run finishes and dispatch once afte
   const first = "Check Piranesi at West branch";
   const followUp = "Check Piranesi at North branch";
   await chat.send(first);
-  await expect(page.getByRole("button", { name: "Stop conversation" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Stop chat" })).toBeVisible();
   await chat.send(followUp);
   const tray = page.locator(".queueFrame");
   await tray.getByRole("button", { name: "Edit queued message" }).click();

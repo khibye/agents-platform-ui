@@ -13,7 +13,7 @@ for (const [language, width] of [
     await trigger.click();
     const panel = page.getByRole('dialog');
     const header = panel.locator('.readingHeader');
-    const handle = header.locator('.readingMove');
+    const handle = header;
     await expect(handle).toBeVisible({ timeout: 2000 });
     await panel.evaluate(async (node) => {
       await Promise.all(node.getAnimations().map((animation) => animation.finished));
@@ -31,7 +31,7 @@ for (const [language, width] of [
     await expect.poll(async () => (await panel.boundingBox())!.y).toBeGreaterThan(moved.y);
     await handle.press('Home');
     await expect.poll(async () => (await panel.boundingBox())!.y).toBeCloseTo(start.y, 0);
-    await handle.click();
+    await handle.press('Enter');
     await expect
       .poll(async () => {
         const box = (await panel.boundingBox())!;
@@ -86,7 +86,7 @@ test('wheel scrolling the answer leaves its reading panel open', async ({ page }
   await page.setViewportSize({ width: 1280, height: 800 });
   await openResponse(page, { language: 'en', appearance: 'light' }, 30);
   await page.locator('.unresolvedTrigger').click();
-  const pane = page.getByRole('main', { name: 'Conversation messages' });
+  const pane = page.getByRole('main', { name: 'Chat messages' });
   const bounds = (await pane.boundingBox())!;
   const start = await pane.evaluate((node) => node.scrollTop);
   await page.mouse.move(bounds.x + 100, bounds.y + bounds.height / 2);

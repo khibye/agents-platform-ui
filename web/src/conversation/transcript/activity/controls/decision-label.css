@@ -1,0 +1,30 @@
+/* Both captions size the same cell, keeping the chevron and adjacent actions still. */
+.decisionLabel {
+  display: grid;
+  min-inline-size: 0;
+  gap: inherit;
+}
+.decisionLabel > span {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+}
+.decisionLabel > [aria-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .decisionLabel > span {
+    transition: opacity 130ms ease-out 55ms;
+  }
+  .decisionLabel > [aria-hidden="true"] {
+    transition:
+      opacity 95ms ease-in,
+      visibility 0s linear 95ms;
+  }
+}
+.transcript .activityToggle:has(.decisionLabel):active {
+  transform: none;
+}

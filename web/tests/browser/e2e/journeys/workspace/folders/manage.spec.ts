@@ -26,16 +26,17 @@ test("Hebrew folder controls move, rename and dissolve a directory without losin
     await editor.fill(renamed);
     await editor.press("Enter");
     await option(renamed, "העברת תיקייה");
-    await folders.history
-      .getByRole("combobox", { name: "תיקיית יעד" })
-      .selectOption({ label: parent });
-    await folders.toggle("העברה").click();
+    const move = page.getByRole("dialog", { name: "העברת תיקייה" });
+    await move.getByRole("textbox").fill(parent);
+    await move.getByRole("button", { name: parent, exact: true }).click();
+    await move.getByRole("button", { name: "העברה", exact: true }).click();
+    await expect(move).toBeHidden();
     await folders.expand(parent);
     await expect(folders.toggle(renamed)).toBeVisible();
     await folders.toggle(parent).click();
     await expect(folders.toggle(renamed)).toBeHidden();
     await option(parent, "מחיקת תיקייה");
-    await folders.toggle("מחיקת תיקייה").click();
+    await page.getByRole("dialog", { name: "מחיקת תיקייה" }).getByRole("button", { name: "מחיקת תיקייה", exact: true }).click();
     await expect(folders.toggle(parent)).toBeHidden();
     await expect(folders.toggle(renamed)).toBeVisible();
     await page.reload();

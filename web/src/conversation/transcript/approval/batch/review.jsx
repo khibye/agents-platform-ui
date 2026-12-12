@@ -2,6 +2,8 @@ import { ApprovalStatus } from "../status/label";
 import React, { useState } from "react";
 import { ActionChoice } from "./action";
 import { decision, resume } from "../decision";
+import { DecisionIcon } from "../status/feedback";
+
 function reviewReady(entries) {
   return entries.every(
     ({ choice, value, valid }) =>
@@ -9,7 +11,7 @@ function reviewReady(entries) {
   );
 }
 
-export function BatchReview({ interrupt, command, t, region }) {
+export function BatchReview({ interrupt, command, t, region, pending }) {
   const [entries, set] = useState(() =>
     interrupt.actions.map((action) => ({
       action,
@@ -26,7 +28,8 @@ export function BatchReview({ interrupt, command, t, region }) {
     );
   function submit(event) {
     event.preventDefault();
-    if (ready)
+    if (ready && !pending) {
+      event.nativeEvent.submitter?.focus({ preventScroll: true });
       void command(
         resume(
           interrupt,
@@ -35,9 +38,10 @@ export function BatchReview({ interrupt, command, t, region }) {
           ),
         ),
       );
+    }
   }
   return (
-    <form ref={region} className="proposal batchReview" onSubmit={submit}>
+    <form ref={region} className="proposal batchReview" onSubmit={submit} aria-busy={!!pending}>
       <div className="request">
         <ApprovalStatus />
       </div>
@@ -45,6 +49,7 @@ export function BatchReview({ interrupt, command, t, region }) {
         <ActionChoice
           key={i}
           {...entry}
+          inert={!!pending}
           choose={(choice) => update(i, { choice, valid: choice === entry.choice ? entry.valid : true })}
           change={(value) => update(i, { value })}
           validity={(valid) => update(i, { valid })}
@@ -53,7 +58,8 @@ export function BatchReview({ interrupt, command, t, region }) {
       {interrupt.consequence && (
         <small dir="auto">{interrupt.consequence}</small>
       )}
-      <button className="approve" disabled={!ready}>
+      <button type="submit" className="approve" disabled={!ready} aria-disabled={!!pending || undefined}>
+        <DecisionIcon pending={pending} />
         {t("chat:approval.confirmDecisions")}
       </button>
     </form>

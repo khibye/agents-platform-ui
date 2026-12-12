@@ -49,6 +49,13 @@
 @media (max-width: 650px) {
   .readingSheet[data-positioned] { inline-size: calc(100% - 16px); }
 }
+.readingSheet[data-state="closed"] {
+  pointer-events: none;
+  animation: readingLeave 130ms var(--motion-exit) both;
+}
+@keyframes readingLeave {
+  to { opacity: 0; translate: var(--entry-x) var(--entry-y); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .readingSheet { animation: none; }
+  .readingSheet, .readingSheet[data-state="closed"] { animation: none; }
 }

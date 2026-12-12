@@ -24,3 +24,43 @@ test('a stationary marker does not reopen its preview after composer focus or lo
   await marks.last().hover();
   await expect(page.locator('.turnPreview')).toBeVisible();
 });
+
+test('local send cancels an in-flight smooth rail jump without a later backward frame', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openLongConversation(page);
+  await page.route('**/v1/chat/completions', route => route.fulfill({ status: 503, contentType: 'application/json', body: '{}' }));
+  await page.locator('textarea').fill('Check Piranesi');
+  await page.evaluate(() => {
+    (document.querySelectorAll('.turnMarks button')[31] as HTMLButtonElement).click();
+    document.querySelector('textarea')!.form!.requestSubmit();
+  });
+  const gaps = await page.evaluate(async () => {
+    const gaps = [];
+    for (let frame = 0; frame < 40; frame++) {
+      const pane = document.querySelector('.transcript')!;
+      gaps.push(pane.scrollHeight - pane.clientHeight - pane.scrollTop);
+      await new Promise(resolve => requestAnimationFrame(resolve));
+    }
+    return gaps;
+  });
+  expect(Math.max(...gaps)).toBeLessThanOrEqual(2);
+  await expect(page.locator('.jumpToLatest')).toHaveCount(0);
+});
+
+for (const intent of ['wheel', 'pointer', 'key']) {
+  test(`deliberate ${intent} navigation wins over the short local-send compositor handoff`, async ({ page }) => {
+    await openLongConversation(page);
+    await page.route('**/v1/chat/completions', route => route.fulfill({ status: 503, contentType: 'application/json', body: '{}' }));
+    await page.locator('textarea').fill('Check Piranesi');
+    await page.evaluate(intent => {
+      document.querySelector('textarea')!.form!.requestSubmit();
+      const pane = document.querySelector('.transcript')!;
+      if (intent === 'wheel') pane.dispatchEvent(new WheelEvent('wheel', { deltaY: -180, bubbles: true }));
+      else if (intent === 'pointer') pane.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+      else pane.dispatchEvent(new KeyboardEvent('keydown', { key: 'PageUp', bubbles: true }));
+      pane.scrollTop = pane.scrollHeight - pane.clientHeight - 180;
+    }, intent);
+    await expect.poll(() => page.locator('.transcript').evaluate(pane => pane.scrollHeight - pane.clientHeight - pane.scrollTop)).toBeGreaterThanOrEqual(150);
+    await expect(page.locator('.jumpToLatest')).toHaveCount(1);
+  });
+}

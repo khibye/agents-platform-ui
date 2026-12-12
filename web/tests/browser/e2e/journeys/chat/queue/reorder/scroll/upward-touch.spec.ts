@@ -20,6 +20,13 @@ test("a short upward Hebrew touch drag places a message above a wrapped row", as
     type: "touchMove",
     touchPoints: [{ x: start.x, y: start.y - 9 }],
   });
+  await list.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      }),
+  );
+  expect(await list.evaluate((element) => element.scrollTop)).toBe(0);
   await session.send("Input.dispatchTouchEvent", {
     type: "touchEnd",
     touchPoints: [],

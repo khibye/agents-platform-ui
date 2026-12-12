@@ -38,7 +38,7 @@ html[data-theme="dark"] .actionList,
 html[data-theme="dark"] .turnNav .turnPreview {
   box-shadow: var(--action-list-shadow);
 }
-html[data-theme="dark"] .shell .modeChoices button:hover {
+html[data-theme="dark"] .shell .modeChoices button:where(:not(:disabled, [aria-disabled="true"])):hover {
   box-shadow: var(--mode-card-hover-shadow);
 }
 html[data-theme="dark"]
@@ -48,10 +48,6 @@ html[data-theme="dark"]
     .resumeHeading h2,
     .resourceMenu summary
   ) {
-  color: var(--text-secondary);
-}
-html[data-theme="dark"] .workspaceShortcuts button {
-  background: var(--surface-panel);
   color: var(--text-secondary);
 }
 html[data-theme="dark"] .workspaceOverview .resourceMenu summary:hover {
@@ -68,7 +64,7 @@ html[data-theme="dark"] .writingSurface .scrollHit:hover i {
   background: var(--editor-thumb-hover);
 }
 html[data-theme="dark"] button:focus-visible {
-  outline-color: var(--text-accent);
+  outline-color: var(--focus-ring);
 }
 html[data-theme="dark"] .chatShell .transcript .citation a {
   color: var(--text-link);
@@ -79,10 +75,6 @@ html[data-theme="dark"] .shell .modeChoices button:first-child > svg {
 }
 html[data-theme="dark"] .shell .modeChoices button:nth-child(2) > svg {
   color: var(--text-link);
-}
-html[data-theme="dark"] .workspaceShortcuts sup {
-  color: var(--text-attention);
-  background: var(--shortcut-counter-surface);
 }
 html[data-theme="dark"] .transcript .proposal {
   background: var(--transcript-proposal-surface);

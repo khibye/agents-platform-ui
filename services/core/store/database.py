@@ -1,6 +1,7 @@
 """Single-worker mock checkpointer. Each mutation is one serialized transaction."""
 
 import json
+import secrets
 import sqlite3
 import time
 import uuid
@@ -32,6 +33,11 @@ class Database:
             conn.execute("PRAGMA journal_mode=WAL")
             for schema in ("schema.sql", "revisions.sql", "folders.sql"):
                 conn.executescript((Path(__file__).parent / "schema" / schema).read_text())
+
+            conn.executescript((Path(__file__).parent / "editing" / "migration.sql").read_text())
+
+            conn.executescript((Path(__file__).parent / "threads/pagination/schema.sql").read_text())
+            conn.execute("INSERT OR IGNORE INTO pagination_secret VALUES(1,?)", (secrets.token_bytes(32),))
 
             columns = {row["name"] for row in conn.execute("PRAGMA table_info(events)")}
             if "run_version" not in columns:

@@ -2,15 +2,11 @@
   "destinations": {
     "Agents": "Agent directory",
     "Orchestration": "Orchestration",
-    "Schedules": "Schedules",
-    "Memory": "Memory",
-    "Approvals": "Approvals",
     "Notifications": "Notifications",
     "Connections": "Connected systems",
-    "Reports": "Reports",
     "Preferences": "Preferences",
     "Workspace": "Workspace",
-    "Single agent": "Conversations"
+    "Single agent": "Chats"
   },
   "screens": {
     "Orchestration": {
@@ -36,42 +32,6 @@
       },
       "label": "Orchestration"
     },
-    "Schedules": {
-      "title": "Schedules",
-      "subtitle": "Recurring work in your workspace.",
-      "section": "Upcoming · Asia/Jerusalem",
-      "rows": {
-        "briefing": {
-          "title": "Monday briefing",
-          "detail": "Orchestration · every Monday",
-          "value": "09:00"
-        },
-        "digest": {
-          "title": "Inbox digest",
-          "detail": "Mail agent · weekdays",
-          "value": "16:30"
-        }
-      },
-      "label": "Schedules"
-    },
-    "Memory": {
-      "title": "Memory",
-      "subtitle": "Context available across your conversations.",
-      "section": "Saved context",
-      "rows": {
-        "pickup": {
-          "title": "Central is my pickup branch",
-          "detail": "Bookstore agent",
-          "value": "Agent only"
-        },
-        "timezone": {
-          "title": "Use Jerusalem time for meetings",
-          "detail": "Scheduling preference",
-          "value": "Workspace"
-        }
-      },
-      "label": "Memory"
-    },
     "Preferences": {
       "title": "Preferences",
       "subtitle": "Your personal workspace settings.",
@@ -88,9 +48,7 @@
           "value": "System"
         },
         "account": {
-          "title": "Organization sign-in",
-          "detail": "Single sign-on",
-          "value": ""
+          "title": "Organization sign-in"
         }
       },
       "label": "Preferences"
@@ -100,31 +58,23 @@
     "single": "Single agent",
     "singleDetail": "Choose a specialist for one system",
     "orchestrationDetail": "Coordinate work across systems",
-    "recent": "Recent conversations",
-    "search": "Search conversations",
-    "empty": "Your conversations will appear here.",
-    "noMatch": "No matching conversations",
-    "tools": "Workspace tools",
+    "recent": "Recent chats",
+    "search": "Search",
+    "empty": "Your chats will appear here.",
+    "noMatch": "No matching chats",
     "manage": "Manage workspace",
     "chooserSingle": "Choose a specialist for one system.",
     "chooserMany": "Work across agents and systems.",
-    "closeSearch": "Close conversation search"
+    "closeSearch": "Close chat search"
   },
   "status": {
     "preview": "Design preview",
-    "noApprovals": "No pending approvals.",
     "noNotifications": "No new notifications.",
     "connected": "{{name}} · Connected",
     "signIn": "Organization sign-in",
     "light": "Light",
     "dark": "Dark",
     "language": "English"
-  },
-  "report": {
-    "caption": "Available copies by branch · sample report",
-    "central": "Central",
-    "north": "North",
-    "west": "West"
   },
   "reader": {
     "jump": "Jump to latest",

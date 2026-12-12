@@ -1,15 +1,12 @@
-import { useLocale } from '../../i18n';
-import { HomePage } from '../home/HomePage';
-import { workspaceName } from '../destinations';
-import { Approvals } from '../screens/collections/Approvals';
-import { Connections } from '../screens/collections/Connections';
-import { SampleReport } from '../screens/report';
-
-function Notifications() {
-  const { t } = useLocale();
-  return <p>{t('workspace:status.noNotifications')}</p>;
-}
-const collections = { Approvals, Notifications, Connections, Reports: SampleReport };
+import { useLocale } from "../../i18n";
+import { HomePage } from "../home/HomePage";
+import { workspaceName } from "../destinations";
+import { Connections } from "../screens/collections/Connections";
+import { Notifications } from "../screens/notifications/Notifications";
+const collections = {
+  Notifications,
+  Connections,
+};
 
 function CollectionSurface({ area, children }) {
   const { t } = useLocale();

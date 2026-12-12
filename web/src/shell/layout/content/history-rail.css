@@ -1,0 +1,134 @@
+.historyShell .sidebar {
+  position: sticky;
+  top: calc(var(--toolbar-height) + 8px);
+  height: calc(100dvh - var(--toolbar-height) - 16px);
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 30px;
+  margin-inline: 6px;
+}
+.archivedRows {
+  display: grid;
+  gap: 4px;
+}
+.archivedRows .thread {
+  gap: 8px;
+  min-width: 0;
+}
+.archivedRows .thread span {
+  flex: 1;
+}
+.archivedRows .thread svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+@media (max-width: 820px) {
+  .historyShell:has(.sidebar) {
+    display: flex;
+  }
+  .historyShell .sidebar {
+    position: fixed;
+    z-index: 5;
+    top: var(--toolbar-height-compact);
+    inset-inline-start: 0;
+    width: min(84vw, 300px);
+    height: calc(100dvh - var(--toolbar-height-compact));
+  }
+}
+.historyRail {
+  flex: none;
+  position: relative;
+  inline-size: var(--history-width);
+  min-inline-size: 0;
+  overflow: clip;
+  transition:
+    inline-size 260ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    visibility 0s;
+}
+.historyRail[data-open="false"] {
+  inline-size: 0;
+  visibility: hidden;
+  transition:
+    inline-size 260ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    visibility 0s 260ms;
+}
+.historyRail .sidebar {
+  inline-size: calc(var(--history-width) - 6px);
+  margin-inline: 6px 0;
+}
+.historyWidthDivider {
+  position: absolute;
+  inset-block: 12px;
+  inset-inline-end: 0;
+  inline-size: 10px;
+  cursor: col-resize;
+  touch-action: none;
+  border-radius: 6px;
+  outline-offset: -2px;
+}
+.historyWidthDivider::after {
+  content: "";
+  position: absolute;
+  inset-block: 8%;
+  inset-inline-end: 0;
+  inline-size: 1px;
+  background: linear-gradient(transparent, var(--text-secondary), transparent);
+  opacity: 0.1;
+}
+.historyWidthDivider:is(:hover, :focus-visible, [data-resizing])::after {
+  opacity: 0.5;
+}
+@media (pointer: coarse) {
+  .historyWidthDivider {
+    inline-size: 24px;
+  }
+}
+@media (max-width: 820px) {
+  .historyRail {
+    position: fixed;
+    z-index: 5;
+    inset-block-start: var(--toolbar-height-compact);
+    inset-inline-start: 0;
+    block-size: calc(100dvh - var(--toolbar-height-compact));
+    transition:
+      transform 260ms cubic-bezier(0.2, 0.75, 0.25, 1),
+      visibility 0s;
+  }
+  .historyRail[data-open="false"] {
+    inline-size: var(--history-width);
+    transform: translateX(-100%);
+    transition:
+      transform 260ms cubic-bezier(0.2, 0.75, 0.25, 1),
+      visibility 0s 260ms;
+  }
+  [dir="rtl"] .historyRail[data-open="false"] {
+    transform: translateX(100%);
+  }
+  .historyRail .sidebar {
+    position: static;
+    inset: auto;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .historyRail,
+  .historyRail[data-open="false"] {
+    transition: none;
+  }
+}
+.historyRail:has(.historyWidthDivider[data-resizing]) {
+  transition: none;
+}
+@media (max-width: 820px) {
+  .chatShell .historyRail .sidebar,
+  .historyShell .historyRail .sidebar {
+    position: static;
+    inset: auto;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+  }
+}

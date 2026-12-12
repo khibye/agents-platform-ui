@@ -11,8 +11,8 @@ class EmptyCatalog:
         return []
 
 
-@pytest.mark.parametrize("formatted", ["valid", "plain", "empty", "write", "forged"])
-async def test_plain_followup_gets_one_formatting_attempt_without_store_tools(tmp_path, formatted):
+@pytest.mark.parametrize("formatted", ["valid", "repair", "plain", "empty", "write", "forged"])
+async def test_plain_followup_has_bounded_formatting_without_store_tools(tmp_path, formatted):
     requests = []
     final = {"sections": [{"order": 1, "content": "Hello again.", "evidences": []}], "unresolved": []}
 
@@ -20,11 +20,11 @@ async def test_plain_followup_gets_one_formatting_attempt_without_store_tools(tm
         payload = json.loads(request.content)
         requests.append(payload)
         message = {"role": "assistant", "content": "Hello again."}
-        if len(requests) == 2 and formatted == "valid":
+        if (len(requests) == 2 and formatted == "valid") or (len(requests) == 3 and formatted == "repair"):
             message = {"role": "assistant", "content": json.dumps(final)}
         if len(requests) == 2 and formatted == "empty":
             message = {"role": "assistant", "content": ""}
-        if len(requests) == 2 and formatted == "forged":
+        if len(requests) >= 2 and formatted == "forged":
             forged = {**final, "sections": [{**final["sections"][0], "evidences": [{
                 "title": "Invented source", "link": "https://bookstore.example/forged", "confidence_score": 0.9,
             }]}]}
@@ -48,14 +48,15 @@ async def test_plain_followup_gets_one_formatting_attempt_without_store_tools(tm
         graph = BookstoreGraph(EmptyCatalog(), tmp_path / "graph.db", lambda: model)
         history = [{"role": "user", "content": "Hi"}, {"role": "assistant", "content": "Hello"},
                    {"role": "user", "content": "Again"}]
-        if formatted == "valid":
+        if formatted in {"valid", "repair"}:
+            assert await graph.run("followup", history, None, "token", "en", progress) == {"result": final}
             assert await graph.run("followup", history, None, "token", "en", progress) == {"result": final}
         else:
             with pytest.raises(InvalidAnswer):
                 await graph.run("followup", history, None, "token", "en", progress)
             with pytest.raises(InvalidAnswer):
                 await graph.run("followup", history, None, "token", "en", progress)
-    assert len(requests) == 2
+    assert len(requests) == (2 if formatted == "valid" else 3)
     assert "tools" not in requests[-1] and "tool_choice" not in requests[-1]
     assert requests[-1]["response_format"] == {"type": "json_object"}
     assert requests[-1]["messages"][-1]["role"] == "user"

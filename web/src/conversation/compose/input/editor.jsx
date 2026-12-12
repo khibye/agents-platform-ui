@@ -1,7 +1,7 @@
 import React from 'react';
 import { WritingScroll } from '../../../chat/composer/overflow/WritingScroll';
 import { composerKeyboard } from './keyboard';
-export function MessageInput({ writer, text, input, he, t, name, editing, busy, cancel }) {
+export function MessageInput({ writer, text, input, he, t, name, editing, busy, cancel, pauseHint }) {
   const label = t('chat:composer.messageAgent', { name });
   let placeholder = t('chat:composer.messagePlaceholder', { name });
   if (busy) placeholder = t('chat:queue.followUpPlaceholder');
@@ -11,6 +11,8 @@ export function MessageInput({ writer, text, input, he, t, name, editing, busy, 
     <WritingScroll writer={writer} text={text}>
       <textarea
         rows={3}
+        disabled={Boolean(pauseHint)}
+        aria-describedby={pauseHint}
         dir={direction}
         ref={writer}
         onKeyDown={composerKeyboard({ input, cancel, editing })}

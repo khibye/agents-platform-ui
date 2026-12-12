@@ -17,16 +17,33 @@
   width: 20px;
   height: 20px;
   stroke-width: 1.65;
-  transition: transform var(--motion-interaction) ease-out;
 }
 .workspaceRail .railDestination[aria-current="page"] {
-  background: color-mix(in srgb, var(--text-accent) 13%, transparent);
   color: var(--menu-trigger-active-ink);
 }
-.railDestination[aria-current="page"]::before {
+.railCurrent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border-radius: 16px;
+  color: var(--menu-trigger-active-ink);
+  background: color-mix(in srgb, var(--text-accent) 13%, transparent);
+  transition-property: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .railCurrent {
+    transition:
+      transform var(--motion-reveal) cubic-bezier(0.2, 0.75, 0.25, 1),
+      width var(--motion-reveal) cubic-bezier(0.2, 0.75, 0.25, 1),
+      height var(--motion-reveal) cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+}
+.railCurrent::before {
   content: "";
   position: absolute;
-  left: -5px;
+  inset-inline-start: -5px;
+  top: calc(50% - 7px);
   width: 3px;
   height: 14px;
   border-radius: var(--radius-pill);
@@ -37,12 +54,15 @@
     background: var(--menu-trigger-hover);
     color: var(--menu-trigger-active-ink);
   }
-  .railDestination:hover svg {
-    transform: translateY(-1px) scale(1.07);
+  .workspaceRail .railDestination[aria-current="page"]:hover {
+    background: transparent;
+  }
+  .railDestinations:has(.railDestination[aria-current="page"]:hover) .railCurrent {
+    background: var(--menu-trigger-hover);
   }
 }
-.workspaceRail .railDestination:focus-visible,
-.globalbar .railLauncher:focus-visible {
+:where(html[data-keyboard-navigation]) .workspaceRail .railDestination:focus-visible,
+:where(html[data-keyboard-navigation]) .globalbar .railLauncher:focus-visible {
   outline: 2px solid var(--text-accent);
   outline-offset: 2px;
 }
@@ -51,7 +71,7 @@
     outline: 1px solid Highlight;
     outline-offset: -3px;
   }
-  .railDestination[aria-current="page"]::before {
+  .railCurrent::before {
     background: Highlight;
   }
 }

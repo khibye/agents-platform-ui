@@ -10,5 +10,5 @@ export function PageLocation() {
   const current = route.chatPage
     ? t('common:navigation.conversations')
     : workspaceName(route.area, t);
-  return <span className="location">{current}</span>;
+  return <span className="location" dir="auto">{current}</span>;
 }

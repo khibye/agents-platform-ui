@@ -108,9 +108,9 @@
   border-radius: 0;
 }
 .history {
-  display: grid;
-  max-height: 32vh;
-  overflow: auto;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
 }
 .thread span {
   overflow: hidden;
@@ -141,8 +141,9 @@
   padding-top: 21px;
 }
 .sidebar .history {
-  overflow: visible;
-  max-height: none;
+  overflow: hidden;
+  min-height: 0;
+  flex: 1 1 0;
 }
 .sidebar .sideTitle {
   margin: 0 4px 10px;
@@ -170,9 +171,6 @@
     width: 100%;
     box-shadow: none;
   }
-  .sidebar .sidefoot {
-    display: none;
-  }
 }
 .sidebar .sideTitle .ico {
   width: 27px;
@@ -191,7 +189,7 @@
   corner-shape: squircle;
 }
 .chatShell .history {
-  overflow: auto;
+  overflow: hidden;
   min-height: 0;
   scrollbar-width: none;
   margin-top: 14px;

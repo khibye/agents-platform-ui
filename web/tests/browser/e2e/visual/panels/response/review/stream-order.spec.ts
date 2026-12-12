@@ -45,8 +45,10 @@ test("a live rejection stays between its reservation and subsequent inventory ch
   await page.waitForFunction(() => Boolean(window.emitActivityEvent));
   await publish(page, 1, "tool_decision", receipt);
   const toggle = page.locator(".activityToggle");
-  await expect(toggle).toContainText("Tool action rejected");
+  const hint = toggle.locator('.liveHint > [aria-hidden="false"]');
+  await expect(hint).toHaveText("Tool action rejected");
   await toggle.click();
+  await expect(hint).toHaveText("Run activity");
   const rows = page.locator(".timeline li");
   const reviewed = [
     /Search the book catalog/,

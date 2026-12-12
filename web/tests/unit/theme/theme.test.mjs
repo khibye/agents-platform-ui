@@ -97,7 +97,9 @@ test("every referenced custom property has a stylesheet or view owner", () => {
   const measured = [...viewText.matchAll(/["'](--[\w-]+)["']/g)].map(
     ([, name]) => name,
   );
-  const owners = new Set([...declared, ...measured]);
+  // Radix measures this origin from the trigger and collision placement.
+  const libraryOwned = ["--radix-dropdown-menu-content-transform-origin"];
+  const owners = new Set([...declared, ...measured, ...libraryOwned]);
   const used = new Set(
     [...styleText.matchAll(/var\(\s*(--[\w-]+)/g)].map(([, name]) => name),
   );

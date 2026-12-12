@@ -7,7 +7,7 @@ export class Workspace {
     return this.page.locator("textarea");
   }
   get questions() {
-    return this.page.locator(".transcript .question");
+    return this.page.locator(".transcript .userMessageText");
   }
   get primaryEvidence() {
     return this.page

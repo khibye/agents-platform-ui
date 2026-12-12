@@ -40,7 +40,7 @@
 .turnNav .turnPreview {
   position: absolute;
   box-sizing: border-box;
-  animation: turnReveal var(--motion-fast) ease-out;
+  --surface-shift: 0 3px;
   box-shadow: var(--turn-preview-shadow);
   top: 0;
   transform: none;

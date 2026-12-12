@@ -1,0 +1,147 @@
+.sidebar .history:has(.historySections) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-block-size: 0;
+  max-block-size: none;
+  overflow: hidden;
+  position: relative;
+  margin-block-start: 8px;
+}
+.historySections {
+  --history-separator-size: 10px;
+  display: grid;
+  flex: 1;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+.historySection {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+.historySectionHeading {
+  flex: 0 0 32px;
+  min-block-size: 32px;
+  inline-size: 100%;
+  justify-content: flex-start;
+  padding: 5px 6px;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 550;
+  text-align: start;
+  color: var(--text-secondary);
+  border-radius: 7px;
+}
+.historySectionHeading svg {
+  inline-size: 12px;
+  block-size: 12px;
+  flex: none;
+  transition: transform var(--motion-interaction);
+}
+[dir="rtl"] .historySectionHeading svg {
+  transform: rotate(180deg);
+}
+.historySectionHeading[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.sidebar .historySectionBody {
+  flex: 1 1 0;
+  min-block-size: 0;
+  min-inline-size: 0;
+  max-block-size: none;
+  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  contain: paint;
+}
+.sidebar .historySectionBody[hidden] {
+  display: none;
+}
+.historySectionBody > small,
+.historySectionBody .archivedRows > small {
+  display: block;
+  padding: 7px 9px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.historySectionSeparator {
+  position: relative;
+  min-block-size: var(--history-separator-size);
+  cursor: row-resize;
+  touch-action: none;
+  outline-offset: -1px;
+  border-radius: 8px;
+}
+.historySectionSeparator::after {
+  content: "";
+  position: absolute;
+  inset-inline: 10%;
+  inset-block-start: calc(50% - 0.5px);
+  block-size: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--text-secondary),
+    transparent
+  );
+  opacity: 0.16;
+  transition: opacity var(--motion-interaction);
+}
+.historySectionSeparator:is(:hover, :focus-visible, [data-resizing])::after {
+  opacity: 0.55;
+}
+.historySectionSeparator[aria-disabled="true"] {
+  cursor: default;
+}
+.historySectionSeparator[aria-disabled="true"]::after {
+  opacity: 0.1;
+}
+.historySectionHeading[data-drop-hover="true"] {
+  outline: 1px solid var(--menu-trigger-active-ink);
+  outline-offset: -1px;
+  background: var(--menu-trigger-hover);
+}
+@media (prefers-reduced-motion: reduce) {
+  .historySectionHeading svg,
+  .historySectionSeparator::after {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .historySectionSeparator::after {
+    background: CanvasText;
+  }
+}
+
+@media (pointer: coarse) {
+  .historySections {
+    --history-separator-size: 24px;
+  }
+}
+
+.sidebar .historyItem,
+.sidebar .historyItem .thread,
+.sidebar .folderRow,
+.sidebar .folderToggle {
+  border-radius: 12px;
+}
+
+.historySectionContent {
+  display: flow-root;
+  min-inline-size: 0;
+}
+.historySectionContent > small {
+  display: block;
+  padding: 7px 9px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.historySectionScroll {
+  flex: 1 1 0;
+}

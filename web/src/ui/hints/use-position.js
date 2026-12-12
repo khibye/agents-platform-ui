@@ -1,31 +1,23 @@
-import { useLayoutEffect } from 'react';
-import { autoUpdate, computePosition, flip, offset, shift } from '@floating-ui/dom';
-
-function preferredSide(hint, dir) {
-  if (hint.button.dataset.hintSide === 'right') return 'right';
-  if (!hint.full || !hint.button.matches('.thread')) return 'bottom';
-  return dir === 'rtl' ? 'left' : 'right';
-}
+import { useLayoutEffect } from "react";
+import { autoUpdate, computePosition } from "@floating-ui/dom";
+import { hintPlacement } from "./placement";
 
 export function useHintPosition(panel, hint, dir, show) {
   useLayoutEffect(() => {
     if (!hint) return;
     const node = panel.current;
+    const { anchor, options } = hintPlacement(hint, dir);
     let active = true;
     async function place() {
       if (!hint.button.isConnected) return show(null);
-      const pos = await computePosition(hint.button, node, {
-        placement: preferredSide(hint, dir),
-        strategy: 'fixed',
-        middleware: [offset(7), flip(), shift({ padding: 10 })],
-      });
+      const pos = await computePosition(anchor, node, options);
       if (active) {
-        node.style.left = pos.x + 'px';
-        node.style.top = pos.y + 'px';
-        node.style.visibility = 'visible';
+        node.style.left = pos.x + "px";
+        node.style.top = pos.y + "px";
+        node.style.visibility = "visible";
       }
     }
-    const stop = autoUpdate(hint.button, node, place);
+    const stop = autoUpdate(anchor, node, place);
     return () => {
       active = false;
       stop();

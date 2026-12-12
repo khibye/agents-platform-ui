@@ -1,0 +1,79 @@
+:is(.historyItem, .folderRow)[data-dragging='true'] {
+  opacity: 0.5;
+}
+:is(.historyItem, .folderRow)[data-moving='true'] {
+  opacity: 0.6;
+}
+.historyItem:has(.thread) {
+  cursor: grab;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y;
+}
+.historyItem .thread {
+  cursor: inherit;
+}
+.folderRow[data-drop-hover='true'],
+.historySectionHeading[data-drop-hover='true'] {
+  outline: 1px solid var(--menu-trigger-active-ink);
+  outline-offset: -2px;
+  background: var(--menu-trigger-hover);
+}
+.history {
+  position: relative;
+}
+@media (forced-colors: active) {
+  .folderRow[data-drop-hover='true'],
+  .historySectionHeading[data-drop-hover='true'] {
+    outline-color: Highlight;
+  }
+}
+
+.folderDragLabel {
+  position: fixed;
+  left: -1000px;
+  top: -1000px;
+  z-index: 200;
+  pointer-events: none;
+  max-inline-size: min(220px, calc(100vw - 24px));
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-panel);
+  color: var(--text-secondary);
+  box-shadow: var(--stop-shadow);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+}
+.folderDragError {
+  display: block;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.historyItem, .folderRow)[data-moved] {
+    animation: folderChatArrived 160ms ease-out;
+  }
+}
+@keyframes folderChatArrived {
+  from {
+    opacity: 0.55;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.folderRow {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.folderToggle {
+  cursor: grab;
+}

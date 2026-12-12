@@ -52,11 +52,12 @@
   border: 0;
   border-radius: var(--radius-pill);
 }
+/* Radix keeps the portal mounted only for a distinct exit animation. */
 .sheet[data-state="closed"],
 .veil[data-state="closed"] {
-  animation: fade 0.13s reverse both;
+  animation: dialogExit 130ms var(--motion-exit) both;
 }
-.option:hover {
+.option:where(:not(:disabled, [aria-disabled="true"])):hover {
   background: var(--new-hover-surface);
 }
 .sheet input:focus-visible {
@@ -71,7 +72,7 @@
 .sheet .panelTitle [tabindex='-1']:focus {
   outline: none;
 }
-.sheet .approve:hover {
+.sheet .approve:where(:not(:disabled, [aria-disabled="true"])):hover {
   background: var(--approval-confirm-hover-surface);
 }
 .destinations button {
@@ -93,7 +94,7 @@
   color: var(--destination-caption);
 }
 .destinations button > svg:last-child {
-  margin-left: auto;
+  margin-inline-start: auto;
   width: 14px;
 }
 .sheet button {
@@ -106,18 +107,13 @@
   background: var(--context-panel-surface);
   border-radius: var(--radius-panel);
 }
-.panelPage .contextPanel {
-  margin: 0 auto;
-  background: none;
-}
 .panelTitle {
   display: flex;
   align-items: center;
   gap: 8px;
   justify-content: space-between;
 }
-.panelTitle h2,
-.shell .work .panelPage .panelTitle h1 {
+.panelTitle h2 {
   color: inherit;
   letter-spacing: normal;
   font: 460 25px var(--font-editorial);
@@ -134,9 +130,6 @@
   border-radius: 14px;
   background: var(--context-panel-input-surface);
   font: inherit;
-}
-.panelPage {
-  overflow: auto;
 }
 .contextPanel .option {
   min-height: 38px;
@@ -158,4 +151,56 @@
 .option > span {
   overflow-wrap: anywhere;
   min-inline-size: 0;
+}
+
+.taskDialog {
+  animation: dialogReveal var(--motion-reveal) both;
+}
+.taskDialog:not(.deleteDialog)[data-state="open"] .contextPanel {
+  transform-origin: var(--dialog-origin, center);
+  animation: dialogContentIn var(--motion-reveal) both;
+}
+@keyframes dialogExit {
+  to { opacity: 0; }
+}
+.taskDialog:not(.deleteDialog)[data-state="closed"] .contextPanel {
+  transform-origin: var(--dialog-origin, center);
+  animation: dialogContentOut 130ms var(--motion-exit) both;
+}
+.chooserBack {
+  flex: none;
+  margin-block-end: 6px;
+}
+.chooserBack + h2 {
+  margin-inline-end: auto;
+}
+.chooserStage {
+  --chooser-offset: 12px;
+  animation: chooserStageIn var(--motion-interaction) both;
+}
+.chooserStage[data-direction="back"],
+[dir="rtl"] .chooserStage[data-direction="forward"] {
+  --chooser-offset: -12px;
+}
+[dir="rtl"] .chooserStage[data-direction="back"] {
+  --chooser-offset: 12px;
+}
+[dir="rtl"] .chooserBack svg,
+[dir="rtl"] .destinations button > svg:last-child {
+  rotate: 180deg;
+}
+@keyframes dialogReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes dialogContentIn {
+  from { scale: 0.97; }
+  to { scale: none; }
+}
+@keyframes dialogContentOut {
+  to { scale: 0.97; }
+}
+@keyframes chooserStageIn {
+  from { opacity: 0; translate: var(--chooser-offset) 0; }
+  to { opacity: 1; translate: 0 0; }
 }

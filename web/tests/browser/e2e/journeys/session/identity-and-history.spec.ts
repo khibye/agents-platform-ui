@@ -48,7 +48,7 @@ test("organizational redirect, inventory stream, source page and history in a fr
   try {
     const restored = await second.newPage();
     await restored.goto(threadURL);
-    await expect(restored.locator(".transcript .question")).toHaveText(prompt);
+    await expect(restored.locator(".transcript .userMessageText")).toHaveText(prompt);
     await expect(
       restored.locator(".transcript .citation a").first(),
     ).toHaveAttribute("href", source!);
@@ -78,10 +78,14 @@ test("organization sign-out survives refresh and allows a fresh SSO round trip",
   const workspace = new Workspace(page);
   await workspace.open();
   await workspace.newConversation();
-  await page
-    .getByRole("button", { name: /Charlie.*Organization account/i })
-    .click();
-  await page.getByRole("button", { name: "Sign out", exact: true }).click();
+  await expect(page.locator("aside.sidebar")).not.toContainText(/Charlie|Organization account/i);
+  await page.getByRole("button", { name: "Preferences", exact: true }).press("Enter");
+  const account = page.locator(".platformRow").filter({ hasText: "Organization sign-in" });
+  await expect(account).toContainText("charlie");
+  const signOut = account.getByRole("button", { name: "Sign out", exact: true });
+  await signOut.focus();
+  await expect(signOut).toBeFocused();
+  await signOut.press("Enter");
   const signIn = page.getByRole("button", {
     name: "Sign in with organization",
   });

@@ -2,11 +2,10 @@
   --history-action-ink: #777;
   --sidebar-label-ink: #747476;
 
+  --history-completed-ink: #3f745d;
   --history-icon: #72646e;
   --thread-chosen-surface: #e9e9e2;
   --thread-indicator: #96866b;
-  --account-name: #464a42;
-  --account-description: #5f625a;
   --sidebar-shadow: 8px 0 32px #25312420;
   --history-heading: #4c3546;
   --new-thread-line: #51394c;
@@ -16,7 +15,6 @@
   --thread-hover-surface: #e6dbde;
   --sidebar-selected-ink: #513a4b;
   --sidebar-selected-shadow: inset 2px 0 #9b8393;
-  --avatar-surface: #dfd3da;
   --sidebar-surface:
     radial-gradient(ellipse at 0 85%, #e3d9e7, transparent 62%),
     linear-gradient(145deg, #f4e8dd, #f0e5e3 60%, #e9dee4);
@@ -30,20 +28,11 @@
   --local-search-surface: #fffbf7;
   --thread-menu-ink: #7b6976;
   --recent-work-local-search-surface: #f5eff0;
-  --thread-action-hover: #e8dde3;
   --history-search-ink: #756371;
   --sidebar-search-surface: #87687c0d;
   --sidebar-search-shadow: inset 0 0 0 1px #88697e25;
-  --history-item-current-surface: #98728a12;
-  --history-item-surface: linear-gradient(105deg, #916d8428, #966f880e);
-  --history-item-shadow: inset 0 0 0 1px #99748d0d;
+  --history-item-hover-surface: #916d8414;
+  --history-item-current-surface: #98728a1c;
   --thread-hover-ink: #503345;
-  --thread-selected-hover-surface: linear-gradient(
-    105deg,
-    #90667f27,
-    #a780960d
-  );
   --recent-chat-label: #796b76;
-  --account-surface: linear-gradient(100deg, #94617f25, #94617f06);
-  --avatar-hover-shadow: 0 0 0 2px #91658048;
 }

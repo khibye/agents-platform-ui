@@ -37,6 +37,20 @@ test("nested folders keep the moved chat searchable and preserve its URL", async
   await expect(
     history.getByRole("button", { name: title, exact: true }),
   ).toBeVisible();
+  await page
+    .locator(".pinnedChatTitle")
+    .getByRole("button", { name: "Chat options" })
+    .click();
+  await page
+    .getByRole("menuitem", { name: "Move to folder", exact: true })
+    .press("Enter");
+  const filedPicker = page.getByRole("dialog", { name: "Move to folder" });
+  await expect(filedPicker).toBeVisible();
+  await expect(
+    filedPicker.getByRole("button", { name: "Unfiled", exact: true }),
+  ).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(filedPicker).toBeHidden();
   await info.attach("expanded-history", {
     body: await history.screenshot(),
     contentType: "image/png",
@@ -45,15 +59,19 @@ test("nested folders keep the moved chat searchable and preserve its URL", async
   await expect(
     history.getByRole("button", { name: title, exact: true }),
   ).toBeHidden();
-  await history
-    .getByRole("button", { name: "Search conversations", exact: true })
-    .click();
+  await history.getByRole("button", { name: "Search", exact: true }).click();
   await history.getByRole("textbox").fill(title);
   await expect(
     history.getByRole("button", { name: title, exact: true }),
   ).toBeVisible();
   await history.getByRole("textbox").press("Escape");
-  await folders.moveChat("Unfiled");
+  await page
+    .locator(".pinnedChatTitle")
+    .getByRole("button", { name: "Chat options" })
+    .click();
+  const unfile = page.getByRole("menuitem", { name: "Remove from folder", exact: true });
+  await expect(unfile.locator("svg.lucide-folder-output")).toHaveAttribute("aria-hidden", "true");
+  await unfile.click();
   await page.reload();
   if ((await folders.toggle(parent).getAttribute("aria-expanded")) === "true")
     await folders.toggle(parent).click();

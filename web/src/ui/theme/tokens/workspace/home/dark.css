@@ -5,15 +5,14 @@ html[data-theme="dark"] {
   --mode-card-surface: #423440;
   --mode-card-ink: #f2e7ed;
   --mode-card-description: #d6c4d1;
-  --mode-card-active-surface: linear-gradient(135deg, #614b60, #493c4b);
-  --orchestration-card-surface: linear-gradient(135deg, #554b66, #423b4e);
+  --mode-card-active-surface: linear-gradient(135deg, #3f343e, #302932);
+  --orchestration-card-surface: linear-gradient(135deg, #3e333f, #2f2832);
   --workspace-agent-surface:
-    radial-gradient(ellipse at 3% 0%, #b891a82b, transparent 65%),
-    linear-gradient(135deg, #614b60, #493c4b);
+    radial-gradient(ellipse at 3% 0%, #b6879b15, transparent 65%),
+    linear-gradient(135deg, #3f343e, #302932);
   --workspace-orchestration-surface:
-    radial-gradient(ellipse at 95% 0%, #b7a7ce28, transparent 65%),
-    linear-gradient(135deg, #554b66, #423b4e);
+    radial-gradient(ellipse at 95% 0%, #ae819615, transparent 65%),
+    linear-gradient(135deg, #3e333f, #2f2832);
   --mode-card-hover-shadow: inset 0 0 0 1px #bfb4bf52, 0 4px 14px #16151a38;
   --agent-card-icon: #e1bbd5;
-  --shortcut-counter-surface: #4c4034;
 }

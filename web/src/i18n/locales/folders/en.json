@@ -1,4 +1,5 @@
 {
+  "section": "Folders",
   "newFolder": "New folder",
   "newSubfolder": "New subfolder",
   "name": "Folder name",
@@ -10,10 +11,23 @@
   "move": "Move",
   "unfiled": "Unfiled",
   "topLevel": "Top level",
-  "noDestinations": "Create a folder in History to organize this conversation.",
+  "noDestinations": "Create a folder in History to organize this chat.",
   "deleteFolder": "Delete folder",
-  "deleteHint": "Delete “{{name}}”? Its chats and subfolders will move up one level.",
+  "deleteHint": "Chats and subfolders will move up one level.",
   "empty": "Empty folder",
   "save": "Save",
-  "cancel": "Cancel"
+  "acknowledgementSaved": "Folder saved",
+  "acknowledgementSaving": "Saving folder…",
+  "cancel": "Cancel",
+  "dragChat": "Drag chat to a folder",
+  "dragSaving": "Moving chat…",
+  "dragSaved": "Chat moved",
+  "removeFromFolder": "Remove from folder",
+  "destinationSearch": "Folder path",
+  "destinationPathHelp": "Search by folder name or path",
+  "expandFolder": "Expand {{name}}",
+  "collapseFolder": "Collapse {{name}}",
+  "noMatchingDestinations": "No folders match this path.",
+  "dragFolderSaving": "Moving folder…",
+  "dragFolderSaved": "Folder moved"
 }
