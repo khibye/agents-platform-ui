@@ -46,7 +46,7 @@ export function UsedAgents() {
 
   function open(id, { active, latest }) {
     agentFilter.only(id);
-    if (active) route.selectSearchChat(active.id);
+    if (active) route.selectHistoryChat(active.id);
     else route.nav('Single agent', null, false, {
       historyTarget: { kind: 'archived', id: latest.id },
     });

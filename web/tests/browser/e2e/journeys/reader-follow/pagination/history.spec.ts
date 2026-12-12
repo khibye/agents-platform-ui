@@ -13,7 +13,8 @@ for (const language of ["en", "he"]) {
     await workspace.send("Check availability of Piranesi");
     await expect(workspace.evidence.first()).toBeVisible();
     const id = new URL(page.url()).hash.split("/").at(-1)!;
-    seedMessages(id, 160);
+    const acceptedAt = await page.locator('.transcriptSentTime[data-sender="user"]').getAttribute("datetime");
+    seedMessages(id, 160, Date.parse(acceptedAt!));
     if (language === "he")
       await page.getByRole("button", { name: /Switch to Hebrew/ }).click();
     await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -21,6 +22,7 @@ for (const language of ["en", "he"]) {
     await page.reload();
     const pane = page.locator(".transcript");
     await expect(page.locator(".question")).toHaveCount(20);
+    await expect(pane.locator(".transcriptDay")).toHaveCount(1);
     await expect(page.locator(".turnMarks button")).toHaveCount(161);
     const queries: string[] = [];
     const pending = Promise.withResolvers<void>();
@@ -55,6 +57,7 @@ for (const language of ["en", "he"]) {
       }));
     pending.resolve();
     await expect(page.locator(".question")).toHaveCount(40);
+    await expect(pane.locator(".transcriptDay")).toHaveCount(1);
     const same = page.locator(`[data-turn-anchor="${anchor.key}"]`);
     expect(
       Math.abs((await same.boundingBox())!.y - anchor.top),

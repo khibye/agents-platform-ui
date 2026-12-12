@@ -6,10 +6,10 @@ import { useFieldHeight } from "./sizing/use-field-height";
 import { MessageFieldScroll } from "./scroll/MessageFieldScroll";
 import "./field.css";
 
-export function MessageEditField({ editor, input, cancel, label }) {
+export function MessageEditField({ editor, input, cancel, label, hasError }) {
   const field = useRef(null);
   const text = editor.closing ? editor.original.user : editor.text;
-  useFieldHeight(field, editor);
+  useFieldHeight(field, editor, hasError);
   const range = useScrollRange(field, text);
   useLayoutEffect(() => {
     const element = field.current;

@@ -49,6 +49,7 @@ async def test_validated_final_progress_delta_and_replay(session):
     assert all(token == "exact-alice" for _, _, token in session.gateway.calls)
     thread = await session.snapshot()
     assert thread["messages"][1]["result"] == final
+    assert items[-1]["x_tact"]["sent_at"] == thread["messages"][1]["sent_at"]
     r = await session.http.get(
         "/v1/threads/thread/events",
         params={"run_id": thread["run"]["id"], "after": items[-2]["x_tact"]["cursor"]},

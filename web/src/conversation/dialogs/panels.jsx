@@ -26,7 +26,8 @@ export function Panel(props) {
   const Content = kind === 'New' ? NewConversation : views[kind];
   if (!Content) return null;
   return (
-    <section className="contextPanel" aria-label={labels[kind]}>
+    <section className="contextPanel" data-chooser={kind === 'New' || kind === 'Agents' ? '' : undefined}
+      aria-label={labels[kind]}>
       {kind === 'Delete' && (
         <span className="deleteSymbol">
           <Trash2 />

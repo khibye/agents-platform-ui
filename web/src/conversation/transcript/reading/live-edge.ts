@@ -7,6 +7,7 @@ function distanceToLatest(pane: HTMLElement) {
 /** Track reading intent separately from the scroll range created by a disclosure. */
 export class LiveEdge {
   following = true;
+  followSend?: () => void;
   private revealLimit?: () => number | undefined;
   private revealAtBottom = false;
   private previousTop = 0;
@@ -59,7 +60,10 @@ export class LiveEdge {
         this.following = this.revealAtBottom;
         this.inspectingLatest = false;
       }
-      if (this.following && distanceToLatest(pane) > 1) pane.scrollTop = pane.scrollHeight;
+      if (this.following && distanceToLatest(pane) > 1) {
+        if (this.followSend) this.followSend();
+        else pane.scrollTop = pane.scrollHeight;
+      }
     }
     this.update(pane);
   }

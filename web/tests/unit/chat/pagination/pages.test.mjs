@@ -3,6 +3,7 @@ import test from "node:test";
 import { snapshot } from "../../../../src/services/chat/schema/snapshot.ts";
 import { ThreadCache } from "../../../../src/services/chat/cache/thread-cache.ts";
 import { readerIndex } from "../../../../src/chat/navigation/rail/turn-index.ts";
+import { captureReplacementAnchors } from "../../../../src/chat/navigation/paging/anchors.ts";
 import {
   expectArrival,
   takeArrival,
@@ -114,6 +115,26 @@ test("a rejected old-generation page never captures a replacement reader anchor"
     true,
   );
   assert.equal(captures, 1);
+});
+
+test("replaced history anchors at the visible turn or its nearest retained predecessors", () => {
+  const nodes = [-190, -120, -30, 170].map((top, index) => ({
+    getBoundingClientRect: () => ({ top, bottom: top + 90 }),
+    hasAttribute: () => true,
+    getAttribute: () => `turn-${index}`,
+  }));
+  const pane = {
+    scrollHeight: 750,
+    scrollTop: 300,
+    clientHeight: 200,
+    getBoundingClientRect: () => ({ top: 0, bottom: 200 }),
+    querySelectorAll: () => nodes,
+  };
+  assert.deepEqual(
+    captureReplacementAnchors(pane).map(({ key, offset }) => [key, offset]),
+    [["turn-2", -30], ["turn-1", 0], ["turn-0", 0]],
+  );
+  assert.deepEqual(captureReplacementAnchors({ ...pane, scrollTop: 550 }), []);
 });
 
 test("loaded rail previews keep complete prompt and answer snippets while unloaded entries stay lightweight", () => {

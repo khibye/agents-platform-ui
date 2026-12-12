@@ -17,9 +17,13 @@ export function resizeEditor(editor: HTMLTextAreaElement, pane: HTMLElement, to:
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const step = (now: number) => {
       const { height, complete } = interpolatedHeight(from, to, now - start, reduced);
-      const gap = pane.scrollHeight - pane.clientHeight - pane.scrollTop;
+      // A send glide already owns the transcript while the composer shrinks.
+      // Its next frame will read the new geometry and keep the same velocity.
+      const gap = pane.hasAttribute('data-send-gliding')
+        ? null
+        : pane.scrollHeight - pane.clientHeight - pane.scrollTop;
       editor.style.height = `${height}px`;
-      pane.scrollTop = pane.scrollHeight - pane.clientHeight - gap;
+      if (gap !== null) pane.scrollTop = pane.scrollHeight - pane.clientHeight - gap;
       if (!complete) frame = requestAnimationFrame(step);
     };
     step(start);

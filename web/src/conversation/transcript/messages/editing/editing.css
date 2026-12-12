@@ -1,6 +1,9 @@
 .messageEditor {
   display: grid;
 }
+.messageEditBody {
+  position: relative;
+}
 .messageEditDetails {
   display: grid;
   grid-template-rows: 1fr;
@@ -10,21 +13,24 @@
   overflow: clip;
 }
 .messageEditor [role="alert"] {
-  margin: 0;
-  padding-block-start: var(--message-edit-gap);
+  margin: var(--message-edit-gap) 0 0;
+  padding-block: 7px 3px;
+  border-block-start: 1px solid var(--border-subtle);
   color: var(--danger-ink);
   font-size: 12px;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
-.messageEditActions {
+.messageEditBody :is(.messageEditActions, .userMessageFooter) {
   position: absolute;
   z-index: 1;
   inset-block: var(--edit-control-start, auto) var(--edit-control-end, auto);
-  inset-inline-end: calc(
-    var(--message-inline-padding) + var(--message-edit-size) +
-      var(--edit-actions-gap)
-  );
+}
+.messageEditBody .userMessageFooter {
+  inset-inline-end: 0;
+}
+.messageEditActions {
+  inset-inline-end: calc(var(--message-edit-size) + var(--edit-actions-gap));
   display: flex;
 }
 .messageEditActions button {

@@ -3,7 +3,7 @@ import { editorHeight } from "../../../../../../chat/composer/sizing/measure";
 import { draftWidth } from "./width";
 import { resizeBox } from "./resize";
 
-function fit(element, pane, row, editor, motion) {
+function fit(element, pane, row, editor, hasError, motion) {
   const frame = element.parentElement;
   const rowWidth = row.getBoundingClientRect().width;
   const fieldBounds = frame.getBoundingClientRect();
@@ -14,6 +14,7 @@ function fit(element, pane, row, editor, motion) {
     frame.firstElementChild.getBoundingClientRect().width,
     chrome,
     editor,
+    hasError,
   );
   const fieldWidth = Math.max(1, width.target - chrome);
   const height = editorHeight(element, fieldWidth);
@@ -50,15 +51,15 @@ function fit(element, pane, row, editor, motion) {
   );
 }
 
-export function useFieldHeight(field, editor) {
+export function useFieldHeight(field, editor, hasError) {
   const measure = useRef(null);
-  const draft = useRef(editor);
+  const draft = useRef({ editor, hasError });
   useLayoutEffect(() => {
     const element = field.current;
     const row = element.closest(".userMessage");
     const pane = row.parentElement;
     const motion = {};
-    measure.current = (draft) => fit(element, pane, row, draft, motion);
+    measure.current = ({ editor, hasError }) => fit(element, pane, row, editor, hasError, motion);
     return () => {
       motion.width?.animation?.cancel();
       motion.height?.animation?.cancel();
@@ -66,9 +67,9 @@ export function useFieldHeight(field, editor) {
     };
   }, [field]);
   useLayoutEffect(() => {
-    draft.current = editor;
-    measure.current(editor);
-  }, [editor]);
+    draft.current = { editor, hasError };
+    measure.current(draft.current);
+  }, [editor, hasError]);
   useLayoutEffect(() => {
     const element = field.current;
     const pane = element.closest(".userMessage").parentElement;

@@ -1,7 +1,7 @@
 import { observeActivity } from './activity/anchor';
 import type { LiveEdge } from './live-edge';
 
-export function observeTranscript(pane: HTMLElement, edge: LiveEdge) {
+export function observeTranscript(pane: HTMLElement, edge: LiveEdge, interruptSend: () => void) {
   const handlers = new AbortController();
   const activity = observeActivity(pane, edge, handlers.signal);
   const sync = () => {
@@ -19,7 +19,9 @@ export function observeTranscript(pane: HTMLElement, edge: LiveEdge) {
 
   // Consume reading intent before a streamed render can align the pane again.
   const wheel = (event: WheelEvent) => {
-    if (event.deltaY) edge.navigate(pane, event.deltaY > 0);
+    if (!event.deltaY) return;
+    interruptSend();
+    edge.navigate(pane, event.deltaY > 0);
   };
   let touchY = 0;
   const touchStart = (event: TouchEvent) => {
@@ -27,13 +29,18 @@ export function observeTranscript(pane: HTMLElement, edge: LiveEdge) {
   };
   const touchMove = (event: TouchEvent) => {
     const next = event.touches[0]?.clientY ?? touchY;
-    if (next !== touchY) edge.navigate(pane, next < touchY);
+    if (next !== touchY) {
+      interruptSend();
+      edge.navigate(pane, next < touchY);
+    }
     touchY = next;
   };
   const key = (event: KeyboardEvent) => {
-    if (['PageUp', 'Home', 'ArrowUp'].includes(event.key)) edge.navigate(pane, false);
-    if (['PageDown', 'End', 'ArrowDown'].includes(event.key)) edge.navigate(pane, true);
-    if (event.key === ' ') edge.navigate(pane, !event.shiftKey);
+    const up = ['PageUp', 'Home', 'ArrowUp'].includes(event.key);
+    const down = ['PageDown', 'End', 'ArrowDown'].includes(event.key);
+    if (!up && !down && event.key !== ' ') return;
+    interruptSend();
+    edge.navigate(pane, down || (event.key === ' ' && !event.shiftKey));
   };
   const options = { passive: true, signal: handlers.signal };
   pane.addEventListener('wheel', wheel, options);

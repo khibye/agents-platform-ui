@@ -47,6 +47,32 @@ test('local send cancels an in-flight smooth rail jump without a later backward 
   await expect(page.locator('.jumpToLatest')).toHaveCount(0);
 });
 
+test('a deliberate wheel scroll interrupts a send already gliding toward the latest turn', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openLongConversation(page);
+  await page.route('**/v1/chat/completions', route => route.fulfill({ status: 503, contentType: 'application/json', body: '{}' }));
+  const pane = page.locator('.transcript');
+  await expect(pane.locator('.question')).toHaveCount(42);
+  await page.locator('textarea').fill('Check Piranesi');
+  const readingOffset = await pane.evaluate(async (element) => {
+    element.scrollTop = 200;
+    await new Promise(requestAnimationFrame);
+    document.querySelector('textarea')!.form!.requestSubmit();
+    for (let frame = 0; frame < 12 && element.scrollTop < 320; frame++)
+      await new Promise(requestAnimationFrame);
+    if (element.scrollTop < 320 || element.scrollHeight - element.clientHeight - element.scrollTop < 20)
+      throw new Error('Expected to interrupt the transcript in motion');
+    element.dispatchEvent(new WheelEvent('wheel', { deltaY: -120, bubbles: true }));
+    element.scrollTop -= 120;
+    return element.scrollTop;
+  });
+  await expect(page.locator('.jumpToLatest')).toBeVisible();
+  await pane.evaluate(async () => {
+    for (let frame = 0; frame < 24; frame++) await new Promise(requestAnimationFrame);
+  });
+  await expect.poll(() => pane.evaluate(element => element.scrollTop)).toBe(readingOffset);
+});
+
 for (const intent of ['wheel', 'pointer', 'key']) {
   test(`deliberate ${intent} navigation wins over the short local-send compositor handoff`, async ({ page }) => {
     await openLongConversation(page);

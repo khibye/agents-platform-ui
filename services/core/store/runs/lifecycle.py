@@ -28,11 +28,11 @@ def active_run(db, owner, thread, run_id):
 
 
 def add_message(db, run, role, text, result=None, decision=None):
-    db.execute(
-        "INSERT INTO messages VALUES(?,?,?,?,?,?)",
-        (new_id(), run["id"], role, text, dump(result) if result else None, decision),
-    )
     sent_at = now_ms()
+    db.execute(
+        "INSERT INTO messages(id,run_id,role,content,result,decision,sent_at) VALUES(?,?,?,?,?,?,?)",
+        (new_id(), run["id"], role, text, dump(result) if result else None, decision, sent_at),
+    )
     user_sent_at = sent_at if role == "user" else None
     db.execute(
         """UPDATE threads SET last_message_at=:sent_at,
@@ -47,6 +47,7 @@ def add_message(db, run, role, text, result=None, decision=None):
             "thread": run["thread_id"],
         },
     )
+    return sent_at
 
 
 def begin(db, owner, thread, prompt, locale):

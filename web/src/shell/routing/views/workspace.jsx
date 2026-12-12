@@ -14,7 +14,7 @@ export function WorkspacePage() {
     open: route.open,
     visit: route.nav,
     select: route.selectRecentChat,
-    selectSearchChat: route.selectSearchChat,
+    selectSearchChat: route.selectHistoryChat,
     searching: route.searching && !route.historyAtWorkspace,
     query: route.query,
     filter: route.filter,

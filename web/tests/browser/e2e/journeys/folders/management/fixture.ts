@@ -5,7 +5,7 @@ export const names = {
   b: 'B Library',
   bc: 'Nested collection with a long descriptive folder name',
 };
-export async function install(page: Page, language = 'en', initialFolder: string | null = null) {
+export async function install(page: Page, language = 'en', initialFolder: string | null = null, keepChats = false) {
   let folders = [
     { id: 'a', name: names.a, parent_id: null as string | null, revision: 0 },
     { id: 'ac', name: names.ac, parent_id: 'a', revision: 0 },
@@ -24,6 +24,10 @@ export async function install(page: Page, language = 'en', initialFolder: string
     cursor: 0,
     revision: 0,
   };
+  const otherChats = keepChats ? [
+    { ...chat, id: 'archived-chat', title: 'Archived chat', archived: true, folder_id: null, last_message_at: chat.last_message_at + 1 },
+    { ...chat, id: 'surviving-chat', title: 'Surviving chat', folder_id: 'b', last_message_at: chat.last_message_at - 1 },
+  ] : [];
   const writes: { method: string; id: string; body: any; query: URLSearchParams }[] = [];
   let chatPresent = true;
   let previewCalls = 0;
@@ -37,7 +41,10 @@ export async function install(page: Page, language = 'en', initialFolder: string
   );
   await page.route(
     (url) => url.pathname === '/v1/threads',
-    (route) => route.fulfill({ json: { threads: chatPresent ? [chat] : [], folders } }),
+    (route) => route.fulfill({ json: { threads: [...(chatPresent ? [chat] : []), ...otherChats], folders } }),
+  );
+  await page.route('**/v1/threads/surviving-chat', (route) =>
+    route.fulfill({ json: otherChats.find((item) => item.id === 'surviving-chat') }),
   );
   await page.route('**/v1/folders/*/delete-preview?*', (route) =>
     route.fulfill({ json: { scope: 'scope-' + ++previewCalls, folders: 2, chats: 1 } }),

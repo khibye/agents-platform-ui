@@ -25,7 +25,7 @@ export async function recordArrivals(page: Page) {
     window.arrivalFrames = [];
     Element.prototype.animate = function (frames, options) {
       const animation = original.call(this, frames, options);
-      if (!this.matches(".question")) return animation;
+      if (!this.matches(".question[data-arriving-message]")) return animation;
       const node = this;
       const record: Arrival = {
         key: node.getAttribute("data-turn-anchor"),
@@ -39,6 +39,10 @@ export async function recordArrivals(page: Page) {
         const pane = document.querySelector(".transcript")!;
         const dock = document.querySelector(".dock")!.getBoundingClientRect();
         const bounds = node.getBoundingClientRect();
+        const viewport = pane.getBoundingClientRect();
+        const clips = /^(auto|scroll|hidden|clip)$/.test(getComputedStyle(pane).overflowY);
+        const paintedBottom = clips ? Math.min(bounds.bottom, viewport.bottom) : bounds.bottom;
+        const paintedTop = clips ? Math.max(bounds.top, viewport.top) : bounds.top;
         let effectiveOpacity = 1;
         for (
           let ancestor: Element | null = node;
@@ -50,11 +54,10 @@ export async function recordArrivals(page: Page) {
           opacity: Number(style.opacity),
           shift: new DOMMatrix(style.transform).m42,
           effectiveOpacity,
-          overlap: bounds.bottom - dock.top,
+          overlap: Math.max(0, paintedBottom - Math.max(paintedTop, dock.top)),
           remaining: pane.scrollHeight - pane.clientHeight - pane.scrollTop,
           visible:
-            bounds.bottom > pane.getBoundingClientRect().top &&
-            bounds.top < pane.getBoundingClientRect().bottom,
+            paintedBottom > paintedTop,
         });
         if (animation.playState === "running" || record.frames.length < 2)
           requestAnimationFrame(sample);

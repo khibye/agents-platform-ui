@@ -17,7 +17,7 @@ CREATE INDEX IF NOT EXISTS runs_thread ON runs(owner,thread_id);
 CREATE UNIQUE INDEX IF NOT EXISTS active_run ON runs(owner,thread_id) WHERE status IN ('running','approval');
 CREATE TABLE IF NOT EXISTS messages (
  id TEXT PRIMARY KEY,run_id TEXT NOT NULL REFERENCES runs(id) ON DELETE CASCADE,
- role TEXT NOT NULL,content TEXT NOT NULL,result TEXT,decision TEXT
+ role TEXT NOT NULL,content TEXT NOT NULL,result TEXT,decision TEXT,sent_at INTEGER
 );
 CREATE INDEX IF NOT EXISTS messages_run ON messages(run_id);
 CREATE TABLE IF NOT EXISTS events (

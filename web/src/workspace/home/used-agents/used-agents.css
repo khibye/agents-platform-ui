@@ -61,6 +61,7 @@ html[data-theme="dark"] .usedAgents .localSearch {
 }
 .usedAgents .usedAgentCard:hover {
   background-color: var(--surface-hover);
+  box-shadow: 0 4px 10px -5px color-mix(in srgb, black 24%, transparent);
 }
 .usedAgents .usedAgentCard:active {
   background-color: color-mix(in srgb, var(--surface-hover) 88%, var(--text-accent));
@@ -87,6 +88,9 @@ html[data-theme="dark"] .usedAgents .localSearch {
   inline-size: 100%;
   block-size: 100%;
   border-radius: inherit;
+}
+.usedAgentCard:is(:hover, :focus-visible) .usedAgentSymbol {
+  background-color: color-mix(in srgb, var(--text-accent) 17%, var(--surface-panel));
 }
 .usedAgentLabel {
   display: grid;
@@ -125,7 +129,12 @@ html[data-theme="dark"] .usedAgents .localSearch {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .usedAgents .usedAgentCard { transition: background-color var(--motion-fast); }
+  .usedAgents .usedAgentCard {
+    transition: background-color var(--motion-fast) ease-out, box-shadow var(--motion-fast) ease-out;
+  }
+  .usedAgents .usedAgentCard:active { transition-property: background-color; }
+  .usedAgentSymbol { transition: translate var(--motion-fast) ease-out, background-color var(--motion-fast) ease-out; }
+  .usedAgentCard:is(:hover, :focus-visible):not(:active) .usedAgentSymbol { translate: 0 -2px; }
   .usedAgentArrow { transition: translate var(--motion-fast) ease-out, color var(--motion-fast); }
   .usedAgentCard:is(:hover, :focus-visible) .usedAgentArrow { translate: var(--used-agent-arrow-offset, 3px); }
 }

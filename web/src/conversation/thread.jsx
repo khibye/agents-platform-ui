@@ -13,7 +13,7 @@ export function Thread(props) {
     scroll = useTranscriptScroll(chat);
   const commands = useTurnCommands(props, writer, scroll);
   const paging = useHistoryPages(chat, scroll, props.session);
-  useUserArrival(chat, scroll.feed);
+  useUserArrival(chat, scroll.feed, scroll.arrivalState);
   return (
     <>
       <ConversationHeading {...props} />

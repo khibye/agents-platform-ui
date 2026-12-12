@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { useManagementNotice } from './use-notice';
 
 const messages = {
   archive: {
@@ -19,7 +18,7 @@ export function useConversationManagement(session, route, chats) {
   const current = useRef({ route, chats });
   const pending = useRef(null);
   const [operation, setOperation] = useState(null);
-  const [notice, setNotice] = useManagementNotice();
+  const [notice, setNotice] = useState(null);
   useLayoutEffect(() => {
     current.current = { route, chats };
   }, [route, chats]);
@@ -66,7 +65,7 @@ function sameView(previous, next) {
 
 function finish(route, chats, { id, action }) {
   if (action === 'restore') {
-    route.select(id);
+    route.selectHistoryChat(id);
     return;
   }
   if (action === 'delete') route.close();

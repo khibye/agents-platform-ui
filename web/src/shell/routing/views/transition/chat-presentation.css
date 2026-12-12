@@ -1,7 +1,7 @@
 .chatPresentation { display: flex; flex: 1; flex-direction: column; min-height: 0; min-width: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .chatPresentation { animation: chatArrive 180ms cubic-bezier(.2,.7,.25,1) both; }
-  .chatPresentation[data-entry="recent"] {
+  .chatPresentation[data-first-open] { animation: chatArrive 180ms cubic-bezier(.2,.7,.25,1) both; }
+  .chatPresentation[data-first-open][data-entry="recent"] {
     animation: recentChatArrive 175ms cubic-bezier(.2,.7,.25,1) both;
   }
 }

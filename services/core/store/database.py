@@ -67,6 +67,9 @@ class Database:
                 """)
             if "estimated_user_message_at" not in columns:
                 conn.execute("ALTER TABLE threads ADD COLUMN estimated_user_message_at INTEGER")
+            if "sent_at" not in {row["name"] for row in conn.execute("PRAGMA table_info(messages)")}:
+                conn.execute("ALTER TABLE messages ADD COLUMN sent_at INTEGER")
+                _recover_message_times(conn)
 
     @contextmanager
     def worker_lease(self):
@@ -107,3 +110,23 @@ class Database:
             except BaseException:
                 conn.rollback()
                 raise
+
+
+def _recover_message_times(conn):
+    # Only these two messages have exact timestamps in legacy thread metadata.
+    conn.execute("""
+        WITH latest AS (
+            SELECT MAX(m.rowid) AS last_message,
+                   MAX(CASE WHEN m.role='user' THEN m.rowid END) AS last_user_message,
+                   t.last_message_at, t.last_user_message_at
+            FROM threads t JOIN runs r ON r.owner=t.owner AND r.thread_id=t.id
+            JOIN messages m ON m.run_id=r.id GROUP BY t.owner,t.id
+        ), known AS (
+            SELECT last_message AS position, last_message_at AS sent_at FROM latest
+            WHERE last_message_at>0
+            UNION ALL
+            SELECT last_user_message, last_user_message_at FROM latest
+            WHERE last_user_message!=last_message AND last_user_message_at>0
+        )
+        UPDATE messages SET sent_at=known.sent_at FROM known WHERE messages.rowid=known.position
+    """)

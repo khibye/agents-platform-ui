@@ -3,6 +3,7 @@
   --message-edit-gap: 10px;
   --edit-actions-gap: 4px;
   --message-inline-padding: 14px;
+  --message-block-padding: 8px;
   position: relative;
   background: var(--user-message-surface);
   color: var(--text-primary);
@@ -17,7 +18,7 @@
   --message-max-width: 90%;
   --message-edit-limit: 540px;
   max-width: var(--message-max-width);
-  padding: 8px var(--message-inline-padding);
+  padding: var(--message-block-padding) var(--message-inline-padding);
   white-space: normal;
   margin-left: auto;
   margin-right: 0;
@@ -116,24 +117,12 @@
   }
 }
 
-.userMessage[data-edit-anchor] > .userMessageFooter {
-  position: absolute;
-  inset-inline-end: var(--message-inline-padding);
-  z-index: 1;
-}
-.userMessage[data-edit-anchor="bottom"] > .userMessageFooter {
-  inset-block-end: var(--edit-trigger-offset);
-}
-.userMessage[data-edit-anchor="top"] > .userMessageFooter {
-  inset-block-start: var(--edit-trigger-offset);
-}
-
 .userMessage[data-edit-anchor] {
   inline-size: var(--edit-draft-width, var(--edit-message-width));
 }
 .userMessage[data-edit-anchor="top"] {
-  --edit-control-start: var(--edit-trigger-offset);
+  --edit-control-start: calc(var(--edit-trigger-offset) - var(--message-block-padding));
 }
 .userMessage[data-edit-anchor="bottom"] {
-  --edit-control-end: var(--edit-trigger-offset);
+  --edit-control-end: calc(var(--edit-trigger-offset) - var(--message-block-padding));
 }

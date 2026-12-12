@@ -37,6 +37,7 @@ export async function deliver(
   page: Page,
   type: "delta" | "final",
   text: string,
+  sentAt?: number,
 ) {
   const payload = {
     sections: [{ order: 1, content: text, evidences: [] }],
@@ -50,6 +51,7 @@ export async function deliver(
       thread_id: "control-fixture",
       run_id: "run-fixture",
       cursor: type === "final" ? 2 : 1,
+      sent_at: sentAt,
       payload,
     },
   });

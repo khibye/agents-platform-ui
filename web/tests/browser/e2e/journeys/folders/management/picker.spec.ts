@@ -111,8 +111,9 @@ for (const [language, title, recursive, confirm, count] of [
   ['en', 'Delete folder', 'Delete all contents', 'Delete everything', '2 folders · 1 chat'],
   ['he', 'מחיקת תיקייה', 'מחיקת כל התוכן', 'מחיקת הכול', 'שתי תיקיות · צ׳אט אחד'],
 ] as const)
-  test(`recursive folder deletion previews the scope and leaves a deleted chat (${language})`, async ({ page }) => {
-    const state = await install(page, language, 'ac');
+  test(`recursive folder deletion previews the scope and stays in Chats (${language})`, async ({ page }) => {
+    const keepChats = language === 'en';
+    const state = await install(page, language, 'ac', keepChats);
     await option(page, 'a', title);
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
@@ -141,7 +142,8 @@ for (const [language, title, recursive, confirm, count] of [
     state.fail(false);
     await remove.click();
     await expect(dialog).toBeHidden();
-    await expect(page).toHaveURL(/#\/workspace$/);
+    await expect(page).toHaveURL(keepChats ? /#\/chat\/surviving-chat$/ : /#\/workspace\?history=1$/);
+    await expect(page.locator('aside.sidebar')).toBeVisible();
     expect(state.writes[1].query.get('recursive')).toBe('true');
     expect(state.writes[1].query.get('scope')).toBe('scope-2');
   });
@@ -218,8 +220,7 @@ test('the service removes a confirmed folder tree and its saved chat together', 
   await deletion.getByRole('radio', { name: 'Delete all contents', exact: true }).check();
   await expect(deletion.getByRole('status')).toHaveText('2 folders · 1 chat');
   await deletion.getByRole('button', { name: 'Delete everything', exact: true }).click();
-  await expect(page).toHaveURL(/#\/workspace$/);
-  await page.goto('/#/workspace?history=1');
+  await expect(page).toHaveURL(/#\/workspace\?history=1$/);
   await expect(sidebar).toBeVisible();
   await expect(parent).toHaveCount(0);
   await expect(chat).toHaveCount(0);

@@ -36,6 +36,8 @@ The response is an SSE stream of OpenAI-style `chat.completion.chunk` objects, f
 | failed | message | Operational failure. This is distinct from unresolved work requiring another system. |
 | steered | text | A new instruction was applied to the current run. |
 
+New final events include `x_tact.sent_at`, the Unix millisecond timestamp of the committed assistant message. Snapshot and message-window rows expose the same optional `sent_at` field for user and assistant messages. The user row is available on acknowledgement. Pre-migration messages without an exact recorded time leave the field null.
+
 After obtaining a thread snapshot, subscribe to `GET /v1/threads/{id}/events?run_id={run}&after={cursor}`. Only events following the cursor are delivered. After a terminal segment or interrupt, re-read the snapshot. An interrupt closes that SSE segment while retaining the run. Subscribe again after the decision to see further progress and the eventual final. A newly started FIFO run has its own run ID. Use a fresh bearer token when resuming after expiry.
 
 ## Commands and recovery

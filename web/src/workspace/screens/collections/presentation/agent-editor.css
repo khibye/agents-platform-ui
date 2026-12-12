@@ -63,6 +63,30 @@
 }
 .agentEditorFooter .connectionError { margin-inline-end: auto; }
 .agentEditorFooter .taskButton[aria-busy="true"]:enabled { opacity: 1; }
+.agentEditorFooter button.taskButton[data-tone="primary"][type="submit"]:not(.agentCreateButton) {
+  --task-button-hover: color-mix(in srgb, var(--text-accent) 54%, var(--text-primary));
+  --task-button-hover-line: color-mix(in srgb, var(--task-button-ink) 18%, var(--task-button-hover));
+  --task-button-press: color-mix(in srgb, var(--text-accent) 44%, var(--text-primary));
+}
+.agentEditorFooter button.agentCreateButton[data-tone="primary"] {
+  --agent-create-sheen: linear-gradient(to bottom, color-mix(in srgb, var(--surface-raised) 14%, transparent), transparent 74%);
+  --task-button-fill: var(--agent-create-sheen), color-mix(in srgb, var(--text-accent) 22%, var(--surface-panel));
+  --task-button-hover: var(--agent-create-sheen), color-mix(in srgb, var(--text-accent) 33%, var(--surface-panel));
+  --task-button-press: var(--agent-create-sheen), color-mix(in srgb, var(--text-accent) 37%, var(--surface-panel));
+  --task-button-ink: var(--text-primary);
+  --task-button-line: color-mix(in srgb, var(--text-accent) 32%, var(--border-subtle));
+  --task-button-hover-line: color-mix(in srgb, var(--text-accent) 62%, var(--border-subtle));
+  --task-button-hover-shadow: 0 3px 9px -4px color-mix(in srgb, var(--button-shadow-ink) 24%, transparent);
+  gap: 8px;
+  padding-inline: 14px 16px;
+  border-radius: 8px;
+}
+html[data-theme="dark"] .agentEditorFooter button.agentCreateButton[data-tone="primary"] {
+  --agent-create-sheen: linear-gradient(to bottom, transparent 15%, color-mix(in srgb, var(--surface-frame) 18%, transparent));
+}
+.agentCreateButton > svg {
+  color: var(--text-accent);
+}
 .agentBasics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

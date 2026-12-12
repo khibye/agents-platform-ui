@@ -2,21 +2,26 @@ import { useLayoutEffect, useRef } from "react";
 import { isArrival, latestUserKey, takeArrival } from "./intent";
 import { scheduleArrival } from "./play";
 
-export function useUserArrival({ id, turns, messageIndex }, feed) {
+export function useUserArrival({ id, turns, messageIndex, messagePage }, feed, arrivalState) {
   const previous = useRef(null);
   const key = latestUserKey(messageIndex, turns);
+  const generation = messagePage?.generation;
 
   // Snapshot updates for this same message must not restart its frame wait.
   useLayoutEffect(() => {
-    if (!isArrival(id, key, previous.current)) return;
+    const prior = previous.current;
+    const editReplacement = prior?.generation != null && generation != null &&
+      prior.generation !== generation;
+    if (!isArrival(id, key, prior?.turns ?? null, editReplacement)) return;
     return scheduleArrival(
       () =>
         feed.current?.querySelector(`[data-turn-anchor="${CSS.escape(key)}"]`),
       () => takeArrival(id, key),
+      arrivalState,
     );
-  }, [id, key, feed]);
+  }, [id, key, generation, feed, arrivalState]);
 
   useLayoutEffect(() => {
-    previous.current = messageIndex ?? turns;
-  }, [messageIndex, turns]);
+    previous.current = { turns: messageIndex ?? turns, generation };
+  }, [messageIndex, turns, generation]);
 }

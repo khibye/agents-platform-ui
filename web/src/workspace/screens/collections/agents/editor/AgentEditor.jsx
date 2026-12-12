@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Bot, Link2 } from 'lucide-react';
+import { Bot, Link2, Plus } from 'lucide-react';
 import { initialPolicies } from '../state/tools';
 import { usePreviewTools } from '../policies/use-preview-tools';
 import { AgentImageField } from '../image/AgentImageField';
@@ -145,9 +145,12 @@ export function AgentEditor({ agent, titleId, save, close, focusName, owner, cre
         {error && <p className="connectionError" id={errorId} role="alert">{t(error)}</p>}
         <div className="connectionFormActions">
           <button className="taskButton" data-tone="quiet" type="button" onClick={close}>{t('cancel')}</button>
-          <button className="taskButton" data-tone="primary" type="submit"
+          <button className={agent ? 'taskButton' : 'taskButton agentCreateButton'} data-tone="primary" type="submit"
             aria-busy={busy || undefined} aria-disabled={busy || undefined}
-            disabled={blocked}>{t(agent ? 'save' : 'create')}</button>
+            disabled={blocked}>
+            {!agent && <Plus aria-hidden="true" />}
+            {t(agent ? 'save' : 'create')}
+          </button>
         </div>
       </footer>
     </form>

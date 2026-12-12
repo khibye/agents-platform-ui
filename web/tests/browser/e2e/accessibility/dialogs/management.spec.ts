@@ -108,15 +108,37 @@ test("archive can fail, retry and be undone from the acknowledgement", async ({
   await expect(
     page.getByText("Chat archived", { exact: true }),
   ).toBeVisible();
+  const undo = page.getByRole("button", { name: "Undo", exact: true });
+  await undo.hover();
+  await expect(undo).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await page.clock.fastForward(6000);
-  await expect(
-    page.getByRole("button", { name: "Undo", exact: true }),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect(undo).toBeVisible();
+  await undo.click();
   await expect(
     page.getByText("Chat restored", { exact: true }),
   ).toBeVisible();
   expect(changes).toEqual([true, true, false]);
+});
+
+test("the archive acknowledgement expires when nobody is using Undo", async ({ page }) => {
+  await page.clock.install();
+  const thread = snapshot("stopped", null);
+  await showCandidate(page, thread);
+  await page.route("**/v1/threads/control-fixture", (route) =>
+    route.fulfill({ json: { ...thread, archived: true, metadataRevision: 1 } }),
+  );
+  await page.locator(".pinnedChatTitle").getByRole("button", { name: "Chat options" }).click();
+  await page.getByRole("menuitem", { name: "Archive chat" }).click();
+  const notice = page.locator(".serviceIssue");
+  await expect(notice.getByText("Chat archived", { exact: true })).toBeVisible();
+  const undo = notice.getByRole("button", { name: "Undo", exact: true });
+  await undo.focus();
+  await page.clock.fastForward(6000);
+  await expect(undo).toBeFocused();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await page.clock.fastForward(6000);
+  await expect(notice).toHaveCount(0);
 });
 
 test("restore from archived conversations leaves a failed entry available for retry", async ({

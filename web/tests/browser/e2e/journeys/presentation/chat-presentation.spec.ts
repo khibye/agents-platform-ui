@@ -1,5 +1,7 @@
 import { expect, test } from '../../../../coverage/fixture';
+import type { Page } from '@playwright/test';
 import { showCandidate, snapshot } from '../../support/control-snapshot';
+import { editedThread, openEditorThread } from '../chat/editing/fixture';
 
 for (const language of ['en', 'he']) {
   for (const partial of ['', 'A short interrupted answer.']) {
@@ -76,3 +78,101 @@ for (const [reducedMotion, language, width] of [['reduce', 'en', 1280], ['no-pre
     if (reducedMotion === 'reduce') expect(await page.locator('.chatPresentation').evaluate(element => element.getAnimations().length)).toBe(0);
   });
 }
+
+test('switching saved chats moves the transcript through intermediate frames without moving the composer', async ({ page }) => {
+  const first = { ...snapshot('stopped', null), queue: [], messages: [{ id: 'old', role: 'user', content: 'Outgoing prompt' }] };
+  const second = { ...first, id: 'next-chat', title: 'Next chat', messages: [{ id: 'new', role: 'user', content: 'Incoming prompt' }] };
+  await showCandidate(page, first, { language: 'en', appearance: 'light' }, 'no-preference');
+  await page.route(url => url.pathname === '/v1/threads', route => route.fulfill({ json: { threads: [first, second] } }));
+  await page.route('**/v1/threads/next-chat', route => route.fulfill({ json: second }));
+  await page.reload();
+  await expect(page.locator('.transcript')).toContainText('Outgoing prompt');
+  const frames = await handoffFrames(page, { hash: '/chat/next-chat' });
+  expect(frames.some(frame => frame.text.includes('Outgoing prompt') && frame.opacity < .98 && frame.shift < -.5)).toBe(true);
+  expect(frames.some(frame => frame.text.includes('Incoming prompt') && frame.opacity < .98 && frame.shift > .5)).toBe(true);
+  expect(Math.max(...frames.map(frame => frame.dock)) - Math.min(...frames.map(frame => frame.dock))).toBeLessThan(2);
+  await expect(page.locator('.transcript')).toContainText('Incoming prompt');
+});
+
+async function handoffFrames(page: Page, action: { hash: string } | { button: string }) {
+  return page.evaluate(async action => {
+    const shell = document.querySelector('.chatPresentation')!;
+    await Promise.allSettled(shell.getAnimations().map(animation => animation.finished));
+    if ('hash' in action) location.hash = action.hash;
+    else document.querySelector<HTMLElement>(action.button)!.click();
+    return await new Promise<{ text: string; opacity: number; shift: number; dock: number; rows: { text: string; opacity: number }[] }[]>(resolve => {
+      const frames: { text: string; opacity: number; shift: number; dock: number; rows: { text: string; opacity: number }[] }[] = [];
+      const start = performance.now();
+      function collect() {
+        const pane = document.querySelector('.transcript');
+        const dock = document.querySelector('.dock');
+        if (pane && dock) {
+          const style = getComputedStyle(pane);
+          frames.push({
+            text: pane.textContent ?? '',
+            opacity: Number(style.opacity),
+            shift: parseFloat(style.translate.split(' ').at(-1) ?? '') || 0,
+            dock: dock.getBoundingClientRect().top,
+            rows: [...pane.querySelectorAll('.userMessage, .assistantResponse')].map(row => ({
+              text: row.textContent ?? '',
+              opacity: Number(getComputedStyle(row).opacity),
+            })),
+          });
+        }
+        if (performance.now() - start < 500) requestAnimationFrame(collect);
+        else resolve(frames);
+      }
+      requestAnimationFrame(collect);
+    });
+  }, action);
+}
+
+for (const hasNext of [true, false]) {
+  test(`archiving animates the open chat away whether or not another remains (${hasNext})`, async ({ page }) => {
+    const first = { ...snapshot('stopped', null), queue: [], messages: [{ id: 'old', role: 'user', content: 'Archived prompt' }] };
+    const second = { ...first, id: 'next-chat', title: 'Next chat', messages: [{ id: 'new', role: 'user', content: 'Surviving prompt' }] };
+    await showCandidate(page, first, { language: 'en', appearance: 'light' }, 'no-preference');
+    await page.route(url => url.pathname === '/v1/threads', route => route.fulfill({ json: { threads: hasNext ? [first, second] : [first] } }));
+    await page.route('**/v1/threads/next-chat', route => route.fulfill({ json: second }));
+    await page.route('**/v1/threads/control-fixture', route => route.fulfill({
+      json: route.request().method() === 'PATCH' ? { ...first, archived: true, metadataRevision: 1 } : first,
+    }));
+    await page.reload();
+    await page.locator('.pinnedChatTitle').getByRole('button', { name: 'Chat options' }).click();
+    await page.getByRole('menuitem', { name: 'Archive chat' }).evaluate(button => { button.id = 'archive-motion-test'; });
+    const frames = await handoffFrames(page, { button: '#archive-motion-test' });
+    expect(frames.some(frame => frame.text.includes('Archived prompt') && frame.opacity < .98 && frame.shift < -.5)).toBe(true);
+    if (hasNext) {
+      expect(frames.some(frame => frame.text.includes('Surviving prompt') && frame.opacity < .98 && frame.shift > .5)).toBe(true);
+      await expect(page.locator('.transcript')).toContainText('Surviving prompt');
+    } else {
+      await expect(page).toHaveURL(/#\/workspace$/);
+      await expect(page.locator('.transcript')).toHaveCount(0);
+    }
+  });
+}
+
+test('an acknowledged message edit moves the old reply away and preserves the composer draft', async ({ page }) => {
+  const thread = await openEditorThread(page);
+  const messagePage = { generation: 0, total: 2 };
+  await page.route('**/v1/threads/control-fixture', route => route.fulfill({
+    json: { ...thread, message_page: messagePage },
+  }));
+  await page.reload();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const composer = page.locator('.writingDesk textarea');
+  await composer.fill('The unsent follow-up');
+  await page.getByRole('button', { name: 'Edit message', exact: true }).click();
+  await page.getByRole('textbox', { name: 'Edit your message', exact: true }).fill('Regenerated prompt');
+  await page.route('**/v1/threads/control-fixture/messages/prompt/edit', route => route.fulfill({
+    json: { ...editedThread(thread, 'Regenerated prompt'), message_page: { generation: 1, total: 1 } },
+  }));
+  await page.getByRole('button', { name: 'Save and regenerate', exact: true }).evaluate(button => { button.id = 'save-motion-test'; });
+  const frames = await handoffFrames(page, { button: '#save-motion-test' });
+  expect(frames.length).toBeGreaterThan(8);
+  expect(frames.every(frame => frame.opacity === 1 && Math.abs(frame.shift) < 0.5)).toBe(true);
+  expect(frames.some(frame => frame.rows.some(row => row.text.includes('The original answer.') && row.opacity < .98))).toBe(true);
+  expect(frames.some(frame => frame.rows.some(row => row.text.includes('Regenerated prompt') && row.opacity >= .35 && row.opacity < .98))).toBe(true);
+  await expect(composer).toHaveValue('The unsent follow-up');
+  await expect(composer).toBeFocused();
+});

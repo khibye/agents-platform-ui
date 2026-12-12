@@ -111,6 +111,22 @@
 .sheet button {
   border-radius: var(--radius-pill);
 }
+.sheet .contextPanel[data-chooser] :is(.destinations button, .option) {
+  border-radius: 8px;
+}
+.sheet .contextPanel[data-chooser] :is(.destinations button, .option):focus-visible {
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .sheet .contextPanel[data-chooser] :is(.destinations button, .option):where(:enabled):hover {
+    background-color: color-mix(in srgb, var(--text-accent) 9%, transparent);
+  }
+}
+.sheet .contextPanel[data-chooser] :is(.destinations button, .option):where(:enabled):active {
+  background-color: color-mix(in srgb, var(--text-accent) 15%, transparent);
+  box-shadow: none;
+  transform: none;
+}
 .contextPanel {
   max-width: 570px;
   margin: 16px 0 24px;

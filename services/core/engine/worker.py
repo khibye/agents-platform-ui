@@ -99,8 +99,8 @@ class ConversationWorker:
             await asyncio.sleep(self.chunk)
         with self.store.write() as db:
             self.checkpoints.check(db, run)
-            add_message(db, run, "assistant", text, result, state.get("decision"))
+            sent_at = add_message(db, run, "assistant", text, result, state.get("decision"))
             db.execute("UPDATE runs SET status='completed',partial='' WHERE id=?", (run["id"],))
-            event(db, run["id"], "final", result)
+            event(db, run["id"], "final", {**result, "sent_at": sent_at})
             new_run = drain(db, run["owner"], run["thread_id"])
         self.schedule(new_run, user)

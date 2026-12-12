@@ -1,4 +1,4 @@
-import { integer, record, string } from '../../transport/parse/validation.ts';
+import { integer, record, string, timestamp } from '../../transport/parse/validation.ts';
 import { reviewReceipt } from '../schema/approval/receipt.ts';
 import { parseResult } from '../schema/result.ts';
 import { parseInterrupt } from '../schema/interrupt.ts';
@@ -22,6 +22,7 @@ export function streamEvent(value: unknown) {
     run: string(ext.run_id),
     cursor: integer(ext.cursor),
     runVersion: ext.run_version == null ? null : integer(ext.run_version),
+    sentAt: ext.sent_at == null ? null : timestamp(ext.sent_at),
     type,
     text,
     receipt: type === 'tool_decision' ? reviewReceipt(ext.payload) : null,
@@ -52,6 +53,7 @@ export function applyEvent(
     const turn = {
       key: event.run + '-final',
       position: null,
+      sentAt: event.sentAt,
       format: 'sections',
       answer: event.result.sections.map((s) => s.content).join('\n'),
       result: event.result,

@@ -114,3 +114,35 @@ test("empty history and archive offer a usable next action", async ({
     page.getByRole("dialog").getByRole("heading", { name: "New chat" }),
   ).toBeFocused();
 });
+
+test("chat chooser rows use a restrained hover and retain keyboard focus", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route("**/v1/preferences", route => route.fulfill({
+    json: { language: "en", appearance: "light", revision: 0 },
+  }));
+  await page.goto("/#/conversations");
+  const history = page.getByRole("complementary", { name: "History", exact: true });
+  await history.getByRole("button", { name: "New chat", exact: true }).click();
+  const single = page.getByRole("dialog", { name: "New chat" })
+    .getByRole("button", { name: /^Single agent/ });
+  await single.hover();
+  await expect(single).toHaveCSS("border-radius", "8px");
+  await expect(single).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await single.click();
+
+  const directory = page.getByRole("dialog", { name: "Agent directory" });
+  const bookstore = directory.getByRole("button", { name: /^Bookstore/ });
+  const mail = directory.getByRole("button", { name: /^Mail/ });
+  await bookstore.hover();
+  await expect(bookstore).toHaveCSS("border-radius", "8px");
+  await expect(bookstore).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(mail).toBeDisabled();
+  const hiddenSurface = await mail.evaluate(button => getComputedStyle(button).backgroundColor);
+  await mail.hover();
+  await expect(mail).toHaveCSS("background-color", hiddenSurface);
+  await page.keyboard.press("Tab");
+  await expect(directory.getByRole("button", { name: "Close" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(bookstore).toBeFocused();
+  await expect(bookstore).toHaveCSS("outline-style", "solid");
+});

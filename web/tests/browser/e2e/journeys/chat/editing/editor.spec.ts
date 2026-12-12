@@ -1,5 +1,7 @@
 import { expect, test } from "../../../../../coverage/fixture";
-import { editedThread, openEditorThread } from "./fixture";
+import { editableThread, editedThread, openEditorThread } from "./fixture";
+import { showCandidate } from "../../../support/control-snapshot";
+import { holdReply } from "../../reader-follow/pending/arrival/stream";
 
 for (const language of ["en", "he"]) {
   test(`${language} inline editing keeps multiline text, cancels with Escape and restores focus`, async ({
@@ -180,3 +182,79 @@ test("saving waits for acknowledgement, prevents duplicate writes and follows th
   await expect(page.locator(".answer")).toHaveText("The regenerated answer.");
   await expect(page.locator(".writingDesk textarea")).toBeFocused();
 });
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`regenerating while reading an earlier turn retains its viewport position (${reducedMotion})`, async ({ page }) => {
+    const thread = editableThread();
+    const edited = "Check the North branch instead";
+    const prefix = Array.from({ length: 16 }, (_, index) => [
+      { id: `keep-${index}`, role: "user", content: `Retained prompt ${index}`, can_edit: false },
+      { id: `reply-${index}`, role: "assistant", content: "Retained answer.\n".repeat(4), can_edit: false },
+    ]).flat();
+    const suffix = Array.from({ length: 5 }, (_, index) => ({
+      id: `remove-${index}`, role: "assistant", content: "Old answer.\n".repeat(4), can_edit: false,
+    }));
+    const response = Promise.withResolvers<void>();
+    await holdReply(page);
+    await page.route("**/v1/threads/control-fixture/messages/prompt/edit", async route => {
+      await response.promise;
+      const replacement = editedThread(thread, edited);
+      await route.fulfill({ json: {
+        ...replacement,
+        messages: [...prefix, ...replacement.messages],
+        message_page: { generation: 1, total: prefix.length + 1 },
+      } });
+    });
+    const original = {
+      ...thread,
+      messages: [...prefix, ...thread.messages, ...suffix],
+      message_page: { generation: 0, total: prefix.length + thread.messages.length + suffix.length },
+    };
+    await showCandidate(page, original, { language: "en", appearance: "light" }, reducedMotion);
+    const transcript = page.locator(".transcript");
+    await transcript.locator('[data-turn-anchor="prompt"] .messageEditButton').click();
+    await transcript.locator("textarea").fill(edited);
+
+    const anchor = transcript.locator('[data-turn-anchor="keep-12"]');
+    const anchorOffset = () => anchor.evaluate(row =>
+      row.getBoundingClientRect().top - row.closest(".transcript")!.getBoundingClientRect().top);
+    await transcript.hover();
+    await transcript.locator('[data-turn-anchor="prompt"]').evaluate(async row => {
+      await Promise.allSettled(row.getAnimations({ subtree: true }).map(animation => animation.finished));
+    });
+    await anchor.evaluate(row => {
+      const pane = row.closest(".transcript")!;
+      pane.scrollTop += row.getBoundingClientRect().top - pane.getBoundingClientRect().top - 45;
+    });
+    await page.mouse.wheel(0, -24);
+    await expect.poll(anchorOffset).toBeGreaterThanOrEqual(65);
+    const before = await anchorOffset();
+    const beforeY = (await anchor.boundingBox())!.y;
+
+    // Submit the active form without Playwright scrolling the Save button into view.
+    await transcript.locator("form.messageEditor").evaluate(form => (form as HTMLFormElement).requestSubmit());
+    await expect(transcript.locator("textarea")).toHaveAttribute("readonly", "");
+    const offsets = transcript.evaluate(async pane => {
+      const row = pane.querySelector('[data-turn-anchor="keep-12"]')!;
+      const frames = [];
+      for (let index = 0; index < 25; index++) {
+        await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+        frames.push({
+          top: row.getBoundingClientRect().top,
+          paneOpacity: Number(getComputedStyle(pane).opacity),
+          rowOpacity: Number(getComputedStyle(row).opacity),
+        });
+      }
+      return frames;
+    });
+    response.resolve();
+    await expect(transcript.locator("textarea")).toHaveCount(0);
+    await expect(transcript).toContainText(edited);
+    expect(Math.abs((await anchorOffset()) - before)).toBeLessThanOrEqual(1);
+
+    const frames = await offsets;
+    expect(Math.max(...frames.map(frame => Math.abs(frame.top - beforeY)))).toBeLessThanOrEqual(1);
+    expect(frames.every(frame => frame.paneOpacity === 1 && frame.rowOpacity === 1)).toBe(true);
+    await expect(page.locator(".writingDesk textarea")).toBeFocused();
+  });
+}

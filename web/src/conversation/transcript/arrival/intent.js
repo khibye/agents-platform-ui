@@ -28,10 +28,10 @@ export function latestUserKey(index, turns) {
   return turns.findLast((turn) => turn.user !== undefined)?.key;
 }
 
-export function isArrival(id, key, previousTurns) {
+export function isArrival(id, key, previousTurns, editReplacement = false) {
   if (!key) return false;
   if (hasArrival(id, key)) return true;
   return (
-    previousTurns !== null && !previousTurns.some((turn) => turn.key === key)
+    !editReplacement && previousTurns !== null && !previousTurns.some((turn) => turn.key === key)
   );
 }

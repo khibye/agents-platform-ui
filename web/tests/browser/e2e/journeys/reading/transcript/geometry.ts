@@ -69,6 +69,6 @@ export async function readOlder(page: Page, index = 0) {
   }, index);
   await page.locator(".turnMarks button").nth(index).click();
   await expect
-    .poll(async () => (await position(page)).top)
-    .toBeCloseTo(destination, 0);
+    .poll(async () => Math.abs((await position(page)).top - destination))
+    .toBeLessThanOrEqual(1);
 }

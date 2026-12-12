@@ -60,12 +60,14 @@ export function expectVisibleArrivals(records: Window["arrivalFrames"]) {
     expect(
       Math.max(...row.frames.map((frame) => frame.overlap)),
     ).toBeLessThanOrEqual(0);
-    expect(
-      Math.max(...row.frames.map((frame) => frame.remaining)),
-    ).toBeLessThanOrEqual(2);
 
     const settled = row.frames.at(-1)!;
     expect(settled.opacity).toBeCloseTo(1, 2);
     expect(settled.shift).toBeCloseTo(0, 2);
   }
+  // A long, regular send enters through the clipped transcript while the edge
+  // is still in motion instead of appearing only after the scroll settles.
+  expect(records[1].frames.some(frame =>
+    frame.visible && frame.opacity < .96 && frame.remaining > 8,
+  )).toBe(true);
 }

@@ -18,7 +18,7 @@ function HistoryPanel({ resizeHandle }) {
       chats={chats.chats}
       selected={route.id}
       select={route.select}
-      selectSearchChat={route.selectSearchChat}
+      selectSearchChat={route.selectHistoryChat}
       selectSearchFolder={route.selectSearchFolder}
       historyTarget={route.historyTarget}
       account={account}

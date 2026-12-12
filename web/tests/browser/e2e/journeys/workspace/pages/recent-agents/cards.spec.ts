@@ -41,8 +41,19 @@ test("a used agent card opens the latest chat with just that agent's history", a
   await page.keyboard.press("Tab");
   await expect(card).toBeFocused();
   await expect(card).toHaveCSS("outline-style", "solid");
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const frameInTrack = () => card.evaluate(node => {
+    const cardBox = node.getBoundingClientRect();
+    const trackBox = node.closest(".usedAgentTrack")!.getBoundingClientRect();
+    return [cardBox.x - trackBox.x, cardBox.y - trackBox.y, cardBox.width, cardBox.height];
+  });
+  const frame = await frameInTrack();
   await card.hover();
+  await expect(card.locator(".usedAgentSymbol")).toHaveCSS("translate", "0px -2px");
+  await expect(card).not.toHaveCSS("box-shadow", "none");
+  expect(await frameInTrack()).toEqual(frame);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(card.locator(".usedAgentSymbol")).toHaveCSS("translate", "none");
   await expect(card.locator(".usedAgentArrow")).toHaveCSS("translate", "none");
   const search = cards.getByRole("textbox", { name: "Search used agents" });
   await searchToggle.press("Enter");

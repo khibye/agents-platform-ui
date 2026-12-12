@@ -39,15 +39,15 @@ export function UserMessage({
           hasQueued={hasQueued}
         />
       ) : (
-        <span className="userMessageText">{message.user}</span>
+        <>
+          <span className="userMessageText">{message.user}</span>
+          <MessageFooter
+            canEdit={message.canEdit}
+            reserved={Boolean(edit?.editor)}
+            onEdit={(event) => edit.begin(message, event)}
+          />
+        </>
       )}
-      <MessageFooter
-        canEdit={message.canEdit || Boolean(editor)}
-        reserved={Boolean(edit?.editor && !editor)}
-        editor={editor}
-        onEdit={(event) => edit.begin(message, event)}
-        onCancel={edit?.cancel}
-      />
     </div>
   );
 }

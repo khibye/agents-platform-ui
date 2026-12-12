@@ -6,6 +6,7 @@ import { useNavigationShortcuts } from './controls/use-shortcuts';
 import { isWorkspaceDialog, usePanels } from './controls/use-panels';
 import { destinations, pathFor } from './destinations';
 import { usePageScroll } from './scroll/use-page-scroll';
+import { useChatDeparture } from './scroll/use-chat-departure';
 
 export function useNavigation() {
   const location = useLocation();
@@ -20,6 +21,7 @@ export function useNavigation() {
   useEffect(() => { if (historyAtWorkspace) sidebar(true); }, [historyAtWorkspace, location.key]);
   const chatPage = area === 'Single agent' && Boolean(id);
   const rememberPageScroll = usePageScroll(location.key, !chatPage);
+  const beforeNavigation = useChatDeparture(location.key);
 
   function reset() {
     panels.close();
@@ -28,13 +30,15 @@ export function useNavigation() {
   }
 
   function nav(next, chatId = id, replace = false, state = null) {
-    rememberPageScroll();
-    reset();
-    navigate(pathFor(next, chatId), {
-      replace,
-      state,
+    beforeNavigation(chatPage && !(next === 'Single agent' && chatId), () => {
+      rememberPageScroll();
+      reset();
+      navigate(pathFor(next, chatId), {
+        replace,
+        state,
+      });
+      if (state?.historyTarget || compact) sidebar(Boolean(state?.historyTarget));
     });
-    if (state?.historyTarget || compact) sidebar(Boolean(state?.historyTarget));
   }
 
   function openSearch() {
@@ -63,7 +67,7 @@ export function useNavigation() {
     nav,
     select: (chatId) => nav('Single agent', chatId),
     selectRecentChat: (chatId) => nav('Single agent', chatId, false, { chatEntry: 'recent' }),
-    selectSearchChat: (chatId) =>
+    selectHistoryChat: (chatId) =>
       nav('Single agent', chatId, chatPage && id === chatId, { historyTarget: { kind: 'chat', id: chatId } }),
     selectSearchFolder: (folderId) =>
       nav('Single agent', chatPage ? id : null, chatPage || historyAtWorkspace, {

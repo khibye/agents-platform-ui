@@ -11,6 +11,10 @@
     "failed": "Couldn’t save the message. Your draft is kept. Try again.",
     "unavailable": "This message can no longer be edited. Your draft is kept so you can copy it before cancelling."
   },
+  "chronology": {
+    "today": "Today · {{date}}",
+    "yesterday": "Yesterday · {{date}}"
+  },
   "thread": {
     "details": "Chat details",
     "loading": "Opening chat…",

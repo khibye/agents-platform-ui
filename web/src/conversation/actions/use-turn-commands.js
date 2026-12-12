@@ -15,8 +15,23 @@ export function useTurnCommands(props, writer, scroll) {
       detach();
       dismissPreview();
     },
-    onSaved: attach,
+    onSaved: () => {
+      const pane = scroll.feed.current;
+      if (pane && pane.scrollHeight - pane.clientHeight - pane.scrollTop <= 2) attach();
+    },
   });
+
+  async function sendFromLatest(action) {
+    const complete = bottom();
+    let accepted = false;
+    try {
+      const result = await action();
+      accepted = result !== false;
+      return result;
+    } finally {
+      complete(accepted);
+    }
+  }
 
   async function submit(prompt) {
     if (draft.editing)
@@ -28,8 +43,7 @@ export function useTurnCommands(props, writer, scroll) {
       });
     if (chat.state === "running")
       return session.queue(chat, { action: "add", text: prompt, locale: lang });
-    bottom();
-    return start(prompt);
+    return sendFromLatest(() => start(prompt));
   }
   async function send(event) {
     event.preventDefault();
@@ -42,10 +56,7 @@ export function useTurnCommands(props, writer, scroll) {
   async function steer(item) {
     const payload = item ? { queue_id: item.id } : { text: draft.text.trim() };
     if (
-      await lock(() => {
-        bottom();
-        return session.control(chat, { action: "steer", ...payload });
-      })
+      await lock(() => sendFromLatest(() => session.control(chat, { action: "steer", ...payload })))
     ) {
       if (!item) draft.input("");
     }

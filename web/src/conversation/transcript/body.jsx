@@ -1,10 +1,13 @@
 import { UserMessage } from "./messages/turn";
 import { AssistantResponse } from "./response/AssistantResponse";
 import { transcriptRows } from "./model/rows";
+import { messageDayStarts } from "./model/chronology";
+import { MessageDay, SentTime, useLocalDay } from "./chronology/MessageChronology";
 import { Fragment } from 'react';
 import { HistoryBoundary } from '../../chat/navigation/paging/presentation/HistoryBoundary';
 
 export function TranscriptBody({ chat, agent, control, account, messageEdit, paging }) {
+  const today = useLocalDay();
   const active = ["running", "stopped", "approval", "failed"].includes(
     chat.state,
   );
@@ -16,6 +19,7 @@ export function TranscriptBody({ chat, agent, control, account, messageEdit, pag
       chat.interrupt ||
       chat.error);
   const rows = transcriptRows(chat.turns, Boolean(pending));
+  const dayStarts = messageDayStarts(rows);
   const latestUser = rows.findLast((row) => row.kind === "user");
   const content = rows.map((row, index) => {
     const gap = chat.messageWindows.findIndex(window => window.first === row.message?.position);
@@ -40,7 +44,9 @@ export function TranscriptBody({ chat, agent, control, account, messageEdit, pag
     );
     return <Fragment key={row.key}>
       {gap > 0 && <HistoryBoundary paging={paging} between query={{ after: chat.messageWindows[gap - 1].end }} />}
+      {dayStarts[index] != null && <MessageDay sentAt={dayStarts[index]} today={today} />}
       {message}
+      {row.message?.sentAt != null && <SentTime sentAt={row.message.sentAt} kind={row.kind} />}
     </Fragment>;
   });
   const orphan = messageEdit?.editor?.original;

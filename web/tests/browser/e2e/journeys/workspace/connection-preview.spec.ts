@@ -46,8 +46,15 @@ test("one agent editor validates the MCP endpoint without contacting it", async 
   await name.fill("Orders");
   const submit = dialog.getByRole("button", { name: "Create agent", exact: true });
   const cancel = dialog.getByRole("button", { name: "Cancel", exact: true }).filter({ hasText: "Cancel" });
-  await expect(submit).toHaveCSS("border-radius", "6px");
+  await expect(submit).toHaveCSS("border-radius", "8px");
+  await expect(submit).toHaveCSS("background-image", /linear-gradient/);
+  await expect(submit.locator("svg.lucide-plus")).toHaveAttribute("aria-hidden", "true");
   await expect(cancel).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  const submitFill = await submit.evaluate(button => getComputedStyle(button).backgroundColor);
+  await submit.hover();
+  await expect(submit).not.toHaveCSS("background-color", submitFill);
+  await expect(submit).toHaveCSS("background-image", /linear-gradient/);
+  await expect(submit).toHaveCSS("transform", "none");
   for (const invalid of [
     "http://preview-mcp.example.com/mcp",
     "https://preview-mcp.example.com/mcp?",
@@ -369,8 +376,8 @@ test("pasting an endpoint keeps the Create agent button steady while the count f
   });
   const measure = () => submit.evaluate(button => {
     const { x, y, width, height } = button.getBoundingClientRect();
-    const { opacity, backgroundColor } = getComputedStyle(button);
-    return { x, y, width, height, opacity, backgroundColor };
+    const { opacity, backgroundColor, backgroundImage, borderTopColor } = getComputedStyle(button);
+    return { x, y, width, height, opacity, backgroundColor, backgroundImage, borderTopColor };
   });
   const before = await measure();
   const countBefore = await count.boundingBox();
@@ -378,6 +385,11 @@ test("pasting an endpoint keeps the Create agent button steady while the count f
   await expect(submit).toHaveAttribute("aria-busy", "true");
   await expect(submit).toBeDisabled();
   expect(await measure()).toEqual(before);
+  await submit.hover();
+  await expect(submit).toHaveCSS("background-color", before.backgroundColor);
+  await expect(submit).toHaveCSS("background-image", before.backgroundImage);
+  await expect(submit).toHaveCSS("border-top-color", before.borderTopColor);
+  await page.mouse.move(0, 0);
   await editor.evaluate(form => (form as HTMLFormElement).requestSubmit());
   await expect(editor).toBeVisible();
   await count.evaluate(element => {

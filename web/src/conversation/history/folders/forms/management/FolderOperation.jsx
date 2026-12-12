@@ -10,8 +10,8 @@ import { DeletionChoices } from './deletion/DeletionChoices';
 export function FolderOperation({ folder, close, onPending }) {
   const { t } = useLocale();
   const { session } = useFolders();
-  const { route } = useWorkspace();
-  const lastRoute = useRef(null);
+  const { route, chats } = useWorkspace();
+  const latestView = useRef(null);
   const [recursive, setRecursive] = useState(false);
   const [preview, setPreview] = useState(null);
   const [previewFailed, setPreviewFailed] = useState(false);
@@ -20,9 +20,9 @@ export function FolderOperation({ folder, close, onPending }) {
   const title = t('folders:deleteFolder');
 
   useLayoutEffect(() => {
-    lastRoute.current = route;
-    return () => { lastRoute.current = null; };
-  }, [route]);
+    latestView.current = { route, chats: chats.chats };
+    return () => { latestView.current = null; };
+  }, [route, chats.chats]);
 
   useEffect(() => {
     if (!recursive) return;
@@ -58,8 +58,12 @@ export function FolderOperation({ folder, close, onPending }) {
       refreshPreview();
       return false;
     }
-    const current = lastRoute.current;
-    if (current && removed.chatIds.includes(current.id)) current.nav('Workspace', null, true);
+    const current = latestView.current;
+    if (current && removed.chatIds.includes(current.route.id)) {
+      const next = current.chats.find((chat) => !chat.archived && !removed.chatIds.includes(chat.id));
+      current.route.nav('Single agent', next?.id ?? null, true);
+      current.route.sidebar(true);
+    }
     return true;
   }
 

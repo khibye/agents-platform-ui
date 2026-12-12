@@ -46,6 +46,32 @@ async def test_around_unloaded_target_and_after_pages(session):
     assert set(m['id'] for m in block['messages']).isdisjoint(m['id'] for m in newer.json()['messages'])
 
 
+async def test_sent_timestamps_are_returned_in_chat_and_history_pages(session):
+    seed(session, count=35)
+    latest = await session.snapshot()
+    last_user, last_reply = latest["messages"][-2:]
+    assert last_user["sent_at"] == latest["last_user_message_at"] > 0
+    assert last_reply["sent_at"] == latest["last_message_at"] >= last_user["sent_at"]
+    response = await session.http.get(
+        '/v1/threads/thread/messages', params={'before': latest["message_page"]["next_before"]},
+    )
+    response.raise_for_status()
+    assert all(message["sent_at"] > 0 for message in response.json()["messages"])
+
+
+async def test_legacy_timestamp_migration_restores_only_exact_values(session):
+    seed(session, count=2)
+    store = session.runtime.store
+    with store.write() as db:
+        db.execute("ALTER TABLE messages DROP COLUMN sent_at")
+        db.execute("UPDATE threads SET last_user_message_at=900,last_message_at=1000")
+    store.initialize()
+    latest = await session.snapshot()
+    assert [message["sent_at"] for message in latest["messages"]] == [None, None, 900, 1000]
+    store.initialize()
+    assert (await session.snapshot())["messages"] == latest["messages"]
+
+
 async def test_cursor_is_owner_bound_and_tamper_resistant(session):
     seed(session)
     latest = await session.snapshot()

@@ -19,7 +19,15 @@
   padding-inline: 10px;
   font-weight: 600;
   text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+}
+
+.serviceIssue .noticeUndo:is(:hover, :active) {
+  background: transparent;
+  color: var(--utility-emphasis-ink);
+  text-decoration-color: currentColor;
 }
 
 .noticeConfirmed {

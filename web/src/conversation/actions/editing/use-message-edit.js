@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { measureEditPosition } from "../../transcript/messages/editing/field/anchor";
 
 export function useMessageEdit(
@@ -6,20 +6,35 @@ export function useMessageEdit(
   writer,
   { onBegin, onSaved },
 ) {
-  const [editor, setEditor] = useState(null);
+  const [draftEditor, setEditor] = useState(null);
+  const showsAcceptedRevision = draftEditor?.acceptedAgainst != null &&
+    draftEditor.acceptedAgainst !== chat.revision;
+  const editor = showsAcceptedRevision ? null : draftEditor;
   const pending = useRef(false);
-  const opener = useRef(null);
+  const editedRow = useRef(null);
+  const restoreFocus = useRef(false);
+  useLayoutEffect(() => {
+    if (showsAcceptedRevision) setEditor(null);
+  }, [showsAcceptedRevision]);
+  useLayoutEffect(() => {
+    if (editor || !restoreFocus.current) return;
+    restoreFocus.current = false;
+    const target = editedRow.current?.querySelector(".messageEditButton") ??
+      writer.current;
+    target?.focus({ preventScroll: true });
+  }, [editor, writer]);
   function begin(message, event) {
     if (editor || !message.canEdit) return;
     onBegin();
-    opener.current = event.currentTarget;
+    const opener = event.currentTarget;
+    editedRow.current = opener.closest("[data-turn-anchor]");
     setEditor({
       original: message,
       text: message.user,
       base: chat,
       position: measureEditPosition(
-        opener.current.closest("[data-turn-anchor]"),
-        opener.current,
+        editedRow.current,
+        opener,
       ),
       error: null,
       busy: false,
@@ -28,12 +43,11 @@ export function useMessageEdit(
   function cancel() {
     if (pending.current || editor?.closing) return;
     setEditor((previous) => previous && { ...previous, closing: true });
-    const target = opener.current?.isConnected
-      ? opener.current
-      : writer.current;
-    target?.focus({ preventScroll: true });
   }
   function finishCancel() {
+    const row = editedRow.current;
+    const focused = row?.ownerDocument.activeElement;
+    restoreFocus.current = focused === row?.ownerDocument.body || row?.contains(focused);
     setEditor((previous) => (previous?.closing ? null : previous));
   }
   async function save(event) {
@@ -73,7 +87,8 @@ export function useMessageEdit(
     pending.current = false;
     if (accepted) {
       onSaved();
-      setEditor(null);
+      // Keep the outgoing editor in place until the acknowledged revision is visible.
+      setEditor((previous) => ({ ...previous, acceptedAgainst: chat.revision }));
     } else {
       setEditor((previous) => ({ ...previous, busy: false }));
     }

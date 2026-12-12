@@ -14,37 +14,41 @@ export function ExistingConversation() {
     chats: { thread, agent, rename, options },
   } = useWorkspace();
   const { lang, t } = appearance;
-  if (thread && !thread.loaded) return <LoadingStatus chat />;
-  if (!thread || !agent)
-    return (
-      <main>
-        <h1>{t('chat:thread.unavailable')}</h1>
-        <button className="new" onClick={() => route.open('New')}>
-          {t('chat:thread.new')}
-        </button>
-      </main>
-    );
+  const phase = thread && !thread.loaded ? 'loading' : thread && agent ? 'ready' : 'unavailable';
+  const identity = phase === 'ready'
+    ? [thread.id, agent.id, thread.instance].join('-')
+    : route.id;
   return (
     <>
-    <ChatPresentation identity={[thread.id, agent.id, thread.instance].join('-')} entry={route.chatEntry}>
-    <Thread
-      key={[thread.id, agent.id, thread.instance].join('-')}
-      chat={thread}
-      agent={agent}
-      account={account}
-      session={session}
-      lang={lang}
-      t={t}
-      options={options}
-      modal={route.modal}
-      close={route.close}
-      rename={async (title) => {
-        if (await rename(thread, title)) route.close();
-      }}
-      onCreate={(id) => route.nav('Single agent', id, true)}
-    />
+    <ChatPresentation identity={identity} phase={phase} generation={thread?.messagePage?.generation}
+      entry={route.chatEntry} turns={thread?.turns}>
+      {phase === 'loading' ? <LoadingStatus chat /> : phase === 'ready' ? (
+        <Thread
+          key={identity}
+          chat={thread}
+          agent={agent}
+          account={account}
+          session={session}
+          lang={lang}
+          t={t}
+          options={options}
+          modal={route.modal}
+          close={route.close}
+          rename={async (title) => {
+            if (await rename(thread, title)) route.close();
+          }}
+          onCreate={(id) => route.nav('Single agent', id, true)}
+        />
+      ) : (
+        <main>
+          <h1>{t('chat:thread.unavailable')}</h1>
+          <button className="new" onClick={() => route.open('New')}>
+            {t('chat:thread.new')}
+          </button>
+        </main>
+      )}
     </ChatPresentation>
-    {agent.connection && (
+    {phase === 'ready' && agent.connection && (
       <Overlay active={session.error === 'common:agents.reconnect'} modal="Credentials"
         onClose={() => session.setError('')}>
         <div className="contextPanel">

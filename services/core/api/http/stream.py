@@ -25,6 +25,8 @@ def chunk(row, thread, run_id):
     }
     if row["run_version"] is not None:
         extension["run_version"] = row["run_version"]
+    if kind == "final" and "sent_at" in payload:
+        extension["sent_at"] = payload.pop("sent_at")
     return {
         "id": "chatcmpl-" + run_id,
         "object": "chat.completion.chunk",

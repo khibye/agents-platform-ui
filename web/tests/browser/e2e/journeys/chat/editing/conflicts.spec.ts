@@ -4,6 +4,8 @@ import { editedThread, openEditorThread } from "./fixture";
 test("a stale edit keeps its draft, refreshes authority and can be retried deliberately", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const thread = await openEditorThread(page);
   let revision = 7;
   let writes = 0;
@@ -35,12 +37,37 @@ test("a stale edit keeps its draft, refreshes authority and can be retried delib
     exact: true,
   });
   await field.fill("Preserved edit");
+  const bubble = page.locator(".userMessage:has(.messageEditor)");
+  const before = (await bubble.boundingBox())!;
   await page
     .getByRole("button", { name: "Save and regenerate", exact: true })
     .click();
   await expect(page.locator(".messageEditor").getByRole("alert")).toContainText(
     "Your draft is kept",
   );
+  const after = (await bubble.boundingBox())!;
+  expect(after.width).toBeGreaterThan(before.width);
+  expect(after.height).toBeGreaterThan(before.height);
+  async function alertLayout() {
+    return bubble.evaluate(row => {
+      const alert = row.querySelector('[role="alert"]')!;
+      const text = document.createRange();
+      text.selectNodeContents(alert);
+      const lines = [...text.getClientRects()];
+      const buttons = [...row.querySelectorAll("button")];
+      const frame = row.getBoundingClientRect();
+      return {
+        lines: lines.length,
+        separatesControls: alert.getBoundingClientRect().top >= Math.max(
+          ...buttons.map(button => button.getBoundingClientRect().bottom),
+        ),
+        contained: lines.every(line => line.left >= frame.left && line.right <= frame.right),
+      };
+    });
+  }
+  expect(await alertLayout()).toEqual({ lines: 1, separatesControls: true, contained: true });
+  await page.setViewportSize({ width: 390, height: 780 });
+  await expect.poll(alertLayout).toMatchObject({ separatesControls: true, contained: true });
   await expect(field).toHaveValue("Preserved edit");
   await expect.poll(() => reads).toBeGreaterThan(0);
   await expect(page.locator(".answer")).toHaveText("The original answer.");

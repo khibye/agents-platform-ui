@@ -118,3 +118,72 @@ test("restore is acknowledged inline then opens the recovered conversation", asy
     "Review request",
   );
 });
+
+for (const motion of ["no-preference", "reduce"] as const) {
+  test(`restore reveals its offscreen History row after acknowledgement (${motion})`, async ({ page }) => {
+    let stored = { ...snapshot("stopped", null), archived: true, queue: [] };
+    const previous = Array.from({ length: 40 }, (_, index) => ({
+      ...stored,
+      id: `existing-${index}`,
+      title: `Existing ${index}`,
+      archived: false,
+      last_message_at: stored.last_message_at - index - 1,
+    }));
+    const response = Promise.withResolvers<void>();
+    await showCandidate(page, stored, { language: "en", appearance: "light" }, motion);
+    await page.route(url => url.pathname === "/v1/threads", route => route.fulfill({
+      json: { threads: [stored, ...previous] },
+    }));
+    await page.route("**/v1/threads/control-fixture", async route => {
+      if (route.request().method() === "PATCH") {
+        await response.promise;
+        stored = { ...stored, archived: false, metadataRevision: 1 };
+      }
+      await route.fulfill({ json: stored });
+    });
+    await page.reload();
+
+    const archive = page.getByRole("region", { name: "Archived", exact: true });
+    const restore = archive.getByRole("button", { name: "Restore chat · Review request", exact: true });
+    if (!(await restore.isVisible())) await archive.getByRole("button", { name: "Archived", exact: true }).click();
+    await expect(restore).toBeVisible();
+    const list = page.locator('[data-section="conversations"] .historySectionBody');
+    await expect(list.getByRole("button", { name: "Existing 39", exact: true })).toBeAttached();
+    await list.evaluate(async element => {
+      const section = element.closest(".historySections")!;
+      await Promise.allSettled(section.getAnimations({ subtree: true })
+        .filter(animation => Number.isFinite(animation.effect?.getComputedTiming().endTime))
+        .map(animation => animation.finished));
+      element.scrollTop = element.scrollHeight;
+    });
+    const start = await list.evaluate(element => element.scrollTop);
+    expect(start).toBeGreaterThan(100);
+    await restore.click();
+    await expect(archive.getByRole("status")).toHaveText("Restoring chat…");
+    expect(await list.evaluate(element => element.scrollTop)).toBe(start);
+
+    const track = await list.evaluateHandle(element => {
+      const frames: number[] = [];
+      const samples = new Promise<number[]>(resolve => {
+        const started = performance.now();
+        function sample() {
+          frames.push(element.scrollTop);
+          if (performance.now() - started < 850) requestAnimationFrame(sample);
+          else resolve(frames);
+        }
+        requestAnimationFrame(sample);
+      });
+      return { samples };
+    });
+    response.resolve();
+    const row = list.getByRole("button", { name: "Review request", exact: true });
+    await expect(row).toHaveAttribute("aria-current", "page");
+    const frames = await track.evaluate(result => result.samples);
+    await track.dispose();
+    expect(frames.at(-1)).toBeLessThan(4);
+    const intermediate = new Set(frames.filter(top => top > 10 && top < start - 10));
+    if (motion === "reduce") expect(intermediate.size).toBe(0);
+    else expect(intermediate.size).toBeGreaterThan(3);
+    await expect(row).toBeInViewport();
+  });
+}
