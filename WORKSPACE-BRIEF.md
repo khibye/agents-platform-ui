@@ -98,6 +98,8 @@ Updated 2026-12-12, Asia/Jerusalem. Tact is the provisional working name, replac
 
 ## Product and ownership
 
+[Rich agent responses](docs/design/generative-responses.md) records the open exploration of richer transcript content, existing components and high-level ways to connect Python Deep Agents. Framework and integration choices remain open.
+
 A standalone web application for analysts, secretaries, and everyday organizational users across email (Outlook/Gmail), messaging, and internal analytics systems. People choose a specialist or, eventually, work across specialists through one orchestrator. The client must feel like a real product when connected to mock services. No demo-specific switch statements in production components.
 
 | Project | Team responsibility and boundary |

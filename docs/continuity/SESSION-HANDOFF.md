@@ -26,7 +26,7 @@ Use live data only for read-only inspection. Never print credentials, tokens or 
 | Conversations | [UI](../../web/src/conversation/), [client](../../web/src/services/chat/) and [Core wire contract](../../services/core/README.md). Preserve response evidence, approval revisions, queue order, edit eligibility, cursor recovery, cross-tab consistency and server-owned history. |
 | Connected Systems | [Editor and state](../../web/src/workspace/screens/collections/agents/), [network contract](../../web/src/services/workspace/connections.ts) and [Workspace storage](../../services/workspace/connections/). Authenticated definitions persist. Older tab-local previews remain separate. |
 | Real integrations | [Replacement and staging guide](../release/integration.md). Interactive Bookstore can call Z.ai. Isolated browser tests use the scripted engine. Office chat exercises a single read tool. Registration does not provision production infrastructure. |
-| Design | [Interaction decisions](../design/interaction-decisions.md) and [ideas awaiting selection](../design/motion-opportunities.md). Preserve shared tokens, English and Hebrew dictionaries, stationary hit targets, visible keyboard focus and reduced motion. |
+| Design | [Interaction decisions](../design/interaction-decisions.md), [ideas awaiting selection](../design/motion-opportunities.md) and [rich response options under exploration](../design/generative-responses.md). Preserve shared tokens, English and Hebrew dictionaries, stationary hit targets, visible keyboard focus and reduced motion. |
 
 ## Verify a change
 
