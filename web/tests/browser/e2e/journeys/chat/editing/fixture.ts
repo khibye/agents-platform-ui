@@ -2,6 +2,11 @@ import { expect, type Page } from "@playwright/test";
 import { showCandidate, snapshot } from "../../../support/control-snapshot";
 import { holdReply } from "../../reader-follow/pending/arrival/stream";
 
+export const documentKeys =
+  process.platform === "darwin"
+    ? { start: "Meta+ArrowUp", end: "Meta+ArrowDown" }
+    : { start: "Control+Home", end: "Control+End" };
+
 export function editableThread(queued = false) {
   const base = snapshot("stopped", null);
   return {

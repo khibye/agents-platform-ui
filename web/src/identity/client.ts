@@ -14,7 +14,7 @@ function routeFromState(state: unknown): string {
     : "/";
 }
 
-export class OrganizationIdentity {
+class OrganizationIdentity {
   private sdk?: UserManager;
   private verifier?: IdentityProfile;
   private get manager() {

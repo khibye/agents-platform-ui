@@ -1,5 +1,5 @@
 import { expect, test } from "../../../../../../coverage/fixture";
-import { openEditorThread } from "../fixture";
+import { documentKeys, openEditorThread } from "../fixture";
 
 for (const language of ["en", "he"]) {
   for (const reduced of [false, true]) {
@@ -20,27 +20,15 @@ for (const language of ["en", "he"]) {
         );
       });
       const first = (await field.boundingBox())!;
-      const samples = await writer.evaluate(async (element, value) => {
+      const capture = await writer.evaluateHandle((element) => {
         const input = element as HTMLTextAreaElement;
         const frame = input.parentElement!;
         const actions = input
           .closest("form")!
           .querySelector(".messageEditActions")!;
-        const setter = Object.getOwnPropertyDescriptor(
-          HTMLTextAreaElement.prototype,
-          "value",
-        )!.set!;
-        setter.call(input, value);
-        input.dispatchEvent(
-          new InputEvent("input", { bubbles: true, inputType: "insertText" }),
-        );
-        const frames = [];
-        for (let i = 0; i < 20; i++) {
-          await new Promise<void>((resolve) =>
-            requestAnimationFrame(() => resolve()),
-          );
+        function sample() {
           const rect = frame.getBoundingClientRect();
-          frames.push({
+          return {
             height: rect.height,
             top: rect.top,
             actionOffset:
@@ -51,10 +39,29 @@ for (const language of ["en", "he"]) {
                 .getBoundingClientRect().y,
             scroll: input.scrollHeight - input.clientHeight,
             track: !!frame.parentElement!.querySelector(".overlayScrollbar"),
-          });
+          };
         }
-        return frames;
-      }, [line, line, "", line].join("\n"));
+        async function afterInput() {
+          const frames = [];
+          for (let i = 0; i < 20; i++) {
+            await new Promise<void>((resolve) =>
+              requestAnimationFrame(() => setTimeout(resolve, 0)),
+            );
+            frames.push(sample());
+          }
+          return frames;
+        }
+        const samples = new Promise<Awaited<ReturnType<typeof afterInput>>>(
+          (resolve) =>
+            input.addEventListener("input", () => resolve(afterInput()), {
+              once: true,
+            }),
+        );
+        return { samples };
+      });
+      await writer.fill([line, line, "", line].join("\n"));
+      const samples = await capture.evaluate((result) => result.samples);
+      await capture.dispose();
       const settled = samples.at(-1)!.height;
       expect(settled).toBeGreaterThan(first.height * 3.8);
       expect(
@@ -72,7 +79,7 @@ for (const language of ["en", "he"]) {
       expect(
         Math.abs(last.top + last.height - first.y - first.height),
       ).toBeLessThanOrEqual(1.5);
-      await writer.press("Control+End");
+      await writer.press(documentKeys.end);
       await writer.press("Enter");
       await expect(writer).toHaveValue([line, line, "", line, ""].join("\n"));
       await expect

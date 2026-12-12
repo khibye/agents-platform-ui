@@ -49,7 +49,9 @@ for (const language of ['en', 'he']) {
         const editor = page.locator('.messageEditor textarea');
         await expect(editor).toBeFocused();
         await expect(editor).toHaveValue(text);
-        await expect(editor).toHaveCSS('text-align', 'right');
+        await expect(editor).toHaveAttribute('dir', 'auto');
+        await expect(editor).toHaveCSS('direction', language === 'he' ? 'rtl' : 'ltr');
+        await expect(editor).toHaveCSS('text-align', 'start');
         await editor.fill(text + '\nMore information');
         await checkAccessibility(page, 'Editorial editor', info);
         await editor.press('Escape');

@@ -16,14 +16,15 @@ for (const language of ['en', 'he']) for (const appearance of ['light', 'dark'])
       await block.hover();
       const action = block.locator('.messageEditButton');
       await expect(block.locator('small')).toHaveCount(0);
-      await expect(block.locator('.userMessageFooter')).toHaveText(language === 'he' ? 'עריכה' : 'Edit');
+      await expect(action).toHaveAccessibleName(language === 'he' ? 'עריכת הודעה' : 'Edit message');
+      await expect(action).toHaveText('');
+      await expect(action.locator('svg')).toHaveCSS('width', '13px');
       const dot = await block.boundingBox(), hit = await action.boundingBox();
       expect(dot!.width).toBeGreaterThanOrEqual(168);
       expect(dot!.width).toBeLessThanOrEqual(220);
       expect(dot!.height).toBeLessThanOrEqual(width === 390 ? 64 : 48);
       expect(hit!.y).toBeGreaterThanOrEqual(dot!.y);
       expect(hit!.y + hit!.height).toBeLessThanOrEqual(dot!.y + dot!.height);
-      expect(parseFloat(await action.evaluate(element => getComputedStyle(element).fontSize))).toBeLessThanOrEqual(10);
       if (width === 390) { expect(hit!.width).toBeGreaterThanOrEqual(44); expect(hit!.height).toBeGreaterThanOrEqual(44); }
       await installAuditEngine(page);
       await checkAccessibility(page, 'compact dot', info);

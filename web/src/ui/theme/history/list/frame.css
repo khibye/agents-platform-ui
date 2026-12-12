@@ -117,16 +117,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.archiveLink {
-  justify-content: start;
-  margin: 6px 0 4px;
-  padding: 7px 11px;
-  font-size: 12px;
-  color: var(--archive-link-ink);
-}
-.archiveLink svg {
-  width: 15px;
-}
 [dir="rtl"] .sidebar {
   left: auto;
   right: 0;

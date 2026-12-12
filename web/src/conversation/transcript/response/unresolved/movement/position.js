@@ -31,7 +31,7 @@ export function switchSide(panel) {
   }
 }
 
-export function reset(panel) {
+function reset(panel) {
   panel.removeAttribute('data-positioned');
   panel.style.removeProperty('--reader-x');
   panel.style.removeProperty('--reader-y');

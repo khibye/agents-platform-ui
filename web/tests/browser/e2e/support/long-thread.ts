@@ -1,4 +1,4 @@
-import { repositoryPath } from "../../paths";
+import { approvedPreviewPath } from "../../paths";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Page } from "@playwright/test";
@@ -70,7 +70,7 @@ export async function openReferenceThread(page: Page) {
     localStorage.setItem("relay-studio-history", JSON.stringify([chat]));
     localStorage.setItem("relay-studio-current", JSON.stringify(chat.id));
   }, reference);
-  const url = pathToFileURL(repositoryPath("preview/index.html"));
+  const url = pathToFileURL(approvedPreviewPath("index.html"));
   url.hash = "chat/" + id;
   await page.goto(url.href);
 }

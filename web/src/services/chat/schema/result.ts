@@ -40,4 +40,3 @@ export function sourceLink(raw: string, origins: readonly string[]): string | nu
     return null;
   }
 }
-export type Answer = ReturnType<typeof parseResult>;

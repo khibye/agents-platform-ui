@@ -12,9 +12,6 @@ import heErrors from "./locales/errors/he.json" with { type: "json" };
 import heWorkspace from "./locales/workspace/he.json" with { type: "json" };
 import heNotifications from "./locales/notifications/he.json" with { type: "json" };
 
-import enMessageDesign from "./locales/messageDesign/en.json" with { type: "json" };
-import heMessageDesign from "./locales/messageDesign/he.json" with { type: "json" };
-
 export type Locale = "en" | "he";
 export const resources = {
   en: {
@@ -24,7 +21,6 @@ export const resources = {
     folders: enFolders,
     workspace: enWorkspace,
     notifications: enNotifications,
-    messageDesign: enMessageDesign,
   },
   he: {
     common: heCommon,
@@ -33,7 +29,6 @@ export const resources = {
     folders: heFolders,
     workspace: heWorkspace,
     notifications: heNotifications,
-    messageDesign: heMessageDesign,
   },
 };
 

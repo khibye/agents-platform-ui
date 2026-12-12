@@ -89,23 +89,44 @@ for (const width of [1280, 390, 320])
     const rail = page.locator("#workspace-pages");
     const launcher = page.locator(".railLauncher");
     const history = page.locator(".historyToggle");
+    const wordmark = page.getByRole("link", { name: "Tact", exact: true });
     const before = await globe.boundingBox();
-    expect((await history.boundingBox())!.x).toBeLessThan(width / 2);
+    const originalHistory = (await history.boundingBox())!;
+    expect(originalHistory.x + originalHistory.width / 2).toBeLessThan(
+      width / 2,
+    );
+    expect(originalHistory.x + originalHistory.width).toBeLessThanOrEqual(
+      (await wordmark.boundingBox())!.x,
+    );
     if (width > 820) expect((await rail.boundingBox())!.x).toBe(0);
     await globe.click();
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     const after = await globe.boundingBox();
     expect(Math.abs(after!.x - before!.x)).toBeLessThanOrEqual(1);
     expect(Math.abs(after!.y - before!.y)).toBeLessThanOrEqual(1);
-    expect((await history.boundingBox())!.x).toBeGreaterThan(width / 2);
+    const mirroredHistory = (await history.boundingBox())!;
+    expect(mirroredHistory.x + mirroredHistory.width / 2).toBeGreaterThan(
+      width / 2,
+    );
+    const mirroredWordmark = (await wordmark.boundingBox())!;
+    expect(mirroredWordmark.x + mirroredWordmark.width).toBeLessThanOrEqual(
+      mirroredHistory.x,
+    );
     if (width > 820) {
       const bounds = (await rail.boundingBox())!;
       expect(bounds.x + bounds.width).toBe(width);
-      const shell = (await page.locator(".shell").boundingBox())!;
-      expect(shell.x + shell.width).toBeLessThanOrEqual(bounds.x);
+      await expect
+        .poll(async () => {
+          const shell = (await page.locator(".shell").boundingBox())!;
+          return shell.x + shell.width;
+        })
+        .toBeLessThanOrEqual(bounds.x);
     } else {
       const launch = (await launcher.boundingBox())!;
       expect(launch.x).toBeGreaterThan(width / 2);
+      expect(mirroredHistory.x + mirroredHistory.width).toBeLessThanOrEqual(
+        launch.x,
+      );
       expect(launch.x + launch.width).toBeLessThan(after!.x);
       await launcher.click();
       const bounds = (await rail.boundingBox())!;

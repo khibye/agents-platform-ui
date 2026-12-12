@@ -7,13 +7,14 @@ const labels = {
   he: { menu: "דפים", workspace: "סביבת עבודה", notifications: "התראות" },
 };
 
-async function checkHover(link: Locator, title: string) {
+async function checkHover(link: Locator, title: string, rtl: boolean) {
   await link.hover();
   const tooltip = link.page().getByRole("tooltip");
   await expect(tooltip).toHaveText(title);
-  expect((await tooltip.boundingBox())!.x).toBeGreaterThan(
-    (await link.boundingBox())!.x,
-  );
+  const tip = (await tooltip.boundingBox())!;
+  const trigger = (await link.boundingBox())!;
+  if (rtl) expect(tip.x + tip.width).toBeLessThan(trigger.x);
+  else expect(tip.x).toBeGreaterThan(trigger.x + trigger.width);
 }
 
 for (const language of ["en", "he"] as const) {
@@ -30,14 +31,25 @@ for (const language of ["en", "he"] as const) {
       const current = nav.locator('[aria-current="page"]');
       if (size === "mobile") await toggle.click();
       await expect(nav).toBeVisible();
-      expect((await nav.boundingBox())!.x).toBeLessThan(32);
+      if (size === "desktop") {
+        const toolbar = page.locator(".globalbar");
+        const backdrop = await toolbar.evaluate((element) => getComputedStyle(element).background);
+        await expect(toolbar).toHaveCSS("background-attachment", "fixed, scroll");
+        await expect(nav).toHaveCSS("background", backdrop);
+        await expect(page.locator(".shell")).toHaveCSS("background", backdrop);
+      }
+      const rtl = language === "he";
+      await expect.poll(async () => {
+        const bounds = (await nav.boundingBox())!;
+        return rtl ? page.viewportSize()!.width - bounds.x - bounds.width : bounds.x;
+      }).toBeLessThan(32);
       await expect(current).toHaveAccessibleName(names.workspace);
       const notifications = nav.getByRole("link", {
         name: names.notifications,
         exact: true,
       });
       await expect(notifications).toHaveAttribute("href", /#\/notifications$/);
-      if (size === "desktop") await checkHover(notifications, names.notifications);
+      if (size === "desktop") await checkHover(notifications, names.notifications, rtl);
       await notifications.focus();
       await page.keyboard.press("Enter");
       await expect(page).toHaveURL(/notifications$/);

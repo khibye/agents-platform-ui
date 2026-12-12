@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 EXCLUDED = {".venv", ".artifacts", ".data", ".git", ".ruff_cache", ".pytest_cache",
-            "preview", "__pycache__", "node_modules", "dist", "test-results", "playwright-report"}
+            "__pycache__", "node_modules", "dist", "test-results", "playwright-report"}
 violations = []
 for directory, folders, files in os.walk(ROOT):
     folders[:] = [folder for folder in folders if folder not in EXCLUDED]

@@ -10,7 +10,6 @@ from services.core.store.runs.checkpoints import Superseded
 class Runtime(ConversationWorker):
     def __init__(self, store, gateway: ToolGateway, step=None, chunk=None):
         super().__init__(store, gateway, step, chunk)
-        self.gateway = gateway
         self.reservations = ReservationFlow(gateway, self.checkpoints)
         self.planner = Planner(gateway)
 

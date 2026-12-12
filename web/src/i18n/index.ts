@@ -1,2 +1,2 @@
-export { directionOf, forLocale, formatsFor, normalizeLocale, type Locale } from './language';
+export { forLocale, normalizeLocale } from './language';
 export { initialLocale, LocaleProvider, rememberLocale, useLocale } from './provider';

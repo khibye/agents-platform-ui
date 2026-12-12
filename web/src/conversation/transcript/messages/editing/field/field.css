@@ -52,6 +52,13 @@
 .messageEditorField textarea::-webkit-scrollbar {
   display: none;
 }
+@media (prefers-reduced-motion: reduce) {
+  /* Apply measured dimensions immediately, without the global transition duration. */
+  .messageEditorField,
+  .messageEditorField textarea {
+    transition-property: none;
+  }
+}
 .messageEditorField .composerMeasure {
   min-block-size: 0;
   max-block-size: none;

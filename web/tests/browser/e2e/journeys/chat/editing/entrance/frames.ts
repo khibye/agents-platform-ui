@@ -34,19 +34,14 @@ export async function sampleEditMotion(
         action === "open" ? ".messageEditButton" : ".messageCancelButton",
       )!
       .click();
-    await new Promise<void>((resolve) =>
-      requestAnimationFrame(() => resolve()),
-    );
     const frames = [];
-    // Read after the editor has reconciled its layout for each painted size.
-    const observer = new ResizeObserver(() => frames.push(sample()));
-    observer.observe(row);
-    for (let i = 0; i < 20; i++)
+    // Observe each paint, including opacity-only changes with no row resize.
+    for (let i = 0; i < 20; i++) {
       await new Promise<void>((resolve) =>
-        requestAnimationFrame(() => resolve()),
+        requestAnimationFrame(() => setTimeout(resolve, 0)),
       );
-    observer.disconnect();
-    frames.push(sample());
+      frames.push(sample());
+    }
     return { initial, frames };
   }, action);
 }

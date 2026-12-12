@@ -32,7 +32,7 @@
   padding: 0 var(--toolbar-inline-padding);
   height: 60px;
   color: var(--toolbar-ink);
-  background: var(--toolbar-surface);
+  background: var(--workspace-ambient);
   gap: 24px;
 }
 .toolbarNavigation {

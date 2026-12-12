@@ -33,10 +33,22 @@ for (const language of ["en", "he"]) {
     await expect(field).toBeFocused();
     await expect(field).toHaveValue("Check the Central branch");
     await expect(field).toHaveCSS("text-align", "start");
+    await expect.poll(async () => {
+      const current = (await bubble.boundingBox())!;
+      return current.y + current.height;
+    }).toBeCloseTo(original.y + original.height, 0);
     const initial = (await field.boundingBox())!;
-    expect((await bubble.boundingBox())!.width).toBeCloseTo(original.width, 0);
-    expect(initial.x).toBeCloseTo(reading.x, 0);
     const expanded = (await bubble.boundingBox())!;
+    expect(expanded.width).toBeGreaterThanOrEqual(original.width);
+    expect(expanded.x + expanded.width).toBeCloseTo(
+      original.x + original.width,
+      0,
+    );
+    expect(initial.x).toBeCloseTo(
+      reading.x - (expanded.width - original.width),
+      0,
+    );
+    expect(initial.width).toBeGreaterThanOrEqual(reading.width - 1);
     expect(initial.y).toBeCloseTo(reading.y - (expanded.height - original.height), 0);
     expect(expanded.y + expanded.height).toBeCloseTo(original.y + original.height, 0);
     const regenerate = page.getByRole("button", {
@@ -54,7 +66,9 @@ for (const language of ["en", "he"]) {
       he ? "ההודעה וכל מה שאחריה יוחלפו." : "Replaces this message",
     );
     await field.fill("בדיקה חדשה\nNew second line\nA third line");
-    expect((await field.boundingBox())!.height).toBeGreaterThan(initial.height * 2);
+    await expect
+      .poll(async () => (await field.boundingBox())!.height)
+      .toBeGreaterThan(initial.height * 2);
     await field.press("Enter");
     await expect(field).toHaveValue("בדיקה חדשה\nNew second line\nA third line\n");
     await field.press("Control+Enter");

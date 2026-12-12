@@ -1,4 +1,4 @@
-import { repositoryPath } from "../../../paths";
+import { approvedPreviewPath } from "../../../paths";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { expect } from "@playwright/test";
@@ -12,7 +12,7 @@ const assets = {
 
 export async function verifyApprovedPreview() {
   for (const [file, expected] of Object.entries(assets)) {
-    const content = await readFile(repositoryPath("preview", file));
+    const content = await readFile(approvedPreviewPath(file));
     expect(
       createHash("sha256").update(content).digest("hex"),
       `Approved preview asset: ${file}`,

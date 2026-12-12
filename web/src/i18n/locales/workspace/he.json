@@ -1,6 +1,5 @@
 {
   "destinations": {
-    "Agents": "ספריית סוכנים",
     "Orchestration": "תזמור",
     "Notifications": "התראות",
     "Connections": "מערכות מחוברות",
@@ -39,13 +38,11 @@
       "rows": {
         "language": {
           "title": "שפת הממשק",
-          "detail": "בחירת שפה בסרגל העליון",
-          "value": "עברית"
+          "detail": "בחירת שפה בסרגל העליון"
         },
         "appearance": {
           "title": "מראה",
-          "detail": "בחירת ערכת נושא בסרגל העליון",
-          "value": "בהיר"
+          "detail": "בחירת ערכת נושא בסרגל העליון"
         },
         "account": {
           "title": "כניסה ארגונית"
@@ -69,7 +66,6 @@
   },
   "status": {
     "preview": "תצוגה מקדימה",
-    "noNotifications": "אין התראות חדשות.",
     "connected": "{{name}} · מחובר",
     "signIn": "כניסה ארגונית",
     "light": "בהיר",

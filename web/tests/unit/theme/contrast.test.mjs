@@ -7,7 +7,6 @@ const palette = new URL("../../../src/ui/theme/tokens/", import.meta.url);
 // Backgrounds sampled from the fully painted gradient behind each small label.
 const samples = [
   ["workspace/shell", "location-ink", "f4e9e3"],
-  ["conversation/history", "archive-link-ink", "ede2e3"],
   ["foundation/global", "text-muted", "fcf8f7"],
   ["conversation/composer", "editor-hint", "fcf8f7"],
 ];

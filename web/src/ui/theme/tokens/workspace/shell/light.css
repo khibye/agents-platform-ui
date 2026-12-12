@@ -2,7 +2,9 @@
   --menu-trigger-ink: #74576c;
   --menu-trigger-active-ink: #55354c;
   --menu-trigger-hover: rgba(117, 69, 100, 0.13);
-  --workspace-frame: #eee3df;
+  --workspace-ambient:
+    radial-gradient(ellipse 90% 260px at 10% 0, #f4e5dd, transparent) fixed,
+    var(--surface-frame);
   --toolbar-control-ink: #6f5c69;
   --toolbar-control-hover-surface: #efe6ec;
   --toolbar-control-hover-ink: #62384f;
@@ -10,7 +12,5 @@
     radial-gradient(ellipse at 90% 0, #f8e9d985, transparent 40%), #fffcf8;
   --toolbar-ink: #513c4c;
   --brand-icon: #99667a;
-  --toolbar-surface:
-    radial-gradient(ellipse at 10% 0, #f4e5dd, transparent 65%), #f4edea;
   --location-ink: #70656e;
 }

@@ -1,4 +1,4 @@
-html[data-theme="dark"] :is(.shell, .workspaceRail) {
+html[data-theme="dark"] .workspaceRail {
   background: var(--workspace-ambient);
   color: var(--text-primary);
 }
@@ -43,7 +43,6 @@ html[data-theme="dark"]
     .platformPage > p,
     .areaLabel span,
     .location,
-    .meta,
     .lastVisited,
     .writerHint,
     .historyItem .ico,
@@ -57,9 +56,6 @@ html[data-theme="dark"]
   :is(.thread, .request small, .tools .ico) {
   color: var(--text-secondary);
 }
-html[data-theme="dark"] .sidebar .composeIcon {
-  background: var(--surface-panel);
-}
 html[data-theme="dark"] .globalbar .tools .ico {
   background: transparent;
   color: var(--text-secondary);
@@ -67,7 +63,6 @@ html[data-theme="dark"] .globalbar .tools .ico {
 html[data-theme="dark"]
   :is(
     .globalbar .tools .ico,
-    .sidebar .composeIcon,
     .searchTrigger,
     .composeTools button,
     .sideTitle .ico,

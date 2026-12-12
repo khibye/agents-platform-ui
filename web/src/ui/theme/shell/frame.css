@@ -5,7 +5,7 @@
 .shell {
   display: flex;
   padding: 8px 8px 8px 0;
-  background: var(--workspace-frame);
+  background: var(--workspace-ambient);
   min-height: calc(100dvh - var(--toolbar-height));
 }
 .work {

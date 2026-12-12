@@ -1,4 +1,4 @@
-export function isAttending() {
+function isAttending() {
   return document.visibilityState === 'visible' && document.hasFocus();
 }
 

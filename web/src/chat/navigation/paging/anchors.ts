@@ -1,4 +1,4 @@
-export interface ReaderAnchor { key: string; attribute: string; offset: number }
+interface ReaderAnchor { key: string; attribute: string; offset: number }
 export function captureAnchor(pane: HTMLElement | null): ReaderAnchor | null {
   if (!pane) return null;
   const bounds = pane.getBoundingClientRect();

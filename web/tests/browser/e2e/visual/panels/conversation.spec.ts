@@ -79,7 +79,8 @@ test("approved response, composer and floating surfaces coexist with chosen Edit
     await compare(".dock");
     await compare(".transcript .agent", true);
     await compare(".transcript .answer", true);
-    for (const p of pages) await p.locator(".turnMarks button").nth(38).hover();
+    // Compare the preview away from the viewport clamp, tested in the reader journeys.
+    for (const p of pages) await p.locator(".turnMarks button").nth(20).hover();
     await compare(".turnPreview");
     for (const p of pages)
       await p
@@ -99,6 +100,9 @@ test("approved response, composer and floating surfaces coexist with chosen Edit
     for (const p of pages)
       await p.getByRole("menuitem", { name: "Delete chat" }).click();
     await approvedChatCopy(reference);
+    await expect(page.getByRole("button", { name: "Cancel", exact: true })).toBeFocused();
+    // The current dialog has a visible Cancel focus ring. Compare its resting paint.
+    await Promise.all(pages.map(p => p.evaluate(() => (document.activeElement as HTMLElement)?.blur())));
     await compare(".deleteDialog");
   } finally {
     await reference.close();

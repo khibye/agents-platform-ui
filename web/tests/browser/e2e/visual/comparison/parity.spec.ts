@@ -1,6 +1,7 @@
 import { expect, test } from "../../../../coverage/fixture";
 import {
   adoptHistoryControls,
+  adoptWelcomeUpdates,
   reservePagesRail,
   adoptChatWording,
 } from "./approved-shell";
@@ -30,6 +31,7 @@ for (const size of ["desktop", "mobile"] as const) {
           ]);
           await adoptHistoryControls(reference.page, page);
           await adoptChatWording(reference.page);
+          if (scene === "workspace") await adoptWelcomeUpdates(reference.page);
           // The low-contrast strokes are an intentional accessibility correction.
           // Compare their new paint while still checking every pixel of their shapes and layout.
           if (size === "desktop" && mode.dark && scene === "draft") {
@@ -37,7 +39,7 @@ for (const size of ["desktop", "mobile"] as const) {
             const actualIcons = page.locator(selector);
             await expect(actualIcons).toHaveCount(3);
             for (const icon of await actualIcons.all()) {
-              await expect(icon).toHaveCSS("stroke", "rgb(169, 154, 166)");
+              await expect(icon).toHaveCSS("stroke", "rgb(192, 169, 186)");
             }
             // Adding the reference action can trigger a flex-layout settle.
             // Keep the exact geometry assertion, observing both final layouts.
@@ -59,7 +61,7 @@ for (const size of ["desktop", "mobile"] as const) {
               .toBe(true);
             await reference.page.addStyleTag({
               content:
-                'html[data-theme="dark"] .historyHeading button svg { stroke: #a99aa6; }',
+                'html[data-theme="dark"] .historyHeading button svg { stroke: #c0a9ba; }',
             });
           }
           // History sections were explicitly redesigned. Keep the approved

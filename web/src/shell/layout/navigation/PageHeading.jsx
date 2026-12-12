@@ -7,8 +7,7 @@ export function PageHeading() {
     route,
     appearance: { t },
   } = useWorkspace();
-  if (["Workspace", "Message design"].includes(route.area))
-    return null;
+  if (route.area === "Workspace") return null;
   if (route.chatPage)
     return (
       <section

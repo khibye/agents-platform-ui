@@ -26,14 +26,6 @@
   border-color: var(--review-focus);
   box-shadow: 0 0 0 3px var(--review-focus-halo);
 }
-.proposal .actionArguments {
-  resize: vertical;
-  max-height: 220px;
-  font-family: ui-monospace, monospace;
-  line-height: 1.65;
-  scrollbar-width: thin;
-  scrollbar-color: var(--review-field-line) transparent;
-}
 .proposal input[type="checkbox"] { width: 18px; min-height: 18px; accent-color: var(--review-primary); }
 .proposal .stepper {
   display: flex;

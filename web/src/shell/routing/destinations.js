@@ -1,7 +1,6 @@
 export const destinations = [
   { path: '/', area: 'Workspace' },
   { path: '/workspace', area: 'Workspace' },
-  { path: '/design/message-actions', area: 'Message design' },
   { path: '/conversations', area: 'Workspace' },
   { path: '/chat/:id', area: 'Single agent' },
   { path: '/orchestration', area: 'Orchestration' },

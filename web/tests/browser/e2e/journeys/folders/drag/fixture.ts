@@ -26,14 +26,16 @@ export async function fixture(page: Page, count = 0, initialFolder: string | nul
   await expect(history.getByRole('button', { name: thread.title, exact: true })).toBeVisible();
   return { history, writes, pause: () => { const pending = Promise.withResolvers<void>(); hold = pending.promise; return pending.resolve; }, fail: (value: boolean) => { fail = value; } };
 }
-export async function pickup(page: Page) {
-  const source = await page.locator('.historyItem .thread').boundingBox();
-  await page.mouse.move(source!.x + 40, source!.y + source!.height / 2);
+export async function pickup(page: Page, padding = false) {
+  const source = page.locator(padding ? '.historyItem' : '.historyItem .thread');
+  const position = { x: padding ? 2 : 40, y: 16 };
+  await source.hover({ position });
+  const bounds = (await source.boundingBox())!;
   await page.mouse.down();
-  await page.mouse.move(source!.x + 47, source!.y + source!.height / 2);
+  await page.mouse.move(bounds.x + position.x + 12, bounds.y + position.y);
 }
 export async function over(page: Page, name: string) {
-  const target = page.locator('.folderToggle').filter({ hasText: name });
-  const box = await target.boundingBox();
-  await page.mouse.move(box!.x + 50, box!.y + box!.height / 2, { steps: 5 });
+  const target = page.getByRole('button', { name, exact: true });
+  await expect(target).toBeInViewport({ ratio: 1 });
+  await target.hover({ position: { x: 50, y: 16 } });
 }

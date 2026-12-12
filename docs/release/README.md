@@ -23,7 +23,7 @@ tools/tact verify:coverage
 npm --prefix web audit --omit=dev
 ```
 
-The end-to-end runner builds a production bundle on a separate set of loopback ports with a fresh database. Its checks include SSO, cross-session changes, approval and rejection, stream reconnect, stock evidence, localized layout and pixel comparisons against the approved preview. The coverage command instruments a separate build. Browser reports live under `.artifacts/`. The structure check covers maintained code and documentation, excluding dependencies, generated output, caches and the frozen reference. The workspace PostgreSQL integration test runs when `TACT_TEST_POSTGRES_URL` points to a dedicated test database. See [verification boundaries](checks.md) for test scope.
+The end-to-end runner builds a production bundle on a separate set of loopback ports with a fresh database. Its checks include SSO, cross-session changes, approval and rejection, stream reconnect, stock evidence, localized layout and pixel comparisons against the approved preview. The coverage command instruments a separate build. Browser reports live under `.artifacts/`. The structure check covers maintained code, test fixtures and documentation, excluding dependencies, generated output and caches. The workspace PostgreSQL integration test runs when `TACT_TEST_POSTGRES_URL` points to a dedicated test database. See [verification boundaries](checks.md) for test scope.
 
 ## Deployment boundary
 

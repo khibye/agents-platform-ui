@@ -68,10 +68,8 @@ html[data-theme="dark"]
   color: var(--text-primary);
   border-color: var(--border-subtle);
 }
-html[data-theme="dark"] :is(.reject, .deleteSymbol, .dangerItem, .destructive) {
-  color: var(--danger-ink);
-}
 html[data-theme="dark"] :is(.deleteSymbol, .destructive) {
+  color: var(--danger-ink);
   background: var(--delete-icon-surface);
 }
 html[data-theme="dark"] .deleteDialog .confirmButtons .destructive:where(:not(:disabled, [aria-disabled="true"])):hover {

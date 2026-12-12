@@ -8,8 +8,32 @@ export async function reservePagesRail(reference: Page) {
   });
 }
 
+// Match the approved shortcut removal and the current dark welcome card paint.
+export async function adoptWelcomeUpdates(reference: Page) {
+  await reference.addStyleTag({
+    content: `
+      .workspaceOverview .workspaceShortcuts { display: none; }
+      .workspaceOverview .modeChoices { margin-block-end: 32px; }
+      html[data-theme="dark"] .workspaceOverview .modeChoices button:first-child {
+        background: radial-gradient(ellipse at 3% 0%, #b6879b15, transparent 65%),
+          linear-gradient(135deg, #3f343e, #302932);
+      }
+      html[data-theme="dark"] .workspaceOverview .modeChoices button:nth-child(2) {
+        background: radial-gradient(ellipse at 95% 0%, #ae819615, transparent 65%),
+          linear-gradient(135deg, #3e333f, #2f2832);
+      }
+    `,
+  });
+}
+
 // Apply the approved New folder action and the relocation of the History toggle.
 export async function adoptHistoryControls(reference: Page, candidate: Page) {
+  await reference.addStyleTag({
+    content: `
+      @media (max-width: 820px) { .chatShell .work > header > button.ico { display: none; } }
+      html[data-theme="dark"] .dock .writingDesk .writerHint { color: #c5bdc8; }
+    `,
+  });
   const heading = candidate.locator(".historyHeading");
   if (!(await heading.isVisible())) return;
   // The account action now belongs to Preferences.

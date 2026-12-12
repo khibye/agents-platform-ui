@@ -21,6 +21,8 @@ test("workspace destinations retain the signed-in account and retire the unused 
     await page.goto("/#/" + name.toLowerCase());
     await expect(page.getByRole("heading", { name: "Workspace", exact: true })).toBeVisible();
   }
+  await page.goto("/#/design/message-actions");
+  await expect(page.getByRole("heading", { name: "Workspace", exact: true })).toBeVisible();
   await page.getByRole("button", { name: /^Orchestration/ }).click();
   await expect(page.getByRole("heading", { name: "Monday briefing", exact: true })).toBeVisible();
   await expect(page.getByText("Design preview", { exact: true })).toBeVisible();

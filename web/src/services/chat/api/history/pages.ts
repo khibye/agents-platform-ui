@@ -1,7 +1,7 @@
 import type { HttpClient } from '../../../transport/http/client';
 import { parseHistoryPage } from '../../schema/messages/page';
 
-export interface PageQuery { before?: string; after?: string; around?: string }
+interface PageQuery { before?: string; after?: string; around?: string }
 export class HistoryPages {
   constructor(private readonly http: HttpClient) {}
   async read(id: string, query: PageQuery, signal?: AbortSignal) {

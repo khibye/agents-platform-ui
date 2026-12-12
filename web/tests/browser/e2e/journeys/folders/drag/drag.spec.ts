@@ -70,10 +70,7 @@ test('row padding starts mouse drag and the options button keeps its menu', asyn
   const state = await fixture(page);
   await expect(page.locator('.historyDragGrip')).toHaveCount(0);
   const row = page.locator('.historyItem').first();
-  const box = await row.boundingBox();
-  await page.mouse.move(box!.x + 2, box!.y + box!.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(box!.x + 12, box!.y + box!.height / 2);
+  await pickup(page, true);
   await expect(row).toHaveAttribute('data-dragging', 'true');
   await page.keyboard.press('Escape');
   await page.mouse.up();

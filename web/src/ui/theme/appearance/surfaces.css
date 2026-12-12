@@ -4,9 +4,6 @@ html[data-theme="dark"] {
   color: var(--text-primary);
   scrollbar-color: var(--page-scrollbar);
 }
-html[data-theme="dark"] .shell {
-  background: var(--document-surface);
-}
 html[data-theme="dark"] .sidebar {
   background: var(--sidebar-surface);
 }
@@ -18,27 +15,22 @@ html[data-theme="dark"]
   :is(
     h1,
     .sideTitle span,
-    .areas button,
     .pageHeading strong,
     .thread,
     .request small,
     .request .status,
-    .meta,
     .agent small,
-    .find,
     .sidebar label,
     .tools .ico,
     .areaLabel,
     .platformPage > p,
     .platformRow small,
     .end,
-    .archiveLink,
-    .source,
     .citation span
   ) {
   color: var(--heading-ink);
 }
-html[data-theme="dark"]
+html[data-theme="dark"]:root
   :is(
     .question,
     .proposal,
@@ -48,8 +40,7 @@ html[data-theme="dark"]
     .stepper,
     .sheet input,
     .agent span,
-    .glyph,
-    .areas button[aria-current]
+    .glyph
   ) {
   background: var(--question-surface);
   color: var(--question-ink);
@@ -72,17 +63,8 @@ html[data-theme="dark"] button:where(:not(:disabled, [aria-disabled="true"])):ho
 html[data-theme="dark"] .platformRow {
   border-color: var(--platform-row-line);
 }
-html[data-theme="dark"] .globalbar {
-  background: var(--toolbar-surface);
-  color: var(--toolbar-ink);
-}
 html[data-theme="dark"]
-  :is(.homeConversations, .hubgrid button, .recentChat:hover) {
-  background: var(--home-conversations-surface);
-  color: var(--home-conversations-ink);
-}
-html[data-theme="dark"]
-  :is(.resourceMenu, .nextLabel, .resumeHeading button, .historyLink) {
+  :is(.resourceMenu, .resumeHeading button) {
   color: var(--resource-menu-ink);
 }
 html[data-theme="dark"] .resumeRow:where(:not(:disabled, [aria-disabled="true"])):hover {
@@ -99,7 +81,6 @@ html[data-theme="dark"]
   :is(
     .contextPanel,
     .chatShell .dock form,
-    .titleEdit input,
     .contextPanel input,
     .inlineQty .stepper
   ) {

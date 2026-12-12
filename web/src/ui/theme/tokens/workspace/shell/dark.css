@@ -11,7 +11,6 @@ html[data-theme="dark"] {
       var(--surface-frame) 92%
     ) fixed,
     var(--surface-frame);
-  --toolbar-surface: var(--workspace-ambient);
   --workspace-canvas:
     radial-gradient(
       ellipse at 90% 0,
@@ -20,6 +19,4 @@ html[data-theme="dark"] {
       var(--surface-canvas) 74%
     );
   --toolbar-ink: var(--text-primary);
-  --home-conversations-surface: #2d2329;
-  --home-conversations-ink: #ede5eb;
 }

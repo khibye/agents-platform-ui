@@ -27,7 +27,7 @@ for (const appearance of ["light", "dark"]) {
     for (const icon of await controls.all()) {
       await expect(icon).toHaveCSS(
         "stroke",
-        appearance === "dark" ? "rgb(169, 154, 166)" : "rgb(114, 100, 110)",
+        appearance === "dark" ? "rgb(192, 169, 186)" : "rgb(114, 100, 110)",
       );
     }
   });

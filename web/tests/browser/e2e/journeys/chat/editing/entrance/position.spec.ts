@@ -30,6 +30,21 @@ for (const language of ["en", "he"])
         const draft = "A draft awaiting review\n".repeat(6);
         await writer.fill(draft);
         await page.evaluate(() => document.fonts.ready);
+        await expect
+          .poll(() =>
+            writer.evaluate((node) => node.scrollHeight - node.clientHeight),
+          )
+          .toBeLessThanOrEqual(1);
+        // Container units can still reflect the old dock size for one layout.
+        const rail = page.locator(".turnMarks");
+        await expect
+          .poll(() =>
+            rail.evaluate((node) => {
+              const stage = node.closest(".transcriptStage")!;
+              return stage.clientHeight - node.clientHeight;
+            }),
+          )
+          .toBe(32);
         await page.emulateMedia({
           reducedMotion: reduced ? "reduce" : "no-preference",
         });
@@ -86,12 +101,15 @@ for (const language of ["en", "he"])
           ),
         ).toBe(!reduced);
         for (const frame of closing.frames) {
-          expect(Math.abs(frame[edge] - initial[edge])).toBeLessThanOrEqual(1);
+          // Account for the browser rounding each frame's scroll offset.
+          expect(
+            Math.round(Math.abs(frame[edge] - initial[edge])),
+          ).toBeLessThanOrEqual(1);
           expect(
             Math.abs(frame.trigger.x - initial.trigger.x),
           ).toBeLessThanOrEqual(1);
           expect(
-            Math.abs(frame.trigger.y - initial.trigger.y),
+            Math.round(Math.abs(frame.trigger.y - initial.trigger.y)),
           ).toBeLessThanOrEqual(1);
           expect(frame.dock).toBe(initial.dock);
           expect(frame.rail).toBe(initial.rail);
@@ -100,7 +118,7 @@ for (const language of ["en", "he"])
         await expect(writer).toBeEnabled();
         await expect(writer).toHaveValue(draft);
         await expect
-          .poll(async () => (await row.boundingBox())!.y)
-          .toBeCloseTo(initial.top, 0);
+          .poll(async () => Math.abs((await row.boundingBox())!.y - initial.top))
+          .toBeLessThanOrEqual(1);
       });
     }

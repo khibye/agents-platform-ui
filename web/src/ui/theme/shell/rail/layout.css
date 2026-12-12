@@ -15,7 +15,7 @@
   width: var(--page-rail-width);
   padding-block: 18px;
   padding-inline: 8px 6px;
-  background: var(--surface-frame);
+  background: var(--workspace-ambient);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;

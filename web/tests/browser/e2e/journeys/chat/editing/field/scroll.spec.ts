@@ -1,5 +1,5 @@
 import { expect, test } from "../../../../../../coverage/fixture";
-import { openEditorThread } from "../fixture";
+import { documentKeys, openEditorThread } from "../fixture";
 
 for (const language of ["en", "he"]) {
   test(`${language} the slim editing thumb, wheel, and keyboard share one textarea scroll position`, async ({
@@ -19,12 +19,12 @@ for (const language of ["en", "he"]) {
     await expect(track).toHaveCSS("width", "8px");
     await expect(thumb).toHaveCSS("width", "2px");
     await input.scrollIntoViewIfNeeded();
-    await input.press("Control+Home");
+    await input.press(documentKeys.start);
     await expect.poll(offset).toBe(0);
     await input.hover();
     await page.mouse.wheel(0, 100);
     await expect.poll(offset).toBeGreaterThan(0);
-    await input.press("Control+End");
+    await input.press(documentKeys.end);
     await expect
       .poll(() =>
         input.evaluate(

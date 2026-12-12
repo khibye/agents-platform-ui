@@ -13,6 +13,5 @@ export const destinationIcons = {
   Orchestration: Workflow,
 };
 export function workspaceName(area, t) {
-  if (area === 'Message design') return t('messageDesign:title');
   return t(`workspace:destinations.${area}`);
 }

@@ -66,7 +66,7 @@ for (const reduced of [false, true]) {
 for (const appearance of ["light", "dark"]) {
   test(`Selecting a hovered History row settles in one color (${appearance})`, async ({ page }) => {
     const rail = await historyFixture(page, "en", appearance, true);
-    const title = rail.getByRole("button", { name: "Another chat", exact: true });
+    const title = page.getByRole("button", { name: "Another chat", exact: true });
     const row = rail.locator(".historyItem").filter({ has: title });
     await title.hover();
     await expect.poll(() => row.evaluate(el => getComputedStyle(el).backgroundColor))

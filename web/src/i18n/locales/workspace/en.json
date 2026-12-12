@@ -1,6 +1,5 @@
 {
   "destinations": {
-    "Agents": "Agent directory",
     "Orchestration": "Orchestration",
     "Notifications": "Notifications",
     "Connections": "Connected systems",
@@ -39,13 +38,11 @@
       "rows": {
         "language": {
           "title": "Interface language",
-          "detail": "Available languages · English and עברית",
-          "value": "English"
+          "detail": "Available languages · English and עברית"
         },
         "appearance": {
           "title": "Appearance",
-          "detail": "Change using the appearance icon",
-          "value": "System"
+          "detail": "Change using the appearance icon"
         },
         "account": {
           "title": "Organization sign-in"
@@ -69,7 +66,6 @@
   },
   "status": {
     "preview": "Design preview",
-    "noNotifications": "No new notifications.",
     "connected": "{{name}} · Connected",
     "signIn": "Organization sign-in",
     "light": "Light",

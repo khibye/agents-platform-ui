@@ -1,4 +1,4 @@
-import { repositoryPath } from "../../../paths";
+import { approvedPreviewPath } from "../../../paths";
 import { pathToFileURL } from "node:url";
 import { expect, type Browser, type Page } from "@playwright/test";
 
@@ -32,7 +32,7 @@ export async function prepareReference(
     localStorage.setItem("relay-studio-dark", JSON.stringify(dark));
   }, mode);
   await page.goto(
-    pathToFileURL(repositoryPath("preview/index.html")).toString(),
+    pathToFileURL(approvedPreviewPath("index.html")).toString(),
   );
   return { context, page };
 }
