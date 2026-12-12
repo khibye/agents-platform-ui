@@ -9,6 +9,7 @@ const samples = [
   ["workspace/shell", "location-ink", "f4e9e3"],
   ["foundation/global", "text-muted", "fcf8f7"],
   ["conversation/composer", "editor-hint", "fcf8f7"],
+  ["conversation/history", "history-age-ink", "ddd1db"],
 ];
 
 function luminance(hex) {

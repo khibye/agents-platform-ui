@@ -23,7 +23,7 @@
   min-inline-size: 0;
   overflow: hidden;
 }
-.historySectionHeading {
+.sidebar .historySectionHeading {
   flex: 0 0 32px;
   min-block-size: 32px;
   inline-size: 100%;
@@ -34,7 +34,18 @@
   font-weight: 550;
   text-align: start;
   color: var(--text-secondary);
-  border-radius: 7px;
+  border-radius: 6px;
+  transition: background-color var(--motion-fast) ease-out,
+    color var(--motion-fast) ease-out;
+}
+@media (hover: hover) {
+  .sidebar :where(.history:not([data-folder-dragging])) .historySectionHeading:hover {
+    background: color-mix(in srgb, var(--text-primary) 11%, transparent);
+    color: var(--text-primary);
+  }
+  :where(.history:not([data-folder-dragging])) .historySectionHeading:hover svg {
+    stroke-width: 2;
+  }
 }
 .historySectionHeading svg {
   inline-size: 12px;
@@ -101,11 +112,6 @@
 .historySectionSeparator[aria-disabled="true"]::after {
   opacity: 0.1;
 }
-.historySectionHeading[data-drop-hover="true"] {
-  outline: 1px solid var(--menu-trigger-active-ink);
-  outline-offset: -1px;
-  background: var(--menu-trigger-hover);
-}
 @media (prefers-reduced-motion: reduce) {
   .historySectionHeading svg,
   .historySectionSeparator::after {
@@ -124,11 +130,10 @@
   }
 }
 
-.sidebar .historyItem,
 .sidebar .historyItem .thread,
 .sidebar .folderRow,
 .sidebar .folderToggle {
-  border-radius: 12px;
+  border-radius: 6px;
 }
 
 .historySectionContent {

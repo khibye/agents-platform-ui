@@ -86,6 +86,7 @@ export function useFolderDrag(tree, session, chats) {
       scroll,
       hover,
       finish,
+      snapshot: () => latest.current,
       accepts: (id) => Boolean(resolveDrop(latest.current, selected, id || null)),
       activate: () => setActive(selected),
     });

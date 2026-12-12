@@ -28,6 +28,9 @@ test("delete keeps a single request pending and supports retry after an error", 
   await options.click();
   await page.getByRole("menuitem", { name: "Delete chat" }).click();
   const dialog = page.getByRole("dialog");
+  const confirm = dialog.getByRole("button", { name: "Delete chat", exact: true });
+  await expect(confirm).toHaveCSS("border-radius", "6px");
+  await expect(dialog.getByRole("button", { name: "Cancel" })).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await page.keyboard.press("Escape");
   await expect(options).toBeFocused();
   await options.click();

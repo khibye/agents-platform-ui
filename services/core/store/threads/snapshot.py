@@ -43,6 +43,8 @@ class Threads:
             "archived": bool(row["archived"]),
             "bookmarks": json.loads(row["bookmarks"]),
             "last_message_at": row["last_message_at"],
+            "last_user_message_at": row["last_user_message_at"],
+            "estimated_user_message_at": row["estimated_user_message_at"],
             "metadataRevision": row["metadata_revision"],
             "messages": message_window["messages"],
             "message_page": message_window["page"],

@@ -20,8 +20,7 @@ html[data-theme="dark"]
     .answer,
     .agent,
     .sideTitle span,
-    .request strong,
-    .platformPage h2
+    .request strong
   ) {
   color: var(--text-primary);
 }
@@ -30,7 +29,6 @@ html[data-theme="dark"]
     .wordmark svg,
     .citation a,
     .live,
-    .areaLabel,
     .glyph,
     .pinnedChatTitle .agentIdentity svg
   ) {
@@ -40,17 +38,14 @@ html[data-theme="dark"]
   :is(
     .agent small,
     .platformRow small,
-    .platformPage > p,
-    .areaLabel span,
     .location,
     .lastVisited,
     .writerHint,
-    .historyItem .ico,
+    .historyItem .ico:not(:where(.conversationMenu)),
     .option small,
     .receipt small,
     .citation span,
-    .resourceMenu,
-    .end
+    .resourceMenu
   ),
 html[data-theme="dark"]
   :is(.thread, .request small, .tools .ico) {
@@ -63,13 +58,12 @@ html[data-theme="dark"] .globalbar .tools .ico {
 html[data-theme="dark"]
   :is(
     .globalbar .tools .ico,
-    .searchTrigger,
     .composeTools button,
-    .sideTitle .ico,
-    .historyItem .ico
+    .sideTitle .ico:not(:where(.chatAgentFilterTrigger)),
+    .historyItem .ico:not(:where(.conversationMenu))
   ):is(:hover, :focus-visible) {
   color: var(--text-primary);
-  background: var(--surface-hover);
+  background: transparent;
 }
 html[data-theme="dark"] .sidebar .historyHeading .localSearch,
 html[data-theme="dark"] .recentWork .localSearch {

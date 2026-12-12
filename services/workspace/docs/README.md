@@ -41,6 +41,22 @@ Protected workspace routes require the organizational access token with the work
 
 Archiving and deletion are unavailable during a live run, approval, or unreconciled approved write. A metadata conflict requires reloading the current state.
 
+## MCP connections
+
+The browser uses the same Workspace routes for registration and per-user access. All routes require the Workspace bearer. Agent Core receives the stable connection ID as the chat model and uses the existing chat and streaming contracts.
+
+| Method | Resource | Result |
+| --- | --- | --- |
+| GET | `/v1/mcp-connections` | Discover permitted connections, public auth requirements, and a chat endpoint when available. |
+| POST | `/v1/mcp-connections/check` | Check an endpoint and auth definition. Organizational SSO confirms gateway registration and discovers tools. Personal auth returns `credentials_required` until optional check credentials are supplied. Check credentials are used for that verification only. |
+| PUT, DELETE | `/v1/mcp-connections/{id}` | Save or remove a definition. An organizational connection without a gateway registration is rejected. |
+| GET | `/v1/mcp-connections/{id}/access` | Check `ready` or `credentials_required` for the current user. |
+| PUT, DELETE | `/v1/mcp-connections/{id}/credentials` | Verify and save, or clear, the caller's credentials. Values are write-only. |
+
+The local Office Directory exercises both auth methods at `http://127.0.0.1:5180/mcp`. For personal headers, try `Authorization` with format **Bearer** and the synthetic value `office-personal-demo`. A creator's check leaves the first-use prompt in place. The local runtime returns actual results from the read-only office listing tool. The SSO path exchanges the Workspace access token at the mock AD FS token endpoint, and the protected MCP validates the separately issued Office audience.
+
+The local adapter routes only to configured mock destinations. Personal values are encrypted at rest and scoped to the verified subject and connection, with a 24-hour development lifetime. Changing the endpoint or required header names or formats invalidates saved values. For a platform deployment, supply a managed `TACT_MCP_CREDENTIAL_KEY` or use the organization's credential service behind the same interface. The integration still needs an adapter for the production registry, LiteLLM and AD FS version and audience checks, and the real Agent Core tool runtime.
+
 ## Tests
 
 ```sh

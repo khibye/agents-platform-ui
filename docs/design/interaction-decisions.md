@@ -4,6 +4,8 @@
 
 Preserve the approved resting layout, typography and palette. Motion should explain location, progress, a state change or a confirmed action. The latest user correction supersedes mechanically adding every demonstrated effect: language, appearance, composer utilities and other small icons stay fixed under the pointer. Do not put marketing effects on consequential approvals. Keep token-based colors, dictionary-owned language and reduced-motion support.
 
+Apply this standard on every surface, including navigation, search and History, forms, settings, dialogs, chat controls, and new integration flows. Keep the response immediate and let any motion track a real state change. Reduced motion applies CSS state changes immediately across the app, including the final layout and opacity of disclosures.
+
 ## Original references: 23 demonstrated ideas
 
 The thirteen examples in the first reel and ten demonstrated principles in the second are accounted for below. The second contains nine numbered tips plus an unnumbered frequency-of-use comparison; its advertised numbered tenth tip is withheld behind a DM request. Do not claim that withheld content was reviewed.
@@ -49,3 +51,7 @@ The public profile exposed four reels and one carousel. Show more required sign-
 ## Verification
 
 Maintain concrete run results in WORKSPACE-BRIEF.md. Browser regressions cover stationary utility glyphs, reduced motion, forced colors, restrained primary-card feedback, current-page retargeting, approval acknowledgement, queue tracking and transcript disclosure continuity in English/Hebrew. Unit checks cover count retargeting, contracts, transport recovery, dictionaries and shared palette ownership.
+
+## Frequent controls and chat entry
+
+Keep wide rows anchored on press. Use tonal hover and pressed states, a small arrow movement only on hover-capable devices, and a short eased arrival for a chat opened from Recent. The age and More share one slot. The outgoing element clears immediately and the incoming one fades in over 68 ms without waiting on a second transition. When a menu is closing, hold the dots until the menu exits. Keep all position changes off under reduced motion. [IBM Carbon motion](https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview), [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/motion), [W3C guidance on animation from interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html).

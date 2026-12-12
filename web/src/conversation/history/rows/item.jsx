@@ -1,4 +1,8 @@
 import React from "react";
+import { useWorkspace } from "../../../shell/state/context";
+import { useLocale } from "../../../i18n";
+import { AgentAvatar } from "../../../ui/icons/agent-avatar/AgentAvatar";
+import { ChatAge } from "./age/ChatAge";
 import { RunMark, useRowStatus } from "./status/RunMark";
 import { Actions } from "../../../ui/controls/menu/Actions.jsx";
 import { EditableTitle } from "../../../ui/titles/heading/EditableTitle.jsx";
@@ -15,7 +19,11 @@ export function HistoryItem({
   options,
   drag,
 }) {
+  const { session } = useWorkspace();
+  const { locale } = useLocale();
+  const agent = session.agents.find(item => item.id === chat.agentId);
   const status = useRowStatus(chat, t);
+  const sentAt = chat.lastUserMessageAt || chat.estimatedUserMessageAt;
   async function save(title) {
     if (await rename(chat, title)) editRow(null);
   }
@@ -60,16 +68,20 @@ export function HistoryItem({
           onDragStart={(event) => event.preventDefault()}
           onClick={() => select(chat.id)}
         >
+          <AgentAvatar image={agent?.image} fallback={null} name={agent?.names?.[locale] || agent?.name} />
           <ListTitle title={chat.title} />
           {status && <RunMark state={chat.state} />}
         </button>
       )}
       {!editing && (
-        <Actions
-          historyRow
-          label={t("chat:thread.optionsFor", { title: chat.title })}
-          items={options(chat, true)}
-        />
+        <>
+          <ChatAge timestamp={sentAt} estimated={!chat.lastUserMessageAt} />
+          <Actions
+            historyRow
+            label={t("chat:thread.optionsFor", { title: chat.title })}
+            items={options(chat, true)}
+          />
+        </>
       )}
     </div>
   );

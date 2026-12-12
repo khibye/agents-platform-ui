@@ -3,7 +3,9 @@ CREATE TABLE IF NOT EXISTS threads (
  archived INTEGER NOT NULL DEFAULT 0,bookmarks TEXT NOT NULL DEFAULT '[]',
  metadata_revision INTEGER NOT NULL DEFAULT 0, queue_revision INTEGER NOT NULL DEFAULT 0,
  queue_paused INTEGER NOT NULL DEFAULT 0,
- created_at INTEGER NOT NULL,last_message_at INTEGER NOT NULL, PRIMARY KEY(owner,id)
+ created_at INTEGER NOT NULL,last_message_at INTEGER NOT NULL,last_user_message_at INTEGER,
+ estimated_user_message_at INTEGER,
+ PRIMARY KEY(owner,id)
 );
 CREATE TABLE IF NOT EXISTS runs (
  id TEXT PRIMARY KEY,owner TEXT NOT NULL,thread_id TEXT NOT NULL,status TEXT NOT NULL,

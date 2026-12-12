@@ -2,12 +2,12 @@ import { expect, test } from "../../../../../coverage/fixture";
 import { prepareCandidate } from "../../../visual/reference/states";
 
 const labels = {
-  en: ["Skip to content", "Pages", "Notifications"],
-  he: ["דילוג לתוכן", "דפים", "התראות"],
+  en: ["Skip to content", "Pages", "Connected systems"],
+  he: ["דילוג לתוכן", "דפים", "מערכות מחוברות"],
 } as const;
 
 for (const language of ["en", "he"] as const) {
-  const [skip, pages, notifications] = labels[language];
+  const [skip, pages, connections] = labels[language];
   test(`${language} first Tab skips navigation without changing the route`, async ({
     page,
   }) => {
@@ -28,18 +28,18 @@ for (const language of ["en", "he"] as const) {
     page,
   }) => {
     await prepareCandidate(page, { language, dark: true }, "mobile");
-    await page.setViewportSize({ width: 400, height: 290 });
+    await page.setViewportSize({ width: 400, height: 245 });
     const name = { name: pages, exact: true };
     const toggle = page.getByRole("button", name);
     const nav = page.getByRole("navigation", name);
     await toggle.click();
     await expect(nav).toBeInViewport({ ratio: 1 });
-    const last = nav.getByRole("link", { name: notifications, exact: true });
+    const last = nav.getByRole("link", { name: connections, exact: true });
     await last.scrollIntoViewIfNeeded();
     await expect(last).toBeInViewport({ ratio: 1 });
     expect(await nav.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
     await last.click();
-    await expect(page).toHaveURL(/notifications$/);
+    await expect(page).toHaveURL(/connections$/);
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     const buttons = await page
       .locator(".globalbar button:visible")

@@ -1,7 +1,14 @@
 import { touchHold } from './input/touch-hold.js';
 import { edgeVelocity } from './policy.js';
 
-export function trackFolderDrag(event, { scroll, activate, hover, finish, accepts }) {
+function dropElement(hit) {
+  const zone = hit?.closest('[data-folder-drop], .folderBranch');
+  return zone?.matches('.folderBranch')
+    ? zone.querySelector(':scope > [data-folder-drop]')
+    : zone;
+}
+
+export function trackFolderDrag(event, { scroll, activate, hover, finish, accepts, snapshot }) {
   const origin = { x: event.clientX, y: event.clientY };
   let point = origin,
     active = false,
@@ -11,10 +18,14 @@ export function trackFolderDrag(event, { scroll, activate, hover, finish, accept
     direction = 0;
   const pointerId = event.pointerId;
   const touch = event.pointerType === 'touch';
+  const rail = scroll.current;
+  let lastZone, lastSnapshot;
   function begin() {
     if (!stopped && !active) {
       active = true;
+      rail?.setAttribute('data-folder-dragging', '');
       activate();
+      frame = requestAnimationFrame(tick);
     }
   }
   const clearHold = touchHold(event, begin, () => active);
@@ -25,31 +36,39 @@ export function trackFolderDrag(event, { scroll, activate, hover, finish, accept
       abort();
     }
   };
-  function locate() {
-    const element = document.elementFromPoint(point.x, point.y)?.closest('[data-folder-drop]');
-    const next = element && scroll.current?.contains(element) ? element : null;
-    if (target !== next) {
-      target?.removeAttribute('data-drop-hover');
-      target = next && accepts(next.dataset.folderDrop) ? next : null;
-      target?.setAttribute('data-drop-hover', 'true');
-      hover(target?.dataset.folderDrop);
-    }
+  function locate(hit, recheck = false) {
+    const element = dropElement(hit);
+    const state = snapshot();
+    if (!recheck && lastZone === element && lastSnapshot === state) return;
+    lastZone = element;
+    lastSnapshot = state;
+    const next = element && rail?.contains(element) && accepts(element.dataset.folderDrop) ? element : null;
+    if (target === next) return;
+    target?.removeAttribute('data-drop-hover');
+    target = next;
+    target?.setAttribute('data-drop-hover', 'true');
+    hover(target?.dataset.folderDrop);
   }
   function tick() {
     if (stopped) return;
-    if (active && scroll.current) {
+    if (rail) {
       const label = document.querySelector('[data-folder-drag-label]');
       if (label) {
-        label.style.left = Math.min(point.x + 12, window.innerWidth - label.offsetWidth - 8) + 'px';
-        label.style.top = Math.min(point.y + 12, window.innerHeight - label.offsetHeight - 8) + 'px';
+        const x = Math.min(point.x + 12, window.innerWidth - label.offsetWidth - 8);
+        const y = Math.min(point.y + 12, window.innerHeight - label.offsetHeight - 8);
+        label.style.transform = `translate3d(${x}px,${y}px,0)`;
+        label.style.visibility = 'visible';
       }
-      const inner = document
-        .elementFromPoint(point.x, point.y)
-        ?.closest('.historySectionBody, .historyFolders');
-      const container = inner && scroll.current.contains(inner) ? inner : scroll.current;
+      const hit = document.elementFromPoint(point.x, point.y);
+      const inner = hit?.closest('.historySectionBody, .historyFolders');
+      const container = inner && rail.contains(inner) ? inner : rail;
       const velocity = edgeVelocity(point, container.getBoundingClientRect());
-      if (Math.sign(velocity) === direction) container.scrollTop += velocity;
-      locate();
+      if (velocity && Math.sign(velocity) === direction) {
+        container.scrollTop += velocity;
+        locate(document.elementFromPoint(point.x, point.y));
+      } else {
+        locate(hit);
+      }
     }
     frame = requestAnimationFrame(tick);
   }
@@ -61,16 +80,14 @@ export function trackFolderDrag(event, { scroll, activate, hover, finish, accept
     const distance = Math.hypot(point.x - origin.x, point.y - origin.y);
     if (!active && touch && distance > 8) return abort();
     if (!active && !touch && distance >= 6) begin();
-    if (active) {
-      next.preventDefault();
-      locate();
-    }
+    if (active) next.preventDefault();
   }
   function end(drop) {
     if (stopped) return;
     stopped = true;
     cancelAnimationFrame(frame);
     clearHold();
+    rail?.removeAttribute('data-folder-dragging');
     target?.removeAttribute('data-drop-hover');
     window.removeEventListener('pointermove', move);
     window.removeEventListener('pointerup', release);
@@ -91,7 +108,7 @@ export function trackFolderDrag(event, { scroll, activate, hover, finish, accept
     if (next.pointerId !== pointerId) return;
     if (active) {
       point = { x: next.clientX, y: next.clientY };
-      locate();
+      locate(document.elementFromPoint(point.x, point.y), true);
     }
     end(true);
   }
@@ -100,6 +117,5 @@ export function trackFolderDrag(event, { scroll, activate, hover, finish, accept
   window.addEventListener('pointercancel', abort);
   window.addEventListener('blur', abort);
   window.addEventListener('keydown', key);
-  frame = requestAnimationFrame(tick);
   return abort;
 }

@@ -3,7 +3,7 @@ from pathlib import Path
 from sqlalchemy import create_engine, select
 from sqlalchemy.engine import make_url
 
-from .schema import preferences, versions
+from .schema import mcp_connections, mcp_credentials, preferences, versions
 
 
 class WorkspaceDatabase:
@@ -26,11 +26,19 @@ class WorkspaceDatabase:
                 db.exec_driver_sql("BEGIN IMMEDIATE")
             versions.create(db, checkfirst=True)
             applied = set(db.scalars(select(versions.c.revision)))
-            if applied - {1}:
+            if applied - {1, 2, 3}:
                 raise RuntimeError("Workspace database requires a newer application version.")
             if 1 not in applied:
                 preferences.create(db)
                 db.execute(versions.insert().values(revision=1))
+            if 2 not in applied:
+                mcp_connections.create(db)
+                mcp_credentials.create(db)
+                db.execute(versions.insert().values(revision=2))
+            elif 3 not in applied:
+                db.exec_driver_sql("ALTER TABLE workspace_mcp_connections ADD COLUMN owner_upn VARCHAR(512)")
+            if 3 not in applied:
+                db.execute(versions.insert().values(revision=3))
 
     def close(self):
         self.engine.dispose()

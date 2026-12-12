@@ -1,0 +1,67 @@
+.platformRow :is(.notificationSwitch, .notificationRecheck) {
+  flex: none;
+  margin-inline-start: auto;
+  min-block-size: 44px;
+}
+.platformRow .notificationSwitch {
+  inline-size: 44px;
+  padding: 0;
+}
+.platformRow .notificationSwitch,
+.platformRow .notificationSwitch:hover {
+  background: transparent;
+}
+.platformRow .notificationSwitch:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.notificationTrack {
+  box-sizing: border-box;
+  position: relative;
+  inline-size: 36px;
+  block-size: 20px;
+  border: 1px solid var(--text-muted);
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  background: var(--surface-panel);
+}
+.notificationTrack::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.notificationSwitch[aria-checked="true"] .notificationTrack {
+  background: var(--text-accent);
+  border-color: var(--text-accent);
+  color: var(--surface-canvas);
+}
+.notificationSwitch[aria-checked="true"] .notificationTrack::before {
+  inset-inline-start: calc(100% - 15px);
+}
+.notificationSwitch[aria-disabled="true"] .notificationTrack {
+  opacity: 0.65;
+}
+.platformRow .notificationRecheck {
+  padding-inline: 8px;
+  color: var(--text-accent);
+  font-size: 12px;
+}
+.desktopNotificationSetting small.notificationError {
+  color: var(--danger-ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .notificationTrack {
+    transition: background-color var(--motion-fast), border-color var(--motion-fast), opacity var(--motion-fast);
+  }
+  .notificationTrack::before {
+    transition: inset-inline-start var(--motion-interaction) ease-out, background-color var(--motion-fast), scale var(--motion-fast);
+  }
+  .notificationSwitch:not([aria-disabled="true"]):active .notificationTrack::before {
+    scale: 0.88;
+  }
+}

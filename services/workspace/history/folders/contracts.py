@@ -37,3 +37,14 @@ class FolderPatch(FolderFields):
 class Folder(FolderCreate):
     id: FolderId
     revision: int
+
+
+class FolderDeletePreview(Contract):
+    scope: str
+    folders: int
+    chats: int
+
+
+class FolderDeleteResult(Contract):
+    deleted_chat_ids: list[str]
+    deleted_folder_ids: list[FolderId]

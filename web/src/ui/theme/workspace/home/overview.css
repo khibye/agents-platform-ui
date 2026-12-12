@@ -1,3 +1,16 @@
+/* Keep page alignment when content expands past a classic scrollbar. */
+html:has(.workspaceOverview) {
+  overflow-y: scroll;
+}
+html:has(.connectionsPage) {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+/* The root already reserves scrollbar space while the dialog locks the body. */
+html:has(:is(.workspaceOverview, .connectionsPage)) body[data-scroll-locked] {
+  margin-right: 0 !important;
+}
+
 .resumeRow svg:last-child {
   width: 14px;
   margin-inline-start: auto;
@@ -20,6 +33,35 @@
   justify-content: start;
   padding: 11px 9px;
   margin-top: 6px;
+}
+.recentWork button.recentChatRow {
+  border-radius: 6px;
+}
+.recentChatRow svg:last-child {
+  transition: color var(--motion-fast), translate var(--motion-fast) ease-out;
+}
+.recentChatRow:dir(rtl) svg:last-child {
+  scale: -1 1;
+}
+@media (hover: hover) {
+  .workspaceOverview .recentWork button.recentChatRow:hover {
+    background: color-mix(in srgb, var(--text-primary) 9%, transparent);
+    color: var(--text-primary);
+  }
+  .recentChatRow:hover svg:last-child {
+    color: var(--text-accent);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .recentChatRow:hover svg:last-child {
+    translate: 2px -1px;
+  }
+  .recentChatRow:dir(rtl):hover svg:last-child {
+    translate: -2px -1px;
+  }
+}
+.workspaceOverview .recentWork button.recentChatRow:active {
+  background: color-mix(in srgb, var(--text-primary) 15%, transparent);
 }
 .resourceMenu summary {
   display: flex;

@@ -137,6 +137,15 @@ def test_obo_audience_and_actor(http):
         http.post("/token", data=exchange | {"assertion": r.json()["access_token"]}).status_code
         == 400
     )
+    office = http.post("/token", data=exchange | {"resource": "office-directory"})
+    assert office.status_code == 200
+    office_token = office.json()["access_token"]
+    delegated = jwt.decode(office_token, key, algorithms=["RS256"], audience="office-directory")
+    assert delegated["sub"] == claims["sub"]
+    assert delegated["act"]["sub"] == "tact-gateway"
+    assert delegated["scope"] == "office-directory"
+    with pytest.raises(jwt.InvalidAudienceError):
+        jwt.decode(office_token, key, algorithms=["RS256"], audience="bookstore")
 
 
 def test_source_app_receives_own_audience(http):

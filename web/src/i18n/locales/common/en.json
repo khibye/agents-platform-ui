@@ -36,7 +36,15 @@
     "signIn": "Sign in with organization"
   },
   "agents": {
+    "connectNamed": "Connect to {{name}}",
+    "checkingConnection": "Checking your connection…",
+    "connectionUnavailable": "This connection couldn’t be checked.",
+    "personalCredentials": "Enter your credentials for this system.",
+    "credentialRejected": "The credentials couldn’t be verified. Check the values and try again.",
+    "connect": "Connect",
+    "reconnect": "Connect to this system to continue.",
     "directory": "Agent directory",
+    "previewAgent": "Preview agent · Chat unavailable",
     "unavailable": "Unavailable"
   },
   "brand": {

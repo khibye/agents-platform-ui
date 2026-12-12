@@ -9,6 +9,7 @@ SERVICES = (
     ("identity", 8100, "services.identity.app"),
     ("bookstore", 5174, "services.bookstore.app"),
     ("mcp", 8103, "services.bookstore.mcp.app"),
+    ("office", 5180, "services.mock_mcp.app"),
     ("gateway", 8102, "services.gateway.app"),
     ("core", 8000, "services.core.app"),
     ("workspace", 8101, "services.workspace.app"),

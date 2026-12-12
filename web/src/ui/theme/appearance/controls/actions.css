@@ -33,17 +33,6 @@ html[data-theme="dark"] .sheet .deleteNote,
 html[data-theme="dark"] .sheet .panelTitle .ico {
   color: var(--text-secondary);
 }
-html[data-theme="dark"] .sheet .confirmButtons [data-cancel] {
-  background: var(--delete-cancel-surface);
-  color: var(--text-primary);
-}
-html[data-theme="dark"] .sheet .confirmButtons [data-cancel]:where(:not(:disabled, [aria-disabled="true"])):hover {
-  background: var(--delete-cancel-hover-surface);
-}
-html[data-theme="dark"] .sheet .confirmButtons .destructive {
-  background: var(--delete-confirm-surface);
-  color: var(--delete-confirm-ink);
-}
 html[data-theme="dark"] .veil {
   background: var(--veil-surface);
 }
@@ -68,13 +57,9 @@ html[data-theme="dark"]
   color: var(--text-primary);
   border-color: var(--border-subtle);
 }
-html[data-theme="dark"] :is(.deleteSymbol, .destructive) {
+html[data-theme="dark"] .deleteSymbol {
   color: var(--danger-ink);
   background: var(--delete-icon-surface);
-}
-html[data-theme="dark"] .deleteDialog .confirmButtons .destructive:where(:not(:disabled, [aria-disabled="true"])):hover {
-  background: var(--delete-confirm-hover-surface);
-  color: var(--delete-confirm-hover-ink);
 }
 html[data-theme="dark"]
   :is(

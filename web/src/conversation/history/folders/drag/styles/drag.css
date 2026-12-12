@@ -1,8 +1,5 @@
-:is(.historyItem, .folderRow)[data-dragging='true'] {
+:is(.historyItem, .folderRow):is([data-dragging='true'], [data-moving='true']) {
   opacity: 0.5;
-}
-:is(.historyItem, .folderRow)[data-moving='true'] {
-  opacity: 0.6;
 }
 .historyItem:has(.thread) {
   cursor: grab;
@@ -13,31 +10,62 @@
 .historyItem .thread {
   cursor: inherit;
 }
-.folderRow[data-drop-hover='true'],
-.historySectionHeading[data-drop-hover='true'] {
-  outline: 1px solid var(--menu-trigger-active-ink);
-  outline-offset: -2px;
-  background: var(--menu-trigger-hover);
+.history[data-folder-dragging] {
+  cursor: grabbing;
+}
+.history[data-folder-dragging] :is(.folderRow, .folderToggle, .historyItem, .historySectionHeading) {
+  cursor: inherit;
+}
+.history[data-folder-dragging] :is(.folderRow, .historySectionHeading, .historyItem:not(.current)):is(:hover, :focus-within) {
+  background: transparent;
+}
+.history[data-folder-dragging] :is(.historyItem, .folderRow) .conversationMenu {
+  opacity: 0;
+}
+.history[data-folder-dragging] .historyChatAge {
+  opacity: 1;
+}
+:is(.folderRow, .historySectionHeading[data-folder-drop]) {
+  position: relative;
+}
+:is(.folderRow, .historySectionHeading[data-folder-drop])::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 8px;
+  inline-size: 2px;
+  border-radius: 1px;
+  background: var(--menu-trigger-active-ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-fast) ease-out;
+}
+:is(.folderRow, .historySectionHeading[data-folder-drop])[data-drop-hover='true']::before {
+  opacity: 1;
+}
+.folderRow[data-drop-hover='true'] + .folderReveal > .folderRevealBody > .folderChildren::before {
+  background: color-mix(in srgb, var(--menu-trigger-active-ink) 55%, var(--border-subtle));
 }
 .history {
   position: relative;
 }
 @media (forced-colors: active) {
-  .folderRow[data-drop-hover='true'],
-  .historySectionHeading[data-drop-hover='true'] {
-    outline-color: Highlight;
+  :is(.folderRow, .historySectionHeading[data-folder-drop])[data-drop-hover='true']::before {
+    forced-color-adjust: none;
+    background: Highlight;
   }
 }
 
 .folderDragLabel {
   position: fixed;
-  left: -1000px;
-  top: -1000px;
+  left: 0;
+  top: 0;
+  visibility: hidden;
   z-index: 200;
   pointer-events: none;
   max-inline-size: min(220px, calc(100vw - 24px));
   padding: 7px 12px;
-  border-radius: var(--radius-pill);
+  border-radius: 6px;
   background: var(--surface-panel);
   color: var(--text-secondary);
   box-shadow: var(--stop-shadow);
@@ -59,14 +87,8 @@
   }
 }
 @keyframes folderChatArrived {
-  from {
-    opacity: 0.55;
-    transform: translateY(2px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0.5; }
+  to { opacity: 1; }
 }
 
 .folderRow {

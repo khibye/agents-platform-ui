@@ -13,8 +13,8 @@ test("Chats reopens a saved thread after visiting another page", async ({
   const current = navigation.locator('[aria-current="page"]');
   await expect(current).toHaveAccessibleName(conversations.name);
   const savedThread = new URL(page.url()).hash.split("/").at(-1);
-  await navigation.getByRole("link", { name: "Notifications", exact: true }).click();
-  await expect(current).toHaveAccessibleName("Notifications");
+  await navigation.getByRole("link", { name: "Connected systems", exact: true }).click();
+  await expect(current).toHaveAccessibleName("Connected systems");
   await navigation.getByRole("link", conversations).click();
   expect(new URL(page.url()).hash.split("/").at(-1)).toBe(savedThread);
   await expect(current).toHaveAccessibleName(conversations.name);

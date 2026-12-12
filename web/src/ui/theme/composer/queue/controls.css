@@ -28,9 +28,16 @@
   inline-size: 26px;
   block-size: 24px;
 }
-.queueFrame button:enabled:is(:hover, :focus-visible) {
-  color: var(--text-accent);
-  background: color-mix(in srgb, var(--text-accent) 10%, transparent);
+.queueFrame button:enabled:is(:hover, :active, :focus-visible, [aria-pressed="true"]) {
+  color: var(--utility-emphasis-ink);
+  background: transparent;
+  box-shadow: none;
+}
+.queueFrame button:enabled:is(:hover, :active, :focus-visible, [aria-pressed="true"]) > svg {
+  stroke-width: var(--utility-emphasis-stroke);
+}
+.queueFrame button:enabled:active > svg {
+  stroke-width: var(--utility-pressed-stroke);
 }
 [dir='rtl'] .queueActions .lucide-corner-up-right { transform: scaleX(-1); }
 @media (hover: hover) {

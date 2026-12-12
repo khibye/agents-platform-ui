@@ -31,7 +31,7 @@ test("an agent chooser fits a short window and can scroll to its last entry", as
   await page.setViewportSize({ width: 480, height: 190 });
   const workspace = new Workspace(page);
   await workspace.open();
-  await page.getByRole("button", { name: /^Single agent/ }).click();
+  await page.getByRole("button", { name: /^Start a chat/ }).click();
   const chooser = page.getByRole("dialog");
   await expect(chooser).toBeInViewport({ ratio: 1 });
   await chooser.getByRole("button").last().scrollIntoViewIfNeeded();

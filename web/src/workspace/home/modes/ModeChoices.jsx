@@ -8,7 +8,7 @@ export function ModeChoices({ open, visit }) {
     <div className="modeChoices">
       <ModeCard
         icon={Blocks}
-        name={t('workspace:home.single')}
+        name={t('workspace:home.startChat')}
         description={t('workspace:home.singleDetail')}
         onSelect={() => open('Agents')}
       />

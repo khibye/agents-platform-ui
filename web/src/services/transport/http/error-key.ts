@@ -19,6 +19,8 @@ export function errorKey(error: unknown, scope?: string): string {
     case 409:
     case 412:
       return scope === 'folders' ? 'errors:service.folderConflict' : 'errors:service.conflict';
+    case 428:
+      return 'common:agents.reconnect';
     case 429:
       return 'errors:service.rateLimited';
     case null:

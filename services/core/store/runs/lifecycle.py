@@ -32,9 +32,20 @@ def add_message(db, run, role, text, result=None, decision=None):
         "INSERT INTO messages VALUES(?,?,?,?,?,?)",
         (new_id(), run["id"], role, text, dump(result) if result else None, decision),
     )
+    sent_at = now_ms()
+    user_sent_at = sent_at if role == "user" else None
     db.execute(
-        "UPDATE threads SET last_message_at=? WHERE owner=? AND id=?",
-        (now_ms(), run["owner"], run["thread_id"]),
+        """UPDATE threads SET last_message_at=:sent_at,
+           last_user_message_at=COALESCE(:user_sent_at,last_user_message_at),
+           estimated_user_message_at=CASE WHEN :user_sent_at IS NULL
+                                          THEN estimated_user_message_at END
+           WHERE owner=:owner AND id=:thread""",
+        {
+            "sent_at": sent_at,
+            "user_sent_at": user_sent_at,
+            "owner": run["owner"],
+            "thread": run["thread_id"],
+        },
     )
 
 

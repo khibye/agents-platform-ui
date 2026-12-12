@@ -34,7 +34,7 @@ export class Workspace {
   }
 
   async newConversation() {
-    await this.page.getByRole("button", { name: /^Single agent/ }).click();
+    await this.page.getByRole("button", { name: /^Start a chat/ }).click();
     const chooser = this.page.getByRole("dialog");
     await chooser.getByRole("button", { name: /Bookstore/i }).click();
     await expect(this.editor).toBeFocused();

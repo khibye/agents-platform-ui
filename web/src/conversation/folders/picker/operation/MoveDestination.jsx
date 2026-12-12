@@ -31,7 +31,7 @@ export function MoveDestination({
       <DestinationBrowser {...{ folders, current, selected, select, busy, locale, t, topLevel }} />
       {failed && <p role="alert">{t(error || 'errors:service.unavailable')}</p>}
       <div className="confirmButtons folderMoveConfirm">
-        <button type="button" disabled={busy} onClick={close}>
+        <button className="taskButton" data-tone="quiet" type="button" disabled={busy} onClick={close}>
           {t('folders:cancel')}
         </button>
         <button type="submit" disabled={busy || !canMove}>

@@ -5,7 +5,7 @@ export const names = {
   b: 'B Library',
   bc: 'Nested collection with a long descriptive folder name',
 };
-export async function install(page: Page, language = 'en') {
+export async function install(page: Page, language = 'en', initialFolder: string | null = null) {
   let folders = [
     { id: 'a', name: names.a, parent_id: null as string | null, revision: 0 },
     { id: 'ac', name: names.ac, parent_id: 'a', revision: 0 },
@@ -16,7 +16,7 @@ export async function install(page: Page, language = 'en') {
     id: 'managed-chat',
     title: 'Managed saved chat',
     agent_id: 'bookstore',
-    folder_id: null as string | null,
+    folder_id: initialFolder,
     last_message_at: 1764162000000,
     messages: [],
     queue: [],
@@ -24,7 +24,9 @@ export async function install(page: Page, language = 'en') {
     cursor: 0,
     revision: 0,
   };
-  const writes: { method: string; id: string; body: any }[] = [];
+  const writes: { method: string; id: string; body: any; query: URLSearchParams }[] = [];
+  let chatPresent = true;
+  let previewCalls = 0;
   let hold: Promise<void> | null = null,
     fail = false;
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -35,18 +37,31 @@ export async function install(page: Page, language = 'en') {
   );
   await page.route(
     (url) => url.pathname === '/v1/threads',
-    (route) => route.fulfill({ json: { threads: [chat], folders } }),
+    (route) => route.fulfill({ json: { threads: chatPresent ? [chat] : [], folders } }),
+  );
+  await page.route('**/v1/folders/*/delete-preview?*', (route) =>
+    route.fulfill({ json: { scope: 'scope-' + ++previewCalls, folders: 2, chats: 1 } }),
   );
   await page.route(/\/v1\/(folders\/[^/?]+|threads\/managed-chat)(\?.*)?$/, async (route) => {
     const request = route.request(),
-      id = new URL(request.url()).pathname.split('/').at(-1)!;
-    if (request.method() === 'GET') return route.fulfill({ json: chat });
+      url = new URL(request.url()),
+      id = url.pathname.split('/').at(-1)!;
+    if (request.method() === 'GET') return chatPresent
+      ? route.fulfill({ json: chat })
+      : route.fulfill({ status: 404, json: { detail: 'Not found' } });
     const body = request.method() === 'DELETE' ? {} : request.postDataJSON();
-    writes.push({ method: request.method(), id, body });
+    writes.push({ method: request.method(), id, body, query: url.searchParams });
     if (hold) await hold;
     if (fail) return route.fulfill({ status: 409, json: { detail: 'Conflict' } });
     if (id === chat.id) chat = { ...chat, folder_id: body.folder_id, revision: chat.revision + 1 };
-    else if (request.method() === 'DELETE') {
+    else if (request.method() === 'DELETE' && url.searchParams.get('recursive') === 'true') {
+      const removed = new Set([id]);
+      for (const folder of folders) if (folder.parent_id && removed.has(folder.parent_id)) removed.add(folder.id);
+      folders = folders.filter((folder) => !removed.has(folder.id));
+      const removedChat = chat.folder_id && removed.has(chat.folder_id);
+      if (removedChat) chatPresent = false;
+      return route.fulfill({ json: { deleted_chat_ids: removedChat ? [chat.id] : [], deleted_folder_ids: [...removed] } });
+    } else if (request.method() === 'DELETE') {
       const source = folders.find((item) => item.id === id)!;
       folders = folders
         .filter((item) => item.id !== id)
@@ -67,6 +82,7 @@ export async function install(page: Page, language = 'en') {
   await expect(page.locator('.historyItem .thread')).toBeVisible();
   return {
     writes,
+    previewCalls: () => previewCalls,
     fail: (value: boolean) => {
       fail = value;
     },

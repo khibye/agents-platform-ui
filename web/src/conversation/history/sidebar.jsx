@@ -12,28 +12,30 @@ import { DragFeedback } from "./folders/drag/view/Feedback";
 import "./folders/styles/tree.css";
 import "./folders/styles/forms.css";
 
+function sectionFor(target, chats, folders) {
+  if (target?.kind === "folder") return 0;
+  const chat = chats.find((row) => row.id === target?.id);
+  if (!chat) return null;
+  if (chat.archived) return 2;
+  return folders.some((folder) => folder.id === chat.folderId) ? 0 : 1;
+}
+
 export function Sidebar(history) {
   const { t, chats, selected, searching, query, empty, historyTarget } = history;
   const { locale } = useLocale();
-  const { session } = useWorkspace();
+  const { session, agentFilter } = useWorkspace();
+  const filtering = agentFilter.chosen.length > 0;
+  const visibleChats = agentFilter.matches;
   const tree = useFolderTree(
     session.folders,
-    chats,
+    visibleChats,
     selected,
     locale,
     searching ? query : "",
     historyTarget,
   );
   const drag = useFolderDrag(tree, session, chats);
-  const targetChat = historyTarget?.kind === "chat"
-    ? chats.find((chat) => chat.id === historyTarget.id && !chat.archived)
-    : null;
-  const filedTarget = targetChat && session.folders.some(
-    (folder) => folder.id === targetChat.folderId,
-  );
-  const targetSection = historyTarget?.kind === "folder" || filedTarget
-    ? 0
-    : targetChat && 1;
+  const targetSection = sectionFor(historyTarget, visibleChats, session.folders);
   const noMatches =
     tree.searchActive &&
     !tree.index.children(null).length &&
@@ -44,9 +46,9 @@ export function Sidebar(history) {
       className="sidebar"
       aria-label={t("chat:history.title")}
     >
-      <HistoryControls {...history} newFolder={() => tree.create(null)} />
+      <HistoryControls {...history} agentFilter={agentFilter} newFolder={() => tree.create(null)} />
       <FolderProvider value={{ tree, session, history, drag }}>
-        <div className="history" ref={drag.scroll}>
+        <div className="history" data-searching={tree.searchActive || undefined} ref={drag.scroll}>
           <DragFeedback drag={drag} />
           <HistorySections
             subject={history.account.subject}
@@ -72,7 +74,10 @@ export function Sidebar(history) {
                       chats={tree.index.conversations(null)}
                       history={history}
                     />
-                    {empty && !tree.searchActive && (
+                    {!tree.searchActive && filtering && !visibleChats.some(chat => !chat.archived) && (
+                      <small>{t("chat:history.noMatches")}</small>
+                    )}
+                    {empty && !tree.searchActive && !filtering && (
                       <small>{t("workspace:home.empty")}</small>
                     )}
                   </>
@@ -81,7 +86,7 @@ export function Sidebar(history) {
               {
                 key: "archived",
                 label: t("chat:history.archived"),
-                content: <ArchivedRows query={searching ? query : ""} />,
+                content: <ArchivedRows query={searching ? query : ""} visibleChats={visibleChats} filtering={filtering} />,
               },
             ]}
           />

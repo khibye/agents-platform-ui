@@ -1,61 +1,24 @@
 {
   "destinations": {
     "Orchestration": "תזמור",
-    "Notifications": "התראות",
     "Connections": "מערכות מחוברות",
-    "Preferences": "העדפות",
     "Workspace": "סביבת עבודה",
     "Single agent": "צ'אטים"
   },
-  "screens": {
-    "Orchestration": {
-      "title": "תדריך יום שני",
-      "subtitle": "נתונים עדכניים והתכתבויות אחרונות בתדריך אחד.",
-      "section": "תוכנית המתזמר",
-      "rows": {
-        "performance": {
-          "title": "בדיקת הביצועים השבועיים",
-          "detail": "סוכן אנליטיקה · השוואה לשבוע שעבר",
-          "value": "1"
-        },
-        "correspondence": {
-          "title": "איתור התכתבויות רלוונטיות",
-          "detail": "סוכן דואר · איסוף הקשר",
-          "value": "2"
-        },
-        "briefing": {
-          "title": "הכנת התדריך",
-          "detail": "מתזמר · הצלבת ממצאים וצירוף מקורות",
-          "value": "3"
-        }
-      },
-      "label": "תדריך יום שני"
-    },
-    "Preferences": {
-      "title": "העדפות",
-      "subtitle": "ההגדרות האישיות שלך.",
-      "section": "תצוגה וחשבון",
-      "rows": {
-        "language": {
-          "title": "שפת הממשק",
-          "detail": "בחירת שפה בסרגל העליון"
-        },
-        "appearance": {
-          "title": "מראה",
-          "detail": "בחירת ערכת נושא בסרגל העליון"
-        },
-        "account": {
-          "title": "כניסה ארגונית"
-        }
-      },
-      "label": "העדפות"
-    }
+  "orchestration": {
+    "soon": "בקרוב",
+    "title": "כמה סוכנים. תשובה אחת.",
+    "summary": "התזמור מפעיל סוכנים מומחים ככלים, אוסף מידע ממערכות מחוברות ומחבר את הממצאים לתשובה אחת."
   },
   "home": {
     "single": "סוכן יחיד",
+    "startChat": "פתיחת צ׳אט",
     "singleDetail": "בחירת מומחה למערכת אחת",
     "orchestrationDetail": "תיאום עבודה בין מערכות",
     "recent": "צ'אטים אחרונים",
+    "searchResults": "תוצאות חיפוש",
+    "searchLocation": "בתיקייה",
+    "searchEmpty": "לא נמצאו צ'אטים או תיקיות תואמים.",
     "search": "חיפוש",
     "empty": "הצ'אטים שלך יופיעו כאן.",
     "noMatch": "אין צ'אטים תואמים",
@@ -64,13 +27,109 @@
     "chooserMany": "עבודה משותפת בין סוכנים ומערכות.",
     "closeSearch": "סגירת חיפוש הצ'אטים"
   },
+  "usedAgents": {
+    "title": "סוכנים שהשתמשת בהם",
+    "search": "חיפוש סוכנים שהשתמשת בהם",
+    "closeSearch": "סגירת חיפוש הסוכנים",
+    "empty": "לא נמצאו סוכנים תואמים.",
+    "chats_one": "צ׳אט אחד",
+    "chats_other": "{{count, number}} צ׳אטים"
+  },
   "status": {
-    "preview": "תצוגה מקדימה",
-    "connected": "{{name}} · מחובר",
-    "signIn": "כניסה ארגונית",
-    "light": "בהיר",
-    "dark": "כהה",
-    "language": "עברית"
+    "signIn": "כניסה ארגונית"
+  },
+  "connections": {
+    "connected": "מחובר"
+  },
+  "agentBuilder": {
+    "recheckGateway": "בדיקה חוזרת של השער",
+    "gatewayToolsRequired": "כדי לגלות את הכלים, יש לרשום את ה-MCP בשער.",
+    "registryUnavailable": "לא ניתן היה לרענן את רשימת הסוכנים. יש לטעון את הדף מחדש כדי לראות את השינויים שנשמרו.",
+    "authentication": "אימות",
+    "authenticationMethod": "שיטת התחברות",
+    "organizationalSso": "התחברות ארגונית",
+    "organizationalSsoHelp": "המשתמשים מתחברים עם החשבון הארגוני שלהם. יש לרשום את ה-MCP בשער.",
+    "personalHeaders": "פרטי גישה אישיים",
+    "personalHeadersHelp": "כל משתמש מזין את פרטי הגישה שלו בחיבור הראשון.",
+    "previousCredential": "הכותרת הקודמת",
+    "nextCredential": "הכותרת הבאה",
+    "credentialPosition": "{{current}} מתוך {{total}}",
+    "existingAuthentication": "חיבור קיים",
+    "existingAuthenticationHelp": "אפשר לבחור שיטת התחברות כדי להגדיר את החיבור הקיים.",
+    "gatewayRegistrationRequired": "כדי ליצור סוכן עם התחברות ארגונית, יש לרשום תחילה את ה-MCP בשער LiteLLM.",
+    "credentialNumber": "כותרת {{count}}",
+    "removeCredential": "הסרת כותרת {{count}}",
+    "headerName": "שם הכותרת",
+    "valueFormat": "תבנית הערך",
+    "rawValue": "כפי שהוזן",
+    "credentialLabel": "תווית לפרט הגישה",
+    "credentialInstructions": "היכן מוצאים את הערך",
+    "addCredential": "הוספת כותרת",
+    "testCredentials": "בדיקה עם פרטי הגישה שלי",
+    "testCredentialsHelp": "הערכים משמשים לבדיקת גילוי זו בלבד.",
+    "testConnection": "בדיקת חיבור",
+    "cancelCredentialTest": "ביטול הבדיקה",
+    "credentialsFailed": "לא ניתן להתחבר עם פרטי הגישה האלה.",
+    "credentialsRequired": "יש להזין את פרטי הגישה האישיים שלך כדי לאמת את החיבור ולטעון את כלי ה-MCP.",
+    "openAuthentication": "הגדרת אימות",
+    "authenticationInvalid": "יש להוסיף שם כותרת ייחודי, תווית והנחיות לכל פרט גישה.",
+    "registrationFailed": "לא ניתן לשמור את הסוכן. יש לבדוק את החיבור ולנסות שוב.",
+    "deleteFailed": "לא ניתן למחוק את הסוכן. יש לנסות שוב.",
+    "create": "יצירת סוכן",
+    "edit": "עריכת סוכן",
+    "delete": "מחיקת סוכן",
+    "editNamed": "עריכת הסוכן {{name}}",
+    "deleteNamed": "מחיקת הסוכן {{name}}",
+    "deleteDescription": "הסוכן והרשאות הניהול שלו יוסרו. הצ׳אטים השמורים יישמרו.",
+    "cancel": "ביטול",
+    "save": "שמירת סוכן",
+    "name": "שם הסוכן",
+    "endpoint": "כתובת MCP",
+    "tools": "מדיניות כלים",
+    "toolEndpointHint": "יש להזין כתובת MCP כדי לראות את הכלים שלה.",
+    "unavailable": "גילוי כלים אינו זמין לכתובת הזו בתצוגה המקדימה. אפשר לשמור את הסוכן ללא כלים פעילים.",
+    "invalid": "יש לבדוק את השם, כתובת ה-MCP ומגבלות הכלים ולנסות שוב.",
+    "reported": "דווח על ידי השרת",
+    "setHere": "הוגדר לסוכן זה",
+    "admins": "מנהלי הסוכן",
+    "creator": "יוצר הסוכן",
+    "creatorNameUnavailable": "החשבון המקורי",
+    "addAdmin": "הוספת מנהל",
+    "adminInvalid": "יש להזין כתובת דוא״ל שטרם נוספה.",
+    "remove": "הסרה",
+    "removeGrant": "הסרת המנהל {{value}}",
+    "image": "לוגו המערכת",
+    "addImage": "הוספת לוגו",
+    "replaceImage": "החלפת לוגו",
+    "removeImage": "הסרת לוגו",
+    "imageInvalid": "יש לבחור תמונת PNG, JPEG או WebP בגודל של עד 5MB.",
+    "preview": "סוכן בתצוגה מקדימה",
+    "storageUnavailable": "שינויים בסוכני תצוגה מקדימה יימחקו בטעינה מחדש או בסגירת הלשונית.",
+    "recipient": "כתובת דוא״ל של משתמש או קבוצה",
+    "nameRequired": "יש להזין שם לסוכן.",
+    "endpointInvalid": "יש להשתמש ב-HTTPS, או ב-HTTP עם localhost, 127.0.0.1 או [::1]. אין להזין פרטי כניסה, פרמטרים או מקטע.",
+    "toolCount_one": "כלי אחד",
+    "toolCount_other": "{{count}} כלים",
+    "enableTool": "הפעלת {{name}}",
+    "dangerousDescription": "נדרש אישור אנושי לפני הפעלת הכלי.",
+    "dangerousRequired": "לכלי הזה נדרש אישור אנושי.",
+    "evidenceDescription": "מאפשר לסוכן לצטט מקורות שהכלי מחזיר.",
+    "timeoutDescription": "משך מרבי לקריאה אחת, בשניות.",
+    "callLimitDescription": "מספר קריאות מרבי בכל הרצה של הסוכן.",
+    "approval": "דרישת אישור",
+    "evidence": "שימוש כמקור",
+    "timeout": "זמן קצוב (שניות)",
+    "callLimit": "קריאות להרצה",
+    "disableTool": "השבתת {{name}}",
+    "pageRange": "{{start, number}}–{{end, number}} מתוך {{total, number}}",
+    "previousAdmins": "מנהלי הסוכן הקודמים",
+    "nextAdmins": "מנהלי הסוכן הבאים",
+    "previousTools": "הכלים הקודמים",
+    "nextTools": "הכלים הבאים",
+    "loading": "מתבצע גילוי כלים…",
+    "failed": "גילוי הכלים אינו זמין. יש לבדוק ששרת ה-MCP פועל.",
+    "emptyTools": "שרת ה-MCP לא דיווח על כלים.",
+    "retry": "ניסיון גילוי נוסף"
   },
   "reader": {
     "jump": "מעבר להודעה האחרונה",

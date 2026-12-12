@@ -26,6 +26,8 @@ export function mergeIndex(current: Conversation[], incoming: Conversation[]): C
       queuePaused: row.queuePaused,
       metadataRevision: row.metadataRevision,
       lastMessageAt: row.lastMessageAt,
+      lastUserMessageAt: row.lastUserMessageAt,
+      estimatedUserMessageAt: row.estimatedUserMessageAt,
       state: row.state,
       runId: row.runId,
       needsRevision: row.revision,

@@ -29,6 +29,25 @@ test('stop requested does not claim a confirmed stop', async ({ page }) => {
   await expect(page.locator('.responseStopped')).toHaveCount(0);
 });
 
+for (const reducedMotion of ['reduce', 'no-preference'] as const) {
+  test(`opening a recent chat has a short entrance only when motion is allowed (${reducedMotion})`, async ({ page }) => {
+    const thread = { ...snapshot('stopped', null), queue: [] };
+    await showCandidate(page, thread, { language: 'en', appearance: 'dark' }, reducedMotion);
+    await page.goto('/#/workspace');
+    const row = page.locator('.recentWork button.resumeRow').first();
+    await row.hover();
+    await expect(row).toHaveCSS('border-radius', '6px');
+    await expect(row).toHaveCSS('background-color', /\/ 0\.09\)$/);
+    await row.click();
+    const surface = page.locator('.chatPresentation');
+    await expect(surface).toHaveCSS(
+      'animation-name',
+      reducedMotion === 'reduce' ? 'none' : 'recentChatArrive',
+    );
+    await expect(page.locator('.writingDesk textarea')).toBeFocused();
+  });
+}
+
 for (const [reducedMotion, language, width] of [['reduce', 'en', 1280], ['no-preference', 'en', 1280], ['reduce', 'he', 390], ['no-preference', 'he', 390]] as const) {
   test(`rapid chat switches replace identity and retain composer geometry in ${language} ${reducedMotion}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });

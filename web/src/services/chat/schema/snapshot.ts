@@ -44,6 +44,8 @@ export function snapshot(value: unknown) {
     archived: data.archived === true,
     bookmarks: list(data.bookmarks ?? []).map(string),
     lastMessageAt: timestamp(data.last_message_at),
+    lastUserMessageAt: data.last_user_message_at == null ? null : timestamp(data.last_user_message_at),
+    estimatedUserMessageAt: data.estimated_user_message_at == null ? null : timestamp(data.estimated_user_message_at),
     metadataRevision: integer(data.metadataRevision ?? 0),
     turns,
     messagePage,

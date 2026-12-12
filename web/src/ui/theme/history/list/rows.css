@@ -1,16 +1,19 @@
 .historyItem {
+  --history-action-width: 32px;
+  --history-slot-fade: 68ms;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(var(--history-action-width), auto);
   align-items: center;
   gap: 1px;
   min-width: 0;
   position: relative;
   margin-block: 1px;
-  border-radius: 12px;
+  border-radius: 6px;
   transition: background-color var(--motion-interaction) ease;
   background: transparent;
 }
 .historyItem:has(.editingTitle) { grid-template-columns: minmax(0, 1fr); }
+.historyItem:has(> .ico) { padding-inline-end: 2px; }
 .historyItem .thread {
   min-width: 0;
   flex: 1;
@@ -39,6 +42,12 @@
 .historyItem.current {
   background-color: var(--history-item-current-surface);
 }
+@media (forced-colors: active) {
+  .historyItem.current {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}
 .shell .historyItem .thread.chosen {
   width: 100%;
   box-shadow: none;
@@ -47,23 +56,51 @@
   padding: 8px 4px 8px 12px;
   padding-inline: 12px 4px;
 }
+.historyItem > :is(.historyChatAge, .ico) {
+  grid-area: 1 / 2;
+  justify-self: center;
+}
+.historyChatAge {
+  min-inline-size: var(--history-action-width);
+  text-align: center;
+  white-space: nowrap;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--history-age-ink);
+  pointer-events: none;
+  transition: opacity var(--history-slot-fade) ease-out;
+}
 .historyItem > .ico {
   position: static;
-  margin-inline-end: 2px;
-  justify-self: end;
   transform: none;
   opacity: 0;
-  transition:
-    opacity 0.14s,
-    background 0.14s;
+  transition: none;
 }
-.historyItem:is(:hover, :focus-within) > .ico,
-.historyItem > .ico[data-state="open"] {
+.historyItem:is(:hover, :has(:focus-visible)) > .ico,
+.historyItem > .ico:is([data-state="open"], [data-menu-closing]) {
   opacity: 1;
+  transition: opacity var(--history-slot-fade) ease-out;
+}
+@media (hover: hover) {
+  .historyItem:is(:hover, :has(:focus-visible, > .ico:is([data-state="open"], [data-menu-closing]))) > .historyChatAge {
+    opacity: 0;
+    transition: none;
+  }
 }
 @media (hover: none) {
   .historyItem > .ico {
     opacity: 1;
+  }
+  .historyItem:has(> .historyChatAge) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .historyItem:has(> .historyChatAge) > .ico {
+    grid-column: 3;
+  }
+}
+@media (pointer: coarse) {
+  .historyChatAge {
+    font-size: 11px;
   }
 }
 .sidebar .sideTitle.historyHeading {
@@ -96,8 +133,4 @@
 
 .sidebar button.conversationMenu.ico {
   border-radius: 8px;
-}
-.sidebar
-  button.conversationMenu.ico:is(:hover, :focus-visible, [data-state="open"]) {
-  background: var(--menu-trigger-hover);
 }

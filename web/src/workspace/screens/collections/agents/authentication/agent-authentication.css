@@ -1,0 +1,185 @@
+.agentAuthentication .agentDisclosureDetail {
+  min-inline-size: 0;
+  max-inline-size: 17ch;
+  white-space: normal;
+  line-height: 1.2;
+}
+.agentAuthBody, .agentAuthHeaders, .agentAuthTestFields {
+  display: grid;
+  gap: 9px;
+}
+.agentAuthBody {
+  padding-block: 3px 10px;
+}
+.agentAuthBody p, .agentAuthWarning p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.agentAuthVisuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.agentAuthModes, .agentAuthFormat {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.agentAuthOptions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: 2px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text-accent) 7%, transparent);
+}
+.agentAuthOptions label {
+  position: relative;
+  display: grid;
+}
+.agentAuthOptions input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.agentAuthOptions span {
+  display: grid;
+  align-items: center;
+  min-block-size: 29px;
+  padding-inline: 11px;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 520;
+  pointer-events: none;
+}
+.agentAuthOptions input:hover + span { color: var(--text-primary); }
+.agentAuthOptions input:checked + span {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--text-accent) 14%, transparent);
+}
+.agentAuthOptions input:focus-visible + span {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+@media (forced-colors: active) {
+  .agentAuthOptions input:checked + span { outline: 1px solid ButtonText; }
+}
+.agentAuthHeader {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) minmax(120px, 1fr) minmax(220px, 1.5fr) auto;
+  align-items: end;
+  gap: 9px 12px;
+  min-inline-size: 0;
+}
+.agentAuthHeader .agentField, .agentAuthTestInputs .agentField {
+  gap: 4px;
+  font-size: 12px;
+}
+.agentEditor .agentAuthHeader .agentField input:not([type="radio"]),
+.agentEditor .agentAuthTestFields .agentField input,
+.agentAuthHeader textarea {
+  min-block-size: 36px;
+  padding: 6px 8px;
+  border-radius: 5px;
+}
+.agentAuthHeader textarea {
+  inline-size: 100%;
+  min-inline-size: 0;
+  resize: none;
+  block-size: 36px;
+  margin: 0;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  font: inherit;
+  font-weight: 400;
+}
+.agentAuthHeader textarea:focus {
+  outline: none;
+  border-color: var(--focus-ring);
+}
+.agentAuthFormat {
+  align-self: end;
+}
+.agentAuthFormat legend { padding: 0; margin-block-end: 4px; }
+.agentAuthFormat .agentAuthOptions { min-block-size: 36px; white-space: nowrap; }
+.agentAuthPager .ico {
+  inline-size: 28px;
+  block-size: 28px;
+  align-self: end;
+}
+.agentAuthToolbar, .agentAuthPager, .agentAuthTestActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 12px;
+}
+.agentAuthPager { flex-wrap: nowrap; gap: 3px; color: var(--text-secondary); font-size: 12px; }
+.agentAuthPager [role="status"] { min-inline-size: 8ch; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.agentAuthPager:dir(rtl) button:not(.agentAuthRemove) svg { scale: -1 1; }
+.agentAuthPager .ico[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.agentAuthPager .agentAuthRemove:hover { color: var(--danger-ink); }
+button.agentAuthAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-block-size: 30px;
+  padding: 3px 5px;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 550;
+}
+.agentAuthentication button.agentAuthAction:is(:hover, :active) {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  color: var(--utility-emphasis-ink);
+}
+.agentAuthAction svg { inline-size: 14px; block-size: 14px; }
+.agentAuthAction:hover svg { stroke-width: var(--utility-emphasis-stroke); }
+.agentAuthTestFields { padding-block: 5px 2px; }
+.agentSettingsBody .agentAuthTestFields p { margin: 0; }
+.agentAuthTestInputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  align-items: end;
+  gap: 8px 12px;
+}
+.agentAuthTestActions .taskButton { min-block-size: 36px; }
+.agentAuthWarning p { color: var(--danger-ink); }
+.agentAuthWarningActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding-block: 2px 7px;
+}
+@container (380px <= inline-size < 780px) {
+  .agentAuthHeader {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .agentAuthHeader label:nth-child(3) { grid-column: 1 / 3; }
+  .agentAuthFormat { grid-column: 1 / 3; }
+}
+@container (inline-size < 380px) {
+  .agentAuthHeader { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .agentAuthOptions span { transition: color var(--motion-fast), background-color var(--motion-fast), box-shadow var(--motion-fast); }
+}

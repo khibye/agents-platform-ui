@@ -2,6 +2,51 @@ import { expect, test } from "../../../../../../coverage/fixture";
 import { mockSearchHistory } from "./fixture";
 
 for (const language of ["en", "he"] as const) {
+  test(`History result menus keep the search and stay on their row (${language})`, async ({ page }) => {
+    await mockSearchHistory(page, language);
+    await page.goto("/#/conversations");
+    const sidebar = page.locator("aside.sidebar");
+    const label = language === "he" ? "חיפוש" : "Search";
+    await sidebar.getByRole("button", { name: label, exact: true }).click();
+    const search = sidebar.getByRole("textbox", { name: label, exact: true });
+    const originalUrl = page.url();
+    const cases = [
+      {
+        query: "West branch", row: sidebar.locator('[data-folder-drop="west"]'),
+        title: "West branch", action: language === "he" ? "מחיקת תיקייה" : "Delete folder",
+      },
+      {
+        query: "Original unfiled", row: sidebar.locator('[data-history-chat="older"]'),
+        title: "Original unfiled chat", action: language === "he" ? "מחיקת צ'אט" : "Delete chat",
+      },
+    ];
+
+    for (const { query, row, title, action } of cases) {
+      await search.fill(query);
+      const more = row.locator(".conversationMenu");
+      await more.scrollIntoViewIfNeeded();
+      const offset = () => row.evaluate((element) => element.closest(".historySectionBody")!.scrollTop);
+      const before = await offset();
+      await more.click();
+      const menu = page.getByRole("menu");
+      await expect(menu).toBeVisible();
+      await expect(more).toHaveAttribute("aria-expanded", "true");
+      await expect(search).toHaveValue(query);
+      await expect(page).toHaveURL(originalUrl);
+      expect(await offset()).toBe(before);
+      await menu.getByRole("menuitem", { name: action, exact: true }).click();
+      const dialog = page.getByRole("dialog");
+      await expect(dialog).toContainText(title);
+      await dialog.getByRole("button", { name: language === "he" ? "ביטול" : "Cancel", exact: true }).click();
+      await expect(dialog).toHaveCount(0);
+      await expect(search).toHaveValue(query);
+      await expect(more).toBeFocused();
+      await expect(page).toHaveURL(originalUrl);
+    }
+    await page.locator(".workspaceOverview h1").click();
+    await expect(search).toHaveCount(0);
+  });
+
   test(`search reveals the original History row and shows working status (${language})`, async ({ page }) => {
     await mockSearchHistory(page, language);
     await page.goto("/#/conversations");

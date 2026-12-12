@@ -10,11 +10,14 @@ function simulate(action) {
     );
   const section = {
     contains: () => true,
+    setAttribute() {},
+    removeAttribute() {},
     scrollTop: 0,
     getBoundingClientRect: () => ({ left: 0, top: 0, right: 100, bottom: 100 }),
   };
   const target = {
     dataset: { folderDrop: 'b' },
+    matches: () => false,
     setAttribute() {
       this.active = true;
     },
@@ -38,6 +41,9 @@ function simulate(action) {
     frame = null;
   };
   const finished = [];
+  let state = {};
+  let accepts = action !== 'invalid target';
+  let checks = 0;
   const touch = action === 'early swipe';
   const origin = { pointerId: 1, clientX: 20, clientY: 20, pointerType: touch ? 'touch' : 'mouse' };
   trackFolderDrag(origin, {
@@ -45,13 +51,26 @@ function simulate(action) {
     activate: () => assert.ok(!touch),
     hover: () => {},
     finish: (id) => finished.push(id),
-    accepts: () => action !== 'invalid target',
+    snapshot: () => state,
+    accepts: () => {
+      checks++;
+      return accepts;
+    },
   });
   emit('pointermove', { clientX: 30, clientY: 95 });
   if (!touch) {
-    assert.equal(Boolean(target.active), action !== 'invalid target');
     frame();
+    assert.equal(Boolean(target.active), action !== 'invalid target');
     assert.ok(section.scrollTop > 0);
+    frame();
+    assert.equal(checks, 1);
+    if (action === 'target invalidated') {
+      state = {};
+      accepts = false;
+      frame();
+      assert.equal(checks, 2);
+      assert.ok(!target.active);
+    }
   }
   if (action === 'Escape') emit('keydown', { key: 'Escape' });
   if (action === 'blur' || action === 'pointercancel') emit(action);
@@ -68,6 +87,7 @@ for (const action of [
   'drop',
   'release outside',
   'invalid target',
+  'target invalidated',
   'early swipe',
 ]) {
   test('folder pointer cleans up and finishes once on ' + action, async () => {

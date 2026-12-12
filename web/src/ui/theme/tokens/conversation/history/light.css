@@ -30,8 +30,9 @@
   --history-search-ink: #756371;
   --sidebar-search-surface: #87687c0d;
   --sidebar-search-shadow: inset 0 0 0 1px #88697e25;
-  --history-item-hover-surface: #916d8414;
-  --history-item-current-surface: #98728a1c;
+  --history-item-hover-surface: #916d840e;
+  --history-item-current-surface: #98728a19;
+  --history-age-ink: #63555f;
   --thread-hover-ink: #503345;
   --recent-chat-label: #796b76;
 }

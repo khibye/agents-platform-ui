@@ -21,6 +21,7 @@ class Principal:
     name: str
     token: str = field(repr=False)
     scopes: frozenset[str] = frozenset()
+    groups: frozenset[str] = frozenset()
 
 
 def issuer_url() -> str:
@@ -99,7 +100,11 @@ def decode_principal(token: str, key, audience: str, scope: str) -> Principal:
     upn = claims.get("upn") or claims.get("preferred_username")
     if not isinstance(upn, str) or not upn.strip():
         raise jwt.InvalidTokenError("Missing account claim")
-    return Principal(claims["sub"], upn, str(claims.get("name") or upn), token, scopes)
+    group_claim = claims.get("groups", [])
+    groups = frozenset(
+        value.casefold() for value in group_claim if isinstance(value, str)
+    ) if isinstance(group_claim, list) else frozenset()
+    return Principal(claims["sub"], upn, str(claims.get("name") or upn), token, scopes, groups)
 
 
 async def validate_bearer(

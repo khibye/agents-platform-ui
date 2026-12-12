@@ -8,6 +8,7 @@ function DialogPanel({ kind, stage, chooserBack, target, busy } = {}) {
     appearance: { t, he },
     session,
     chats,
+    previewAgents,
   } = useWorkspace();
   return (
     <Panel
@@ -23,6 +24,8 @@ function DialogPanel({ kind, stage, chooserBack, target, busy } = {}) {
       nav={route.nav}
       start={chats.start}
       agents={session.agents}
+      refreshConnections={session.refreshConnections}
+      previewConnections={previewAgents.rows}
       target={target}
       remove={chats.remove}
       chats={chats.chats}

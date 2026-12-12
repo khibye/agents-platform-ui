@@ -7,6 +7,7 @@ dependencies = [
   "uvicorn>=0.36,<1",
   "fastmcp>=3,<4",
   "cachetools>=8,<9",
+  "cryptography>=45,<51",
   "httpx>=0.28,<1",
   "pydantic>=2.11,<3",
   "pyjwt[crypto]>=2.10,<3",

@@ -1,8 +1,9 @@
 import { flip, offset, shift } from "@floating-ui/dom";
 
 function preferredSide(hint, dir) {
-  if (hint.button.dataset.hintSide === "right") return "right";
-  if (hint.button.dataset.hintSide === "inline-end")
+  const side = hint.button.dataset.hintSide;
+  if (side === "top" || side === "right") return side;
+  if (side === "inline-end")
     return dir === "rtl" ? "left" : "right";
   if (!hint.full || !hint.button.matches(".thread")) return "bottom";
   return dir === "rtl" ? "left" : "right";

@@ -1,0 +1,75 @@
+.globalbar .tools {
+  position: relative;
+}
+.globalbar .tools .preferencesTrigger.ico[data-state="open"] {
+  color: var(--menu-trigger-active-ink);
+}
+.preferencesPanel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 8;
+  inline-size: min(352px, calc(100vw - 32px));
+  max-block-size: calc(100dvh - 64px);
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--border-subtle) 66%, transparent);
+  border-radius: var(--radius-panel);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  box-shadow: var(--action-list-shadow);
+  transform-origin: calc(100% - 17px) top;
+  overscroll-behavior: contain;
+}
+.preferencesTitle {
+  margin: 0 0 6px;
+  padding-inline: 4px;
+  font-size: 13px;
+  font-weight: 620;
+  outline: none;
+}
+.preferencesPanel .platformRow {
+  padding: 8px 4px;
+  gap: 8px;
+}
+.preferencesPanel .glyph {
+  inline-size: 28px;
+  block-size: 28px;
+}
+.preferencesPanel .glyph svg {
+  inline-size: 15px;
+  block-size: 15px;
+}
+.preferencesAccount {
+  border-block-end: 1px solid color-mix(in srgb, var(--border-subtle) 66%, transparent);
+}
+.preferencesPanel .platformRow .signOutAction {
+  padding-inline: 8px;
+  color: var(--text-accent);
+  background: transparent;
+  min-block-size: 36px;
+}
+.preferencesPanel .platformRow .signOutAction:hover {
+  background: var(--surface-hover);
+}
+@media (pointer: coarse) {
+  .preferencesPanel .platformRow .signOutAction {
+    min-block-size: 44px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .preferencesPanel[data-state="open"] {
+    animation: preferencesEnter var(--motion-fast) ease-out both;
+  }
+  .preferencesPanel[data-state="closed"] {
+    animation: preferencesExit 120ms ease-in both;
+  }
+}
+@keyframes preferencesEnter {
+  from { opacity: 0; translate: 0 -4px; scale: 0.98; }
+  to { opacity: 1; translate: none; scale: 1; }
+}
+@keyframes preferencesExit {
+  from { opacity: 1; }
+  to { opacity: 0; translate: 0 -2px; }
+}

@@ -1,9 +1,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ThreadCache } from '../../../src/services/chat/cache/thread-cache.ts';
-import { draft } from '../../../src/services/chat/schema/snapshot.ts';
+import { summary } from '../../../src/services/chat/cache/index.ts';
+import { draft, snapshot } from '../../../src/services/chat/schema/snapshot.ts';
 
 const current = { ...draft('books'), id: 'one', revision: 3, cursor: 5 };
+
+test('History keeps the client message timestamp separate from later replies', () => {
+  const wire = {
+    id: current.id, title: 'Books', agent_id: 'books', last_message_at: 300,
+    messages: [], queue: [], cursor: 0, queue_revision: 0, revision: 3,
+  };
+  assert.equal(snapshot(wire).lastUserMessageAt, null);
+  assert.equal(snapshot(wire).estimatedUserMessageAt, null);
+  const initial = snapshot({ ...wire, last_user_message_at: 100 });
+  const cache = new ThreadCache();
+  cache.accept(initial);
+  const update = summary({ ...wire, last_message_at: 500, last_user_message_at: 400, revision: 4 });
+  cache.index(cache.version, { items: [update] });
+  assert.equal(cache.read()[0].lastUserMessageAt, 400);
+  assert.equal(cache.read()[0].lastMessageAt, 500);
+  const legacy = summary({ ...wire, estimated_user_message_at: 200, revision: 5 });
+  cache.index(cache.version, { items: [legacy] });
+  assert.equal(cache.read()[0].estimatedUserMessageAt, 200);
+});
 
 test('an older response cannot replace a newer local mutation or erase an active thread', () => {
   const cache = new ThreadCache();
@@ -102,6 +122,23 @@ test('in-flight reads for existing threads cannot resurrect a remote deletion', 
   cache.index(cache.version, { items: [] });
   cache.acceptExisting(current);
   assert.deepEqual(cache.read(), []);
+});
+
+test('confirmed folder deletion evicts only returned chat and folder IDs together', () => {
+  const cache = new ThreadCache();
+  const other = { ...current, id: 'unrelated' };
+  const root = { id: 'root', name: 'Root', parentId: null, revision: 0 };
+  const child = { id: 'child', name: 'Child', parentId: 'root', revision: 0 };
+  const keep = { id: 'keep', name: 'Keep', parentId: null, revision: 0 };
+  cache.index(cache.version, { items: [current, other], folders: [root, child, keep] });
+  const original = cache.read(), version = cache.version;
+  const updates = [];
+  const unsubscribe = cache.subscribe(() => updates.push([cache.read(), cache.folders]));
+  cache.removeFolderTree({ chatIds: [current.id], folderIds: [root.id, child.id] });
+  unsubscribe();
+  assert.deepEqual(updates, [[[other], [keep]]]);
+  cache.index(version, { items: original }, original);
+  assert.deepEqual(cache.read(), [other]);
 });
 
 test('a streaming update in one chat does not hide a remote approval in another', () => {

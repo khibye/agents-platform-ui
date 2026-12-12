@@ -15,8 +15,15 @@
   gap: 8px;
   min-width: 0;
 }
-.archivedRows .thread span {
+.archivedRows .archivedChatIdentity {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
   flex: 1;
+}
+.archivedChatIdentity bdi {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .archivedRows .thread svg {
   flex: none;

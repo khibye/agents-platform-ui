@@ -35,7 +35,7 @@ test("the Pages highlight retargets during rapid desktop navigation and aligns i
   await expectAligned(marker);
   await page.addStyleTag({
     content:
-      '@media (min-width: 821px) { .railDestination[href$="/notifications"] { width: 52px; } }',
+      '@media (min-width: 821px) { .railDestination[href$="/connections"] { width: 52px; } }',
   });
 
   const movement = await marker.evaluate(async (element) => {
@@ -54,9 +54,9 @@ test("the Pages highlight retargets during rapid desktop navigation and aligns i
       nav.querySelector<HTMLAnchorElement>(`a[href$="${path}"]`)!.click();
     const start = element.getBoundingClientRect().y;
     const firstTarget = nav
-      .querySelector('a[href$="/notifications"]')!
+      .querySelector('a[href$="/connections"]')!
       .getBoundingClientRect().y;
-    visit("/notifications");
+    visit("/connections");
     let inFlight = start;
     for (let frame = 0; frame < 12 && inFlight === start; frame++) {
       await nextFrame();
@@ -98,7 +98,7 @@ test("the Pages highlight retargets during rapid desktop navigation and aligns i
   await expectAligned(marker);
 });
 
-test("the Pages highlight updates immediately with reduced motion and disappears on Preferences", async ({
+test("the Pages highlight updates immediately with reduced motion and stays on the current page behind Preferences", async ({
   page,
 }) => {
   await prepareCandidate(page, { language: "en", dark: false }, "desktop");
@@ -111,6 +111,7 @@ test("the Pages highlight updates immediately with reduced motion and disappears
     await marker.evaluate((element) => element.getAnimations().length),
   ).toBe(0);
   await page.getByRole("button", { name: "Preferences", exact: true }).click();
-  await expect(nav.locator('[aria-current="page"]')).toHaveCount(0);
-  await expect(marker).toBeHidden();
+  await expect(page.getByRole("dialog", { name: "Preferences" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Orchestration", exact: true })).toHaveAttribute("aria-current", "page");
+  await expectAligned(marker);
 });

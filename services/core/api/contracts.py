@@ -28,7 +28,7 @@ class Message(BaseModel):
 
 class Completion(Command):
     request_id: Id = Field(default_factory=lambda: str(uuid4()))
-    model: Literal["bookstore"]
+    model: Id
     messages: list[Message] = Field(min_length=1, max_length=100)
     stream: Literal[True]
     thread_id: Id = Field(default_factory=lambda: str(uuid4()))

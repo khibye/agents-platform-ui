@@ -1,0 +1,9 @@
+.agentAvatar {
+  inline-size: 20px;
+  block-size: 20px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.thread .agentAvatar { inline-size: 14px; block-size: 14px; margin-inline-end: 6px; }
+.resumeRow .agentAvatar { inline-size: 16px; block-size: 16px; }

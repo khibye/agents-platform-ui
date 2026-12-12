@@ -4,15 +4,13 @@
   gap: 6px;
   justify-content: flex-end;
 }
-.destructive {
-  color: var(--approve-ink);
-  background: var(--destructive-surface);
-}
 .taskDialog.deleteDialog {
-  max-width: 365px;
   border: 0;
   padding: 25px;
   border-radius: 25px;
+}
+.taskDialog.deleteDialog:not([data-size="wide"]) {
+  max-width: 365px;
 }
 .deleteSymbol {
   display: grid;
@@ -52,14 +50,6 @@
 .deleteDialog .confirmButtons {
   gap: 8px;
   margin-top: 24px;
-}
-.deleteDialog .confirmButtons button {
-  padding: 8px 14px;
-  border-radius: 22px;
-}
-.deleteDialog .destructive {
-  background: var(--delete-confirm-resting-surface);
-  color: var(--approve-ink);
 }
 .deleteDialog .deleteTarget {
   display: block;

@@ -93,7 +93,7 @@ test("Chats selects the most recent active chat and skips newer archived chats",
   await page.route("**/v1/threads/recent", (route) =>
     route.fulfill({ json: threads[2] }),
   );
-  await page.goto("/#/notifications");
+  await page.goto("/#/connections");
   await page
     .getByRole("navigation", { name: "Pages", exact: true })
     .getByRole("link", { name: "Chats", exact: true })

@@ -7,6 +7,9 @@ import { WorkspacePage } from './views/workspace';
 
 function pageFor(path, area) {
   if (path === '/conversations') return <Navigate to='/workspace?history=1' replace />;
+  if (path === '/preferences' || path === '/notifications') {
+    return <Navigate to='/workspace' state={{ openPreferences: true }} replace />;
+  }
   if (area === 'Single agent') return <ExistingConversation />;
   return <WorkspacePage />;
 }

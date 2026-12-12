@@ -64,6 +64,7 @@
 }
 .userMessage :is(.messageEditButton, .messageCancelButton):active {
   transform: none;
+  box-shadow: none;
 }
 :is(.messageEditButton, .messageCancelButton) svg {
   width: 13px;
@@ -74,13 +75,17 @@
     opacity: 0;
     transition: opacity var(--motion-fast);
   }
-  .userMessage:is(:hover, :focus-within) .messageEditButton {
+  .userMessage:hover .messageEditButton,
+  .userMessage .messageEditButton:focus-visible {
     opacity: 1;
   }
 }
-.userMessage :is(.messageEditButton, .messageCancelButton):hover {
-  color: var(--text-primary);
-  background: var(--surface-hover);
+.userMessage :is(.messageEditButton, .messageCancelButton):is(:hover, :active) svg {
+  color: var(--utility-emphasis-ink);
+  stroke-width: var(--utility-emphasis-stroke);
+}
+.userMessage :is(.messageEditButton, .messageCancelButton):active svg {
+  stroke-width: var(--utility-pressed-stroke);
 }
 @media (pointer: coarse) {
   :root .chatShell .transcript .question.userMessage {

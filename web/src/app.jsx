@@ -6,7 +6,7 @@ import { WorkspaceShell } from './shell/layout/frame';
 export default function App({ account }) {
   return (
     <HashRouter>
-      <WorkspaceProvider account={account}>
+      <WorkspaceProvider key={account.subject} account={account}>
         <WorkspaceShell />
       </WorkspaceProvider>
     </HashRouter>

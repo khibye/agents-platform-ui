@@ -20,10 +20,10 @@ export function DeleteConversation({ target, remove, close, t, busy }) {
         {t('chat:delete.explanation')}
       </p>
       <div className="confirmButtons" aria-busy={busy}>
-        <button data-cancel aria-disabled={busy} onClick={close}>
+        <button className="taskButton" data-tone="quiet" data-cancel aria-disabled={busy} onClick={close}>
           {t('common:actions.cancel')}
         </button>
-        <button className="destructive" aria-disabled={busy || !target} onClick={confirm}>
+        <button className="taskButton" data-tone="danger" aria-disabled={busy || !target} onClick={confirm}>
           {t('chat:actions.delete')}
         </button>
       </div>

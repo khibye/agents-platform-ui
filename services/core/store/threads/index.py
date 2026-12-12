@@ -8,7 +8,8 @@ from services.workspace.history.folders.storage.lookup import folder_list
 def summaries(db, owner, if_none_match):
     row = db.execute("SELECT revision FROM owners_revision WHERE owner=?", (owner,)).fetchone()
     revision = row[0] if row else 0
-    tag = '"' + hashlib.sha256(f"{owner}\0{revision}".encode()).hexdigest() + '"'
+    signature = hashlib.sha256(f"threads-summary-v3\0{owner}\0{revision}".encode())
+    tag = f'"{signature.hexdigest()}"'
     headers = {"ETag": tag, "Cache-Control": "private, no-cache", "Vary": "Authorization"}
     if if_none_match == tag:
         return Response(status_code=304, headers=headers)
@@ -29,6 +30,8 @@ def summaries(db, owner, if_none_match):
             "archived": bool(r["archived"]),
             "bookmarks": json.loads(r["bookmarks"]),
             "last_message_at": r["last_message_at"],
+            "last_user_message_at": r["last_user_message_at"],
+            "estimated_user_message_at": r["estimated_user_message_at"],
             "queue_revision": r["queue_revision"],
             "queue_paused": bool(r["queue_paused"]),
             "metadataRevision": r["metadata_revision"],

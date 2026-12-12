@@ -23,7 +23,9 @@ export function useNotificationSettings(scope) {
     pending.current = true;
     setBusy(true);
     try {
-      const permission = await Notification.requestPermission();
+      const permission = Notification.permission === 'default'
+        ? await Notification.requestPermission()
+        : Notification.permission;
       localStorage.setItem(`${scope}:enabled`, String(permission === 'granted'));
       refresh();
     } catch {

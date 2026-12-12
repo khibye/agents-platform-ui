@@ -41,6 +41,7 @@ for (const reduced of [false, true]) {
     expect(
       Math.max(...samples.map((sample) => sample.gap)),
     ).toBeLessThanOrEqual(2);
+    await expect(page.locator(".historyItem.current .historyChatAge")).toHaveText("0m");
   });
 }
 
@@ -71,5 +72,6 @@ test("opening a first send acknowledged after leaving the draft does not replay 
   await page.locator(".resumeRow").filter({ hasText: prompt }).first().click();
   await expect(workspace.questions).toHaveText([prompt]);
   await expect(workspace.primaryEvidence).toBeVisible();
+  await expect(page.locator(".historyItem.current .historyChatAge")).toHaveText("0m");
   expect(await settledArrivalCount(page)).toBe(0);
 });

@@ -1,0 +1,27 @@
+.mcpConnect {
+  display: grid;
+  gap: 12px;
+}
+.mcpConnect :is(h3, p) {
+  margin: 0;
+}
+.mcpConnect p, .mcpConnect small {
+  color: var(--text-secondary);
+}
+.mcpConnect [role="alert"] {
+  color: var(--danger-ink);
+}
+.mcpConnectField {
+  display: grid;
+  gap: 5px;
+}
+.mcpConnectField input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 42px;
+  padding-inline: 10px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  color: var(--text-primary);
+}

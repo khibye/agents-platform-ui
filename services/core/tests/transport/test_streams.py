@@ -1,4 +1,40 @@
+import httpx
+
 from services.core.tests.conftest import events
+
+
+async def test_registered_agent_requires_user_credentials_then_streams_the_mcp_result(session):
+    model = "e08b7d88-9ae2-4b76-9aa7-c09e6e2ef594"
+    path = f"/v1/mcp-connections/{model}"
+    calls = []
+    connected = False
+
+    def workspace(request):
+        calls.append((request.method, request.url.path, request.headers["authorization"]))
+        if request.url.path == path + "/access":
+            return httpx.Response(200, json={
+                "status": "ready" if connected else "credentials_required",
+                "chatAvailable": True,
+            })
+        assert request.url.path == path + "/tools/list_offices"
+        assert request.method == "POST" and request.content == b"{}"
+        return httpx.Response(200, json={"result": ["Cedar", "Harbor"]})
+
+    session.runtime.connections.transport = httpx.MockTransport(workspace)
+    denied = await session.send("List offices", model=model)
+    assert denied.status_code == 428
+    assert (await session.http.get("/v1/threads/thread")).status_code == 404
+
+    connected = True
+    outcome = events(await session.send("List offices", model=model))[-1]["x_tact"]["payload"]
+    assert outcome["sections"][0]["content"] == "The office directory lists Cedar, Harbor."
+    assert (await session.snapshot())["agent_id"] == model
+    assert calls == [
+        ("GET", path + "/access", "Bearer exact-alice"),
+        ("GET", path + "/access", "Bearer exact-alice"),
+        ("POST", path + "/tools/list_offices", "Bearer exact-alice"),
+    ]
+    assert not session.gateway.calls
 
 
 async def test_validated_final_progress_delta_and_replay(session):

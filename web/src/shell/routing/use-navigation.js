@@ -27,14 +27,14 @@ export function useNavigation() {
     panels.editRow(null);
   }
 
-  function nav(next, chatId = id, replace = false, historyTarget = null) {
+  function nav(next, chatId = id, replace = false, state = null) {
     rememberPageScroll();
     reset();
     navigate(pathFor(next, chatId), {
       replace,
-      state: historyTarget ? { historyTarget } : null,
+      state,
     });
-    if (historyTarget || compact) sidebar(Boolean(historyTarget));
+    if (state?.historyTarget || compact) sidebar(Boolean(state?.historyTarget));
   }
 
   function openSearch() {
@@ -52,6 +52,7 @@ export function useNavigation() {
     chatPage,
     historyAtWorkspace,
     historyTarget: location.state?.historyTarget,
+    chatEntry: location.state?.chatEntry,
     openHistory: (query) => {
       nav('Single agent', null);
       sidebar(true);
@@ -61,12 +62,12 @@ export function useNavigation() {
     ...panels,
     nav,
     select: (chatId) => nav('Single agent', chatId),
+    selectRecentChat: (chatId) => nav('Single agent', chatId, false, { chatEntry: 'recent' }),
     selectSearchChat: (chatId) =>
-      nav('Single agent', chatId, chatPage && id === chatId, { kind: 'chat', id: chatId }),
+      nav('Single agent', chatId, chatPage && id === chatId, { historyTarget: { kind: 'chat', id: chatId } }),
     selectSearchFolder: (folderId) =>
       nav('Single agent', chatPage ? id : null, chatPage || historyAtWorkspace, {
-        kind: 'folder',
-        id: folderId,
+        historyTarget: { kind: 'folder', id: folderId },
       }),
     open: (kind) => {
       if (kind === 'Search') return openSearch();

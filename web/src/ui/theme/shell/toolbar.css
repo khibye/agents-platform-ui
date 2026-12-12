@@ -8,12 +8,7 @@
 .tools .ico {
   color: var(--toolbar-control-ink);
 }
-.tools .ico:hover {
-  background: var(--toolbar-control-hover-surface);
-  color: var(--toolbar-control-hover-ink);
-}
 .globalbar .tools button.ico[aria-current="page"] {
-  background: var(--menu-trigger-hover);
   color: var(--menu-trigger-active-ink);
 }
 @media (max-width: 820px) {

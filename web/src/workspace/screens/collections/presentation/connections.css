@@ -1,0 +1,84 @@
+/* Let the viewport follow the document's shrinking scroll range during collapse. */
+html:has(.connectionsPage) {
+  overflow-anchor: none;
+}
+.connectionsPage {
+  container-type: inline-size;
+}
+@media (min-width: 1100px) {
+  .work main.connectionsPage {
+    width: min(100% - 72px, 1160px);
+    padding-block: 20px 10px;
+  }
+}
+.connectionsHeading {
+  margin-block-end: 24px;
+}
+.connectionsHeading h1 {
+  margin: 0;
+  text-wrap: balance;
+}
+.connectionsPage button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.connectionList {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--border-subtle);
+}
+.connectionRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  padding-block: 14px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+@container (inline-size >= 1050px) {
+  .connectionsHeading { margin-block-end: 16px; }
+  .connectionRow { padding-block: 10px; }
+}
+.connectionIdentity {
+  --connection-align: left;
+}
+.connectionIdentity:dir(rtl) {
+  --connection-align: right;
+}
+.connectionIdentity strong, .connectionIdentity small {
+  display: block;
+  overflow-wrap: anywhere;
+  text-align: var(--connection-align);
+}
+.connectionIdentity strong {
+  font-weight: 560;
+}
+.connectionIdentity small, .connectionEmpty, .connectionStatus {
+  color: var(--text-secondary);
+}
+.connectionIdentity small, .connectionStatus {
+  font-size: 12px;
+}
+.connectionStatus {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.connectionStatus svg {
+  inline-size: 14px;
+  block-size: 14px;
+}
+@container (inline-size < 420px) {
+  .connectionRow {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 4px;
+  }
+  .connectionStatus {
+    grid-column: 2;
+  }
+}
+.agentActions { display: flex; flex-wrap: wrap; gap: 4px; }
+@container (inline-size < 420px) {
+  .agentActions { grid-column: 2; }
+}

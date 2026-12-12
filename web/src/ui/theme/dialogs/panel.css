@@ -1,7 +1,15 @@
-.option small {
+:is(.option, .directoryPreview) small {
   display: block;
   font-size: 11px;
   color: var(--receipt-small-ink);
+}
+.directoryPreview {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
 }
 .sheet .approve {
   font-weight: 540;
@@ -26,7 +34,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   padding: 24px;
-  width: min(410px, 92vw);
+  width: min(var(--sheet-width, 410px), 92vw);
   max-block-size: calc(100dvh - 24px);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -36,6 +44,9 @@
   background: var(--sheet-surface);
   border-radius: var(--radius-panel);
   border: 0;
+}
+.sheet[data-size="wide"] {
+  --sheet-width: 510px;
 }
 .option {
   display: flex;

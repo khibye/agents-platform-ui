@@ -6,6 +6,7 @@ export type OrganizationAccount = Readonly<{
   subject: string;
   upn: string;
   name: string;
+  groups: readonly string[];
 }>;
 
 export class IdentityProfile {
@@ -59,6 +60,9 @@ export class IdentityProfile {
     const account = {
       subject: payload.sub,
       upn,
+      groups: Array.isArray(payload.groups) ? payload.groups.filter(
+        (group): group is string => typeof group === "string" && Boolean(group.trim()),
+      ) : [],
       name: typeof payload.name === "string" ? payload.name : upn,
     };
     this.previous = { idToken: user.id_token, account };

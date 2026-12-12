@@ -1,0 +1,65 @@
+button.chatAgentFilterTrigger {
+  flex: none;
+  position: relative;
+}
+.resumeHeading .chatAgentFilterTrigger {
+  margin-inline-start: auto;
+  inline-size: 32px;
+  block-size: 32px;
+}
+button.chatAgentFilterTrigger[data-filtered] {
+  color: var(--text-accent);
+}
+.chatAgentFilterTrigger[data-filtered] svg {
+  stroke-width: 2.5;
+}
+.chatAgentFilterTrigger[data-filtered]::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-end: 4px;
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.chatAgentFilterMenu {
+  max-inline-size: min(250px, var(--radix-dropdown-menu-content-available-width));
+  max-block-size: var(--radix-dropdown-menu-content-available-height);
+  overflow: auto;
+}
+.agentFilterLabel {
+  padding: 7px 10px;
+  color: var(--text-secondary);
+}
+.chatAgentFilterMenu [role="menuitemcheckbox"] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  outline: 0;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.chatAgentFilterMenu [role="menuitem"] {
+  border-radius: 6px;
+}
+.agentFilterCheck {
+  display: inline-flex;
+  flex: 0 0 14px;
+  color: var(--text-accent);
+}
+.agentFilterCheck svg {
+  inline-size: 14px;
+  block-size: 14px;
+}
+.chatAgentFilterMenu [role="separator"] {
+  margin: 4px 7px;
+  border-block-start: 1px solid var(--border-subtle);
+}
+@media (pointer: coarse) {
+  .chatAgentFilterMenu [role="menuitemcheckbox"] {
+    min-block-size: var(--touch-target);
+  }
+}

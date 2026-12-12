@@ -1,22 +1,11 @@
 {
   "title": "Desktop notifications",
-  "description": "Get a desktop notification when an answer is ready while you’re away from the chat.",
+  "description": "When a reply is ready while Tact is in the background.",
+  "blocked": "Allow notifications in your browser’s site settings.",
+  "unavailable": "Unavailable in this browser.",
+  "checkPermission": "Recheck permission",
   "notificationTitle": "Your answer is ready",
   "notificationBody": "{{agent}} has finished. Click to open the chat.",
-  "status": {
-    "enabled": "Notifications are on",
-    "disabled": "Notifications are off",
-    "denied": "Notifications are blocked by your browser",
-    "unsupported": "Desktop notifications aren’t available in this browser"
-  },
-  "enable": "Enable notifications",
-  "disable": "Turn off notifications",
-  "enabling": "Enabling notifications…",
-  "checkPermission": "Check permission again",
-  "deniedGuidance": "To allow notifications, open this site’s permissions in your browser settings. Then return here and check permission again.",
-  "unsupportedGuidance": "Use a browser that supports desktop notifications on a secure connection.",
-  "scope": "This setting applies to your account in this browser. Keep Tact open to receive notifications.",
-  "openConversation": "Click a notification to open its chat. Your browser and operating system control how notifications appear.",
   "enableFailed": "Notifications couldn’t be enabled. Please try again.",
   "storageUnavailable": "Your browser couldn’t save this setting. Allow site storage and try again."
 }

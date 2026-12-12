@@ -24,6 +24,11 @@ export async function adoptWelcomeUpdates(reference: Page) {
       }
     `,
   });
+  await reference
+    .locator(".workspaceOverview .modeChoices button:first-child strong")
+    .evaluate(title => {
+      title.textContent = document.documentElement.lang === "he" ? "פתיחת צ׳אט" : "Start a chat";
+    });
 }
 
 // Apply the approved New folder action and the relocation of the History toggle.

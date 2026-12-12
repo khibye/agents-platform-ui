@@ -1,6 +1,18 @@
 import { expect, test } from "../../../../../../coverage/fixture";
 import { center, openQueue } from "./fixture";
 
+test("the queue grip strengthens its dots without showing a hover circle", async ({ page }) => {
+  const { list } = await openQueue(page, 2);
+  await page.locator("html").evaluate(element => { element.dataset.theme = "dark"; });
+  const grip = list.locator(".queueGrip").first();
+  const before = await grip.boundingBox();
+  await grip.hover();
+  await expect(grip).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(grip.locator("svg")).toHaveCSS("stroke-width", "2.55px");
+  await expect(grip.locator("svg")).toHaveCSS("color", "rgb(252, 248, 253)");
+  expect(await grip.boundingBox()).toEqual(before);
+});
+
 test("dragging near the queue edge scrolls to later rows and moves only on release", async ({
   page,
 }) => {

@@ -3,8 +3,8 @@ import { expect, test } from "../../../../../coverage/fixture";
 import { prepareCandidate } from "../../../visual/reference/states";
 
 const labels = {
-  en: { menu: "Pages", workspace: "Workspace", notifications: "Notifications" },
-  he: { menu: "דפים", workspace: "סביבת עבודה", notifications: "התראות" },
+  en: { menu: "Pages", workspace: "Workspace", connections: "Connected systems" },
+  he: { menu: "דפים", workspace: "סביבת עבודה", connections: "מערכות מחוברות" },
 };
 
 async function checkHover(link: Locator, title: string, rtl: boolean) {
@@ -33,10 +33,10 @@ for (const language of ["en", "he"] as const) {
       await expect(nav).toBeVisible();
       if (size === "desktop") {
         const toolbar = page.locator(".globalbar");
-        const backdrop = await toolbar.evaluate((element) => getComputedStyle(element).background);
         await expect(toolbar).toHaveCSS("background-attachment", "fixed, scroll");
-        await expect(nav).toHaveCSS("background", backdrop);
-        await expect(page.locator(".shell")).toHaveCSS("background", backdrop);
+        await expect.poll(() => page.locator(".globalbar, .workspaceRail, .shell").evaluateAll(
+          (surfaces) => new Set(surfaces.map((surface) => getComputedStyle(surface).background)).size,
+        )).toBe(1);
       }
       const rtl = language === "he";
       await expect.poll(async () => {
@@ -44,20 +44,20 @@ for (const language of ["en", "he"] as const) {
         return rtl ? page.viewportSize()!.width - bounds.x - bounds.width : bounds.x;
       }).toBeLessThan(32);
       await expect(current).toHaveAccessibleName(names.workspace);
-      const notifications = nav.getByRole("link", {
-        name: names.notifications,
+      const connections = nav.getByRole("link", {
+        name: names.connections,
         exact: true,
       });
-      await expect(notifications).toHaveAttribute("href", /#\/notifications$/);
-      if (size === "desktop") await checkHover(notifications, names.notifications, rtl);
-      await notifications.focus();
+      await expect(connections).toHaveAttribute("href", /#\/connections$/);
+      if (size === "desktop") await checkHover(connections, names.connections, rtl);
+      await connections.focus();
       await page.keyboard.press("Enter");
-      await expect(page).toHaveURL(/notifications$/);
+      await expect(page).toHaveURL(/connections$/);
       if (size === "mobile") {
         await expect(toggle).toHaveAttribute("aria-expanded", "false");
         await toggle.click();
       }
-      await expect(current).toHaveAccessibleName(names.notifications);
+      await expect(current).toHaveAccessibleName(names.connections);
       if (size === "mobile") await page.keyboard.press("Escape");
       await page.goBack();
       if (size === "mobile") await toggle.click();

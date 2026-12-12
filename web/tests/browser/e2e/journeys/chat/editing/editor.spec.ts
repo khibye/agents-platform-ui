@@ -79,6 +79,7 @@ for (const language of ["en", "he"]) {
     await field.press("Escape");
     await expect(field).toHaveCount(0);
     await expect(action).toBeFocused();
+    await expect(action).toHaveCSS("opacity", "1");
     await expect(page.locator(".userMessageText")).toHaveText(
       "Check the Central branch",
     );
@@ -86,6 +87,28 @@ for (const language of ["en", "he"]) {
     await expect(page.locator(".writingDesk textarea")).toBeEnabled();
   });
 }
+
+test("pointer cancellation lets the message edit icon leave with hover", async ({ page }) => {
+  await openEditorThread(page);
+  const bubble = page.locator(".userMessage");
+  const edit = bubble.getByRole("button", { name: "Edit message", exact: true });
+  await bubble.hover();
+  await expect(edit).toHaveCSS("opacity", "1");
+  await edit.click();
+  const cancel = bubble.getByRole("button", { name: "Cancel", exact: true });
+  await cancel.hover();
+  await expect(cancel).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(cancel.locator("svg")).toHaveCSS("stroke-width", "2.55px");
+  await page.mouse.down();
+  await expect(cancel).toHaveCSS("box-shadow", "none");
+  await expect(cancel.locator("svg")).toHaveCSS("stroke-width", "2.75px");
+  await page.mouse.up();
+  await page.mouse.move(0, 0);
+  await expect(bubble.locator(".messageEditor")).toHaveCount(0);
+  await expect(edit).toHaveCSS("opacity", "0");
+  await bubble.hover();
+  await expect(edit).toHaveCSS("opacity", "1");
+});
 
 test("saving waits for acknowledgement, prevents duplicate writes and follows the replacement run", async ({
   page,

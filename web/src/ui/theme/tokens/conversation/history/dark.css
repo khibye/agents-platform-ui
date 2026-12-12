@@ -6,8 +6,9 @@ html[data-theme="dark"] {
   --editor-surface: #393039;
   --editor-ink: #f2e9ef;
   --menu-option-highlight: #51414d;
-  --history-item-hover-surface: #bdb7c01a;
-  --history-item-current-surface: #4a3e48;
+  --history-item-hover-surface: #bdb7c00f;
+  --history-item-current-surface: #bc9ab623;
+  --history-age-ink: var(--text-muted);
   --thread-hover-ink: #f7ebf5;
   --last-visited-ink: #cbbbc6;
   --sidebar-canvas:

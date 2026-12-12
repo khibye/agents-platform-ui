@@ -35,6 +35,7 @@ export async function nestedHistory(
   page: Page,
   language: keyof typeof titles,
   appearance: string,
+  now = Date.now(),
 ) {
   const folders = Array.from({ length: 4 }, (_, i) => ({
     id: "level-" + i,
@@ -48,16 +49,29 @@ export async function nestedHistory(
     agent_id: "bookstore",
     archived: false,
     bookmarks: [],
-    last_message_at: 1764162000000,
     messages: [],
     queue: [],
     queue_revision: 0,
     cursor: 0,
     revision: 0,
   };
+  const folderMessageTime = now - 15000;
+  const regularMessageTime = now - 34 * 86400000;
   const chats = [
-    { ...base, id: "nested-row", folder_id: "level-3" },
-    { ...base, id: "regular-row", folder_id: null },
+    {
+      ...base,
+      id: "nested-row",
+      folder_id: "level-3",
+      last_message_at: now - 1000,
+      last_user_message_at: folderMessageTime,
+    },
+    {
+      ...base,
+      id: "regular-row",
+      folder_id: null,
+      last_message_at: now - 1000,
+      estimated_user_message_at: regularMessageTime,
+    },
   ];
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.route("**/v1/preferences", (route) =>
@@ -78,5 +92,5 @@ export async function nestedHistory(
   await expect(
     page.locator('.folderToggle[data-folder-id="level-0"]'),
   ).toBeVisible();
-  return title;
+  return { title, folderMessageTime, regularMessageTime };
 }

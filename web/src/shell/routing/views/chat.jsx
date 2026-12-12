@@ -2,6 +2,8 @@ import { ChatPresentation } from './transition/ChatPresentation';
 import { Thread } from '../../../conversation/thread';
 import { LoadingStatus } from '../../layout/feedback/status';
 import { useWorkspace } from '../../state/context';
+import { Overlay } from '../../../conversation/dialogs/overlay';
+import { ConnectMcp } from '../../../conversation/dialogs/views/connection/ConnectMcp';
 
 export function ExistingConversation() {
   const {
@@ -23,7 +25,8 @@ export function ExistingConversation() {
       </main>
     );
   return (
-    <ChatPresentation identity={[thread.id, agent.id, thread.instance].join('-')}>
+    <>
+    <ChatPresentation identity={[thread.id, agent.id, thread.instance].join('-')} entry={route.chatEntry}>
     <Thread
       key={[thread.id, agent.id, thread.instance].join('-')}
       chat={thread}
@@ -41,5 +44,16 @@ export function ExistingConversation() {
       onCreate={(id) => route.nav('Single agent', id, true)}
     />
     </ChatPresentation>
+    {agent.connection && (
+      <Overlay active={session.error === 'common:agents.reconnect'} modal="Credentials"
+        onClose={() => session.setError('')}>
+        <div className="contextPanel">
+          <h2 id="panel-heading">{agent.name}</h2>
+          <ConnectMcp key={agent.id} connection={agent.connection} t={t}
+            onReady={() => session.setError('')} onCancel={() => session.setError('')} />
+        </div>
+      </Overlay>
+    )}
+    </>
   );
 }

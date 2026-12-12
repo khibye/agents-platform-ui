@@ -12,7 +12,9 @@ def origins(offset: int) -> dict[str, str]:
         "TACT_BOOKSTORE_ORIGIN": book, "TACT_BOOKSTORE_API_URL": book,
         "TACT_ISSUER": issuer, "TACT_GATEWAY_URL": gateway,
         "TACT_BOOKSTORE_MCP_URL": mcp + "/mcp",
+        "TACT_OFFICE_MCP_URL": url(5180) + "/mcp",
         "TACT_CORE_PUBLIC_URL": core, "TACT_BROWSER_CONNECT_ORIGINS": " ".join((issuer, workspace, core)),
+        "TACT_WORKSPACE_INTERNAL_URL": workspace,
         "VITE_OIDC_ISSUER": issuer, "VITE_EVIDENCE_ORIGINS": book,
         "VITE_WORKSPACE_URL": workspace, "VITE_CORE_URL": core,
     }

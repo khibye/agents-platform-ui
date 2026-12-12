@@ -18,6 +18,7 @@ export function Overlay({ active, modal, stage, blocked, onClose, children }) {
   const content = active ? { modal, children } : previous.current;
 
   const deleting = ['Delete', 'DeleteFolder'].includes(content.modal);
+  const wide = ['DeleteFolder', 'MoveFolder', 'MoveChat'].includes(content.modal);
   const description = content.modal === 'DeleteFolder' ? 'delete-folder-description' : 'delete-conversation-description';
   return (
     <Dialog.Root open={active} onOpenChange={(value) => {
@@ -27,6 +28,7 @@ export function Overlay({ active, modal, stage, blocked, onClose, children }) {
         <Dialog.Overlay className="veil" />
         <Dialog.Content
           className={'sheet taskDialog ' + (deleting ? 'deleteDialog' : '')}
+          data-size={wide ? 'wide' : undefined}
           inert={!active}
           aria-labelledby="panel-heading"
           aria-describedby={deleting ? description : undefined}

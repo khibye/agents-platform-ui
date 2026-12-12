@@ -6,7 +6,7 @@ import socket
 from dataclasses import dataclass
 from pathlib import Path
 
-PORTS = (5173, 5174, 8000, 8100, 8101, 8102, 8103)
+PORTS = (5173, 5174, 5180, 8000, 8100, 8101, 8102, 8103)
 
 
 @dataclass(frozen=True)

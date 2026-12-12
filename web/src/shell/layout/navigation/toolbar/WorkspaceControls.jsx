@@ -1,10 +1,10 @@
-import { Globe2, Settings2, Sun, Moon } from 'lucide-react';
+import { Globe2, Sun, Moon } from 'lucide-react';
 import { Icon } from '../../../../ui/controls/icon/button';
 import { useWorkspace } from '../../../state/context';
+import { PreferencesPopover } from './preferences/PreferencesPopover';
 
 export function WorkspaceControls() {
   const {
-    route,
     appearance: { t, he, dark, language, theme },
   } = useWorkspace();
   return (
@@ -19,12 +19,7 @@ export function WorkspaceControls() {
         label={t('common:navigation.appearance')}
         click={() => theme(!dark)}
       />
-      <Icon
-        icon={Settings2}
-        current={route.area === 'Preferences' ? 'page' : undefined}
-        label={t('common:navigation.preferences')}
-        click={() => route.nav('Preferences')}
-      />
+      <PreferencesPopover />
     </div>
   );
 }

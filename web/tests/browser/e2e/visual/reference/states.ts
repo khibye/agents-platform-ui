@@ -69,9 +69,13 @@ export async function showScene(page: Page, mode: Appearance, scene: Scene) {
     mode.dark ? "dark" : "light",
   );
   if (scene === "draft") {
+    const frozen = page.url().startsWith("file:");
+    const title = mode.language === "he"
+      ? (frozen ? /^סוכן יחיד/ : /^פתיחת צ׳אט/)
+      : (frozen ? /^Single agent/ : /^Start a chat/);
     await page
       .getByRole("button", {
-        name: mode.language === "he" ? /^סוכן יחיד/ : /^Single agent/,
+        name: title,
       })
       .click();
     await page

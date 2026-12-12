@@ -21,11 +21,16 @@
     "optionsFor": "אפשרויות צ'אט · {{title}}"
   },
   "history": {
+    "estimatedSendTime": "זמן שליחה משוער {{date}}",
+    "sendTimeUnavailable": "זמן השליחה אינו ידוע",
     "conversations": "צ'אטים",
     "working": "התשובה בהכנה",
     "resizeSections": "שינוי גודל {{before}} ו{{after}}",
     "title": "היסטוריה",
     "search": "חיפוש",
+    "filterByAgent": "סינון לפי סוכן",
+    "filterActive": "סינון לפי סוכן · נבחרו {{count}}",
+    "clearAgentFilter": "הצגת כל הסוכנים",
     "noMatches": "אין צ'אטים תואמים",
     "archived": "ארכיון",
     "restore": "שחזור צ'אט · {{title}}",

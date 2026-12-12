@@ -6,6 +6,7 @@ from contextlib import closing, contextmanager
 
 from fastapi import HTTPException
 
+from .deletion import delete_thread, require_inactive
 from .folders.storage.lookup import require_folder
 from .models import Metadata, MetadataPatch
 
@@ -28,22 +29,10 @@ class ThreadMetadataRepository:
                 raise HTTPException(409, "Conversation changed. Refresh before updating it.")
             yield db, row
 
-    @staticmethod
-    def _require_inactive(db: sqlite3.Connection, owner: str, thread_id: str):
-        running = db.execute(
-            """SELECT 1 FROM runs WHERE owner=? AND thread_id=? AND (
-                status IN ('running','approval') OR
-                (status IN ('failed','stopped') AND json_extract(state, '$.stage')='approved')
-            ) LIMIT 1""",
-            (owner, thread_id),
-        ).fetchone()
-        if running:
-            raise HTTPException(409, "Complete the pending operation or confirm the run has stopped before managing this conversation.")
-
     def update(self, owner: str, thread_id: str, patch: MetadataPatch) -> Metadata:
         with self._locked_thread(owner, thread_id, patch.revision) as (db, row):
             if patch.archived:
-                self._require_inactive(db, owner, thread_id)
+                require_inactive(db, owner, thread_id)
             keys = json.loads(row["bookmarks"])
             if patch.bookmark:
                 keys = [k for k in keys if k != patch.bookmark.key]
@@ -67,6 +56,4 @@ class ThreadMetadataRepository:
 
     def delete(self, owner: str, thread_id: str, revision: int):
         with self._locked_thread(owner, thread_id, revision) as (db, _):
-            self._require_inactive(db, owner, thread_id)
-            db.execute("INSERT INTO deleted_threads(owner,id) VALUES(?,?)", (owner, thread_id))
-            db.execute("DELETE FROM threads WHERE owner=? AND id=?", (owner, thread_id))
+            delete_thread(db, owner, thread_id)

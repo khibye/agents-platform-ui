@@ -6,6 +6,7 @@ task=${1:-start}
 case "$task" in
     setup) uv sync --project services --locked && exec npm --prefix web ci ;;
     build|start|dev) exec npm --prefix web run "$task" -- "$@" ;;
+    mock:mcp) exec services/.venv/bin/python -m uvicorn services.mock_mcp.app:app --host 127.0.0.1 --port 5180 ;;
     test) exec npm --prefix web test ;;
     test:services) exec services/.venv/bin/python -m pytest -c services/pyproject.toml --cov-config=services/pyproject.toml --cov=services --cov-report=term --cov-fail-under=80 services tests/unit "$@" ;;
     verify:e2e) exec python3 tests/run-e2e.py "$@" ;;

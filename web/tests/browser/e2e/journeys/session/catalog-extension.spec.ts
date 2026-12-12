@@ -61,7 +61,7 @@ test("a catalog-defined agent uses its own chat endpoint and generic section ren
   );
   const app = new Workspace(page);
   await app.open();
-  await page.getByRole("button", { name: /^Single agent/ }).click();
+  await page.getByRole("button", { name: /^Start a chat/ }).click();
   await page
     .getByRole("dialog")
     .getByRole("button", { name: /^Reports/ })

@@ -91,6 +91,11 @@ export class ThreadCache {
   remove(id: string) {
     this.publish(this.rows.filter((c) => c.id !== id));
   }
+  removeFolderTree({ chatIds, folderIds }: { chatIds: string[]; folderIds: string[] }) {
+    const chats = new Set(chatIds), folders = new Set(folderIds);
+    this.folders = this.folders.filter((folder) => !folders.has(folder.id));
+    this.publish(this.rows.filter((chat) => !chats.has(chat.id)));
+  }
   notify() {
     this.publish([...this.rows]);
   }

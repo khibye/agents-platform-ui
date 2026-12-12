@@ -53,7 +53,6 @@ export function FolderRow({ folder, expanded, controls }) {
       <button
         className="folderToggle"
         data-folder-id={folder.id}
-        data-search-result={tree.searchActive || undefined}
         type="button"
         aria-expanded={expandable && !tree.searchActive ? expanded : undefined}
         aria-controls={expandable && !tree.searchActive ? controls : undefined}

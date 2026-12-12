@@ -1,10 +1,11 @@
 const loopback = new Set(['localhost', '127.0.0.1', '[::1]']);
+export const isLoopbackHost = (hostname: string) => loopback.has(hostname);
 export function serviceAddress(configured: string | undefined, port: number, site: string): string {
   const origin = new URL(site);
-  if (!configured && !loopback.has(origin.hostname))
+  if (!configured && !isLoopbackHost(origin.hostname))
     throw new Error('The application service address must be configured.');
   const url = new URL(configured || 'http://localhost:' + port, origin);
-  const local = loopback.has(url.hostname) && loopback.has(origin.hostname);
+  const local = isLoopbackHost(url.hostname) && isLoopbackHost(origin.hostname);
   if (
     (url.protocol !== 'https:' && !(local && url.protocol === 'http:')) ||
     url.username ||

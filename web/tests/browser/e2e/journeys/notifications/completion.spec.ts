@@ -2,9 +2,11 @@ import { expect, test } from "../../../../coverage/fixture";
 import { deliver } from "../reader-follow/pending/arrival/stream";
 import {
   attention,
+  desktopSwitch,
   enable,
   installDesktop,
   notices,
+  openPreferences,
   openRunning,
   route,
 } from "./fixture";
@@ -65,10 +67,8 @@ test("two background app tabs deduplicate the same final with real origin locks 
   const second = await context.newPage();
   await installDesktop(second);
   await openRunning(second);
-  await route(second, "/notifications");
-  await expect(
-    second.getByRole("button", { name: "Turn off notifications", exact: true }),
-  ).toBeVisible();
+  await openPreferences(second);
+  await expect(desktopSwitch(second)).toBeChecked();
   await attention(page, false);
   await attention(second, false, false);
   await Promise.all([
@@ -78,13 +78,9 @@ test("two background app tabs deduplicate the same final with real origin locks 
   await expect
     .poll(async () => (await notices(page)) + (await notices(second)))
     .toBe(1);
-  await route(page, "/notifications");
-  await page
-    .getByRole("button", { name: "Turn off notifications", exact: true })
-    .click();
-  await expect(
-    second.getByRole("button", { name: "Enable notifications", exact: true }),
-  ).toBeVisible();
+  await openPreferences(page);
+  await desktopSwitch(page).click();
+  await expect(desktopSwitch(second)).not.toBeChecked();
 });
 
 test("permission is requested only by enabling; reload retains the setting without notifying saved state", async ({
@@ -92,10 +88,8 @@ test("permission is requested only by enabling; reload retains the setting witho
 }) => {
   await installDesktop(page, "default");
   await openRunning(page);
-  await route(page, "/notifications");
-  await expect(
-    page.getByRole("button", { name: "Enable notifications", exact: true }),
-  ).toBeVisible();
+  await openPreferences(page);
+  await expect(desktopSwitch(page)).not.toBeChecked();
   expect(await page.evaluate(() => window.desktopFixture.requests)).toBe(0);
   await enable(page);
   expect(await page.evaluate(() => window.desktopFixture.requests)).toBe(1);
@@ -104,15 +98,35 @@ test("permission is requested only by enabling; reload retains the setting witho
     () => typeof window.emitActivityEvent === "function",
   );
   await expect.poll(() => notices(page)).toBe(0);
-  await route(page, "/notifications");
+  await openPreferences(page);
   // Permission comes from the browser on every document; the fixture restores it explicitly.
   await page.evaluate(() => {
     window.desktopFixture.permission = "granted";
     window.dispatchEvent(new Event("focus"));
   });
-  await expect(
-    page.getByRole("button", { name: "Turn off notifications", exact: true }),
-  ).toBeVisible();
+  await expect(desktopSwitch(page)).toBeChecked();
+  await desktopSwitch(page).press("Space");
+  await expect(desktopSwitch(page)).not.toBeChecked();
+  await desktopSwitch(page).press("Space");
+  await expect(desktopSwitch(page)).toBeChecked();
+  expect(await page.evaluate(() => window.desktopFixture.requests)).toBe(0);
+});
+
+test("hover leaves the dark notification switch surface transparent", async ({ page }) => {
+  await installDesktop(page, "granted");
+  await openRunning(page, { language: "en", appearance: "dark" });
+  await openPreferences(page);
+  const toggle = desktopSwitch(page);
+  await expect(toggle).not.toBeChecked();
+  await toggle.hover();
+  await expect(toggle).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await toggle.click();
+  await expect(toggle).toBeChecked();
+  await expect(toggle).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveCSS("outline-style", "solid");
 });
 
 test("denied permission explains browser settings and never re-prompts automatically", async ({
@@ -120,18 +134,10 @@ test("denied permission explains browser settings and never re-prompts automatic
 }) => {
   await installDesktop(page, "denied");
   await openRunning(page);
-  await route(page, "/notifications");
-  await expect(
-    page.getByText("Notifications are blocked by your browser", {
-      exact: true,
-    }),
-  ).toBeVisible();
-  await expect(
-    page.getByText(/open this site’s permissions in your browser settings/),
-  ).toBeVisible();
-  await page
-    .getByRole("button", { name: "Check permission again", exact: true })
-    .click();
+  await openPreferences(page);
+  await expect(page.getByText("Allow notifications in your browser’s site settings.", { exact: true })).toBeVisible();
+  await expect(desktopSwitch(page)).toHaveCount(0);
+  await page.getByRole("button", { name: "Recheck permission", exact: true }).click();
   expect(await page.evaluate(() => window.desktopFixture.requests)).toBe(0);
   await attention(page, false);
   await deliver(page, "final", "Inventory checked");
@@ -180,23 +186,12 @@ test("unsupported desktop notifications show localized Hebrew guidance without a
     Reflect.deleteProperty(window, "Notification");
   });
   await openRunning(page, { language: "he", appearance: "dark" });
-  await route(page, "/notifications");
-  await expect(
-    page.getByRole("heading", { name: "התראות בשולחן העבודה", exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByText("התראות בשולחן העבודה אינן זמינות בדפדפן הזה", {
-      exact: true,
-    }),
-  ).toBeVisible();
-  await expect(
-    page.getByText(
-      "יש להשתמש בדפדפן שתומך בהתראות בשולחן העבודה ובחיבור מאובטח.",
-      { exact: true },
-    ),
-  ).toBeVisible();
+  await openPreferences(page);
+  const row = page.locator(".desktopNotificationSetting");
+  await expect(row.getByText("התראות בשולחן העבודה", { exact: true })).toBeVisible();
+  await expect(row.getByText("לא זמין בדפדפן הזה.", { exact: true })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.locator(".notificationAction")).toHaveCount(0);
+  await expect(row.getByRole("switch")).toHaveCount(0);
 });
 
 test("reopening a saved completed answer never produces a desktop notification", async ({
@@ -238,8 +233,6 @@ test("reopening a saved completed answer never produces a desktop notification",
   await expect(page.locator(".answer")).toHaveText("Saved answer");
   await attention(page, false, false);
   expect(await notices(page)).toBe(0);
-  await route(page, "/notifications");
-  await expect(
-    page.getByRole("button", { name: "Turn off notifications", exact: true }),
-  ).toBeVisible();
+  await openPreferences(page);
+  await expect(desktopSwitch(page)).toBeChecked();
 });

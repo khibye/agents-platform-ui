@@ -13,7 +13,7 @@ from urllib.request import ProxyHandler, build_opener
 
 from .environment import TestEnvironment
 
-HEALTH = {5173: "/", 5174: "/health", 8000: "/health", 8100: "/.well-known/openid-configuration",
+HEALTH = {5173: "/", 5174: "/health", 5180: "/health", 8000: "/health", 8100: "/.well-known/openid-configuration",
           8101: "/health", 8102: "/health"}
 
 

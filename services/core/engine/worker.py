@@ -5,6 +5,7 @@ import os
 import re
 
 from services.core.engine.bookstore.gateway import ToolFailure
+from services.core.engine.connections.mcp import ConnectedMcp
 from services.core.engine.locales.copy import Copy
 from services.core.store.commands.queue.delivery import drain
 from services.core.store.editing.safety import execution_scope
@@ -16,6 +17,7 @@ class ConversationWorker:
     def __init__(self, store, resources, step=None, chunk=None):
         self.store = store
         self.resources = resources
+        self.connections = ConnectedMcp()
         self.checkpoints = Checkpoints(store)
         self.step = float(os.getenv("TACT_STEP_SECONDS", ".75")) if step is None else step
         self.chunk = float(os.getenv("TACT_CHUNK_SECONDS", ".055")) if chunk is None else chunk
@@ -41,7 +43,9 @@ class ConversationWorker:
             return
         with self.store.read() as db:
             run = db.execute(
-                "SELECT * FROM runs WHERE id=? AND status='running'", (run_id,)
+                """SELECT runs.*, threads.agent FROM runs JOIN threads
+                   ON threads.owner=runs.owner AND threads.id=runs.thread_id
+                   WHERE runs.id=? AND runs.status='running'""", (run_id,),
             ).fetchone()
         if not run:
             return
@@ -64,7 +68,10 @@ class ConversationWorker:
         try:
             state = json.loads(run["state"])
             if "result" not in state:
-                state = await self.prepare(run, user, state)
+                state = await (
+                    self.prepare(run, user, state) if run["agent"] == "bookstore"
+                    else self.connections.prepare(run, user.token, self.progress)
+                )
                 self.checkpoints.save(run, state)
             await self.deliver(run, state, user)
         except Superseded:

@@ -18,5 +18,8 @@ html[data-theme="dark"] {
       color-mix(in srgb, var(--surface-blush) 3%, var(--surface-canvas)) 32%,
       var(--surface-canvas) 74%
     );
+  --workspace-feature-surface:
+    radial-gradient(ellipse 100% 380px at 0 0, color-mix(in srgb, var(--surface-blush) 9%, var(--surface-panel)), transparent),
+    var(--surface-panel);
   --toolbar-ink: var(--text-primary);
 }

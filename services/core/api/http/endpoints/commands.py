@@ -12,7 +12,7 @@ def register_commands(router, runtime, access, User):
 
     @router.post("/chat/completions")
     async def completions(body: Completion, user: User):
-        access.require(user, body.model)
+        await access.require_completion(user, body.model)
         with store.write() as db:
             run_id = command(
                 db, user.subject, body.thread_id, body, lambda: start(db, user.subject, body)

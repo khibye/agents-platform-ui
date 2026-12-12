@@ -159,20 +159,39 @@ for (const language of ["en", "he"]) {
     await showCandidate(
       page,
       { ...snapshot("stopped", null), title },
-      { language, appearance: "light" },
+      { language, appearance: language === "he" ? "dark" : "light" },
     );
     const trigger = page.locator(".historyItem.current .conversationMenu");
     await expect(trigger).toHaveAccessibleName(
       (language === "he" ? "אפשרויות צ'אט · " : "Chat options · ") + title,
     );
-    await trigger.hover();
-    await expect(page.getByRole("tooltip")).toHaveText(
-      language === "he" ? "עוד" : "More",
-    );
-    await expect(page.getByRole("tooltip")).not.toContainText(title);
-    await trigger.click();
-    await expect(page.getByRole("menu")).toBeVisible();
-    await expect(page.getByRole("tooltip")).toHaveCount(0);
+    for (const more of [trigger, page.locator(".pinnedChatTitle .conversationMenu")]) {
+      await more.scrollIntoViewIfNeeded();
+      const originalBounds = (await more.boundingBox())!;
+      await more.hover();
+      const tooltip = page.getByRole("tooltip");
+      await expect(tooltip).toHaveText(language === "he" ? "עוד" : "More");
+      await expect(tooltip).not.toContainText(title);
+      await expect(more).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      await expect(more.locator("svg")).toHaveCSS("stroke-width", "2.55px");
+      await expect(more.locator("svg")).toHaveCSS(
+        "color",
+        language === "he" ? "rgb(252, 248, 253)" : "rgb(47, 37, 45)",
+      );
+      expect(await more.boundingBox()).toEqual(originalBounds);
+      await expect.poll(async () => {
+        const bounds = await tooltip.boundingBox();
+        return bounds ? bounds.y + bounds.height : Infinity;
+      }).toBeLessThan(originalBounds.y);
+      await more.click();
+      await expect(page.getByRole("menu")).toBeVisible();
+      await expect(more).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      await expect(more.locator("svg")).toHaveCSS("stroke-width", "2.55px");
+      await expect(tooltip).toHaveCount(0);
+      await page.keyboard.press("Escape");
+      await expect(more).toBeFocused();
+      await expect(more).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    }
     await expect(page.locator(".pinnedChatTitle")).toContainText(title);
   });
 }

@@ -13,6 +13,7 @@
 }
 .actionList[data-state="closed"] {
   animation: actionMenuExit 100ms var(--motion-exit) both;
+  pointer-events: none;
 }
 .actionList [role="menuitem"] {
   display: flex;
@@ -33,19 +34,22 @@
 .actionList [role="menuitem"][data-group-start] {
   margin-top: 6px;
 }
-html .chatShell :is(.historyItem, .agentpick) button.conversationMenu.ico {
+button.conversationMenu.ico {
   color: var(--menu-trigger-ink);
   background: transparent;
 }
-html
-  .chatShell
-  :is(.historyItem, .agentpick)
-  button.conversationMenu.ico:is(:hover, :focus-visible, [data-state="open"]) {
-  color: var(--menu-trigger-active-ink);
-  background: var(--menu-trigger-hover);
+button.conversationMenu.ico:is(:hover, :focus-visible, [data-state="open"], [data-menu-closing]) {
+  color: var(--utility-emphasis-ink);
+  background: transparent;
 }
-.chatShell button.conversationMenu.ico > svg {
+button.conversationMenu.ico > svg {
   color: inherit;
+}
+button.conversationMenu.ico:is(:hover, :focus-visible, [data-state="open"], [data-menu-closing]) > svg {
+  stroke-width: var(--utility-emphasis-stroke);
+}
+button.conversationMenu.ico:active > svg {
+  stroke-width: var(--utility-pressed-stroke);
 }
 
 @keyframes actionMenuEnter {

@@ -101,8 +101,11 @@ test("approved response, composer and floating surfaces coexist with chosen Edit
       await p.getByRole("menuitem", { name: "Delete chat" }).click();
     await approvedChatCopy(reference);
     await expect(page.getByRole("button", { name: "Cancel", exact: true })).toBeFocused();
-    // The current dialog has a visible Cancel focus ring. Compare its resting paint.
-    await Promise.all(pages.map(p => p.evaluate(() => (document.activeElement as HTMLElement)?.blur())));
+    // Compare the approved dialog surface with space reserved for the redesigned
+    // action row. Management tests cover the visible buttons and focus separately.
+    await Promise.all(pages.map(p => p.addStyleTag({
+      content: ".deleteDialog .confirmButtons { height: 40px; visibility: hidden; }",
+    })));
     await compare(".deleteDialog");
   } finally {
     await reference.close();

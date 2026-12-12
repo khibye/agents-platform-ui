@@ -10,7 +10,7 @@ from .endpoints.queries import register_queries
 
 def routes(runtime, auth):
     router = APIRouter(prefix="/v1")
-    access = AgentAccess()
+    access = AgentAccess(runtime.connections)
     user = Annotated[Principal, Depends(auth)]
     register_queries(router, runtime.store, access, user)
     register_commands(router, runtime, access, user)

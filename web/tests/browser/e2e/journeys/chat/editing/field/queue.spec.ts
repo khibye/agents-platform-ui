@@ -15,7 +15,7 @@ test("an empty queue stays hidden after an older edit acknowledgement marks it p
   await page.locator(".messageEditButton").click();
   await page.locator(".messageEditorField textarea").fill(text);
   await page.getByRole("button", { name: "Save and regenerate", exact: true }).click();
-  await expect(page.locator(".userMessageText")).toHaveText(text);
+  await expect(page.locator(".userMessageText:not([aria-hidden])")).toHaveText(text);
   await expect(page.getByText("Queue paused", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Resume queue", exact: true })).toHaveCount(0);
 });

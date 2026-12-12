@@ -58,8 +58,9 @@ export async function showCandidate(
   page: Page,
   conversation: ReturnType<typeof snapshot>,
   locale = { language: "en", appearance: "light" },
+  reducedMotion: "reduce" | "no-preference" = "reduce",
 ) {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.emulateMedia({ reducedMotion });
   await page.route(
     (url) => url.pathname === "/v1/threads",
     (r) => r.fulfill({ json: { threads: [conversation] } }),

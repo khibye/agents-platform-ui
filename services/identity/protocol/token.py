@@ -5,7 +5,7 @@ import jwt
 from fastapi import APIRouter, HTTPException, Request
 
 from services.identity.protocol.authorization import error
-from services.identity.protocol.config import clients
+from services.identity.protocol.config import Client, clients
 from services.shared.auth import decode_principal, service_gateway_secret
 
 router = APIRouter()
@@ -17,7 +17,12 @@ def delegated(data, signer):
         data.get("client_secret", "").encode(), service_gateway_secret().encode()
     ):
         return error("invalid_client", 401)
-    if data.get("requested_token_use") != "on_behalf_of" or data.get("resource") != "bookstore":
+    audiences = {
+        "bookstore": clients()["bookstore-web"],
+        "office-directory": Client("office-mcp", "", "office-directory", "office-directory"),
+    }
+    target = audiences.get(data.get("resource"))
+    if data.get("requested_token_use") != "on_behalf_of" or target is None:
         return error("invalid_target")
     try:
         subject = decode_principal(
@@ -25,7 +30,6 @@ def delegated(data, signer):
         ).subject
     except (jwt.InvalidTokenError, HTTPException):
         return error("invalid_grant")
-    target = clients()["bookstore-web"]
     return dict(
         token_type="Bearer",
         access_token=signer.access(target, subject, act={"sub": "tact-gateway"}),

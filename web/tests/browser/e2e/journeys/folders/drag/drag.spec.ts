@@ -1,6 +1,39 @@
 import { expect, test } from '../../../../../coverage/fixture';
 import { fixture, pickup, over } from './fixture';
 
+for (const destination of ['parent', 'child']) {
+  test(`dropping over a chat uses the deepest visible folder body (${destination})`, async ({ page }) => {
+    const state = await fixture(page, 0, null, 1, destination);
+    await state.history.getByRole('button', { name: 'A Parent', exact: true }).click();
+    if (destination === 'child') {
+      await state.history.getByRole('button', { name: 'Child', exact: true }).click();
+    }
+    const target = page.locator(`[data-folder-drop="${destination}"]`);
+    await pickup(page);
+    await over(page, destination === 'child' ? 'Child' : 'A Parent');
+    await expect(target).toHaveAttribute('data-drop-hover', 'true');
+    await over(page, 'Other chat 0');
+    await expect(target).toHaveAttribute('data-drop-hover', 'true');
+    await expect(page.locator('[data-drop-hover]')).toHaveCount(1);
+    await expect(target).toHaveCSS('outline-style', 'none');
+    expect(state.writes).toHaveLength(0);
+    await page.mouse.up();
+    await expect.poll(() => state.writes.length).toBe(1);
+    expect(state.writes[0]).toMatchObject({ folder_id: destination });
+  });
+}
+
+test('a chat body in its current folder does not fall back to the parent folder', async ({ page }) => {
+  const state = await fixture(page, 0, 'child', 1);
+  await pickup(page);
+  await over(page, 'A Parent');
+  await expect(page.locator('[data-folder-drop="parent"]')).toHaveAttribute('data-drop-hover', 'true');
+  await over(page, 'Other chat 0');
+  await expect(page.locator('[data-drop-hover]')).toHaveCount(0);
+  await page.mouse.up();
+  expect(state.writes).toHaveLength(0);
+});
+
 test('drag expands a collapsed branch and moves to its subfolder on release only', async ({ page }) => {
   const state = await fixture(page);
   const before = await page.locator('.folderToggle[data-folder-id="parent"]').boundingBox();

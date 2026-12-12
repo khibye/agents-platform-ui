@@ -2,6 +2,37 @@ import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "../../../../../coverage/fixture";
 import { capture, cases, nestedHistory } from "./fixture";
 
+async function checkAge(
+  row: Locator,
+  label: string,
+  timestamp: number,
+  rtl: boolean,
+  touch: boolean,
+) {
+  const time = row.locator("time.historyChatAge");
+  await expect(time).toHaveText(label);
+  await expect(time).toHaveAttribute(
+    "datetime",
+    new Date(timestamp).toISOString(),
+  );
+  await expect(time).toHaveCSS("direction", "ltr");
+  await expect(time).toHaveCSS("opacity", "1");
+  const bounds = (await time.boundingBox())!;
+  const title = (await row.locator(".thread").boundingBox())!;
+  const more = (await row.locator(".conversationMenu").boundingBox())!;
+  const timeCenter = bounds.x + bounds.width / 2;
+  const moreCenter = more.x + more.width / 2;
+  if (touch) {
+    if (rtl) expect(bounds.x).toBeGreaterThanOrEqual(more.x + more.width);
+    else expect(bounds.x + bounds.width).toBeLessThanOrEqual(more.x);
+  } else {
+    expect(Math.abs(timeCenter - moreCenter)).toBeLessThanOrEqual(1);
+  }
+  const titleCenter = title.x + title.width / 2;
+  if (rtl) expect(timeCenter).toBeLessThan(titleCenter);
+  else expect(timeCenter).toBeGreaterThan(titleCenter);
+}
+
 async function checkMore(more: Locator, touch: boolean) {
   await expect(more).toBeInViewport({ ratio: 1 });
   await expect(more).toHaveCSS("opacity", "1");
@@ -70,7 +101,10 @@ for (const { language, appearance, touch, name, options } of cases) {
     test("nested titles and More controls stay within their actual scrolling region", async ({
       page,
     }) => {
-      const title = await nestedHistory(page, language, appearance);
+      const historyNow = Date.now();
+      const { title, folderMessageTime, regularMessageTime } =
+        await nestedHistory(page, language, appearance, historyNow);
+      await page.clock.setFixedTime(historyNow);
       const nested = page.locator(".folderChildren .historyItem").last();
       await expect(nested).toBeVisible();
       await nested.scrollIntoViewIfNeeded();
@@ -96,7 +130,42 @@ for (const { language, appearance, touch, name, options } of cases) {
           .locator("svg")
           .evaluate((icon) => getComputedStyle(icon).color),
       );
-      if (!touch) await nested.hover();
+      const rtl = language === "he";
+      await checkAge(nested, "0m", folderMessageTime, rtl, touch);
+      await checkAge(regular, "1mo", regularMessageTime, rtl, touch);
+      await expect(regular.locator("time.historyChatAge")).toHaveAttribute(
+        "aria-label",
+        rtl ? /^זמן שליחה משוער/ : /^Estimated send time/,
+      );
+      await expect(nested.locator("time.historyChatAge")).toHaveCSS(
+        "font-size",
+        touch ? "11px" : "10.5px",
+      );
+      if (name === "en-light-desktop") {
+        await page.clock.setFixedTime(historyNow + 45000);
+        await expect(nested.locator("time.historyChatAge")).toHaveText("1m");
+      }
+      if (!touch) {
+        await nested.hover();
+        await expect(nested.locator(".historyChatAge")).toHaveCSS(
+          "opacity",
+          "0",
+        );
+        await expect(regular.locator(".historyChatAge")).toHaveCSS(
+          "opacity",
+          "1",
+        );
+        await page.mouse.move(0, 0);
+        await other.focus();
+        await expect(other).toBeFocused();
+        await expect(other).toHaveCSS("opacity", "1");
+        await expect(regular.locator(".historyChatAge")).toHaveCSS(
+          "opacity",
+          "0",
+        );
+        await other.blur();
+        await nested.hover();
+      }
       await checkMore(more, touch);
       if (touch) await more.tap();
       else await more.click();

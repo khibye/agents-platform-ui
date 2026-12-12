@@ -1,61 +1,24 @@
 {
   "destinations": {
     "Orchestration": "Orchestration",
-    "Notifications": "Notifications",
     "Connections": "Connected systems",
-    "Preferences": "Preferences",
     "Workspace": "Workspace",
     "Single agent": "Chats"
   },
-  "screens": {
-    "Orchestration": {
-      "title": "Monday briefing",
-      "subtitle": "Bring the latest figures and correspondence into one briefing.",
-      "section": "Orchestrator plan",
-      "rows": {
-        "performance": {
-          "title": "Check weekly performance",
-          "detail": "Analytics agent · compare this week with last week",
-          "value": "1"
-        },
-        "correspondence": {
-          "title": "Find relevant correspondence",
-          "detail": "Mail agent · gather context from recent threads",
-          "value": "2"
-        },
-        "briefing": {
-          "title": "Prepare the briefing",
-          "detail": "Orchestrator · reconcile findings and cite sources",
-          "value": "3"
-        }
-      },
-      "label": "Orchestration"
-    },
-    "Preferences": {
-      "title": "Preferences",
-      "subtitle": "Your personal workspace settings.",
-      "section": "Appearance and account",
-      "rows": {
-        "language": {
-          "title": "Interface language",
-          "detail": "Available languages · English and עברית"
-        },
-        "appearance": {
-          "title": "Appearance",
-          "detail": "Change using the appearance icon"
-        },
-        "account": {
-          "title": "Organization sign-in"
-        }
-      },
-      "label": "Preferences"
-    }
+  "orchestration": {
+    "soon": "Coming soon",
+    "title": "Many agents. One answer.",
+    "summary": "Orchestration calls specialist agents as tools, gathers information across connected systems, and brings their findings together in one answer."
   },
   "home": {
     "single": "Single agent",
+    "startChat": "Start a chat",
     "singleDetail": "Choose a specialist for one system",
     "orchestrationDetail": "Coordinate work across systems",
     "recent": "Recent chats",
+    "searchResults": "Search results",
+    "searchLocation": "In",
+    "searchEmpty": "No matching chats or folders.",
     "search": "Search",
     "empty": "Your chats will appear here.",
     "noMatch": "No matching chats",
@@ -64,13 +27,109 @@
     "chooserMany": "Work across agents and systems.",
     "closeSearch": "Close chat search"
   },
+  "usedAgents": {
+    "title": "Agents you’ve used",
+    "search": "Search used agents",
+    "closeSearch": "Close used-agent search",
+    "empty": "No matching agents.",
+    "chats_one": "{{count, number}} chat",
+    "chats_other": "{{count, number}} chats"
+  },
   "status": {
-    "preview": "Design preview",
-    "connected": "{{name}} · Connected",
-    "signIn": "Organization sign-in",
-    "light": "Light",
-    "dark": "Dark",
-    "language": "English"
+    "signIn": "Organization sign-in"
+  },
+  "connections": {
+    "connected": "Connected"
+  },
+  "agentBuilder": {
+    "recheckGateway": "Check gateway again",
+    "gatewayToolsRequired": "Register this MCP in the gateway to discover its tools.",
+    "registryUnavailable": "The agent list couldn’t refresh. Reload to see your saved changes.",
+    "authentication": "Authentication",
+    "authenticationMethod": "Sign-in method",
+    "organizationalSso": "Organizational SSO",
+    "organizationalSsoHelp": "Users connect with their organizational sign-in. The MCP must be registered in the gateway.",
+    "personalHeaders": "Personal credentials",
+    "personalHeadersHelp": "Each user enters their own credentials on first use.",
+    "previousCredential": "Previous header",
+    "nextCredential": "Next header",
+    "credentialPosition": "{{current}} of {{total}}",
+    "existingAuthentication": "Existing connection",
+    "existingAuthenticationHelp": "Choose a sign-in method to configure this existing connection.",
+    "gatewayRegistrationRequired": "Register this MCP in the LiteLLM gateway before creating an agent with Organizational SSO.",
+    "credentialNumber": "Header {{count}}",
+    "removeCredential": "Remove header {{count}}",
+    "headerName": "Header name",
+    "valueFormat": "Value format",
+    "rawValue": "As entered",
+    "credentialLabel": "Credential label",
+    "credentialInstructions": "Where to find the value",
+    "addCredential": "Add header",
+    "testCredentials": "Test with my credentials",
+    "testCredentialsHelp": "These values are used only for this discovery check.",
+    "testConnection": "Test connection",
+    "cancelCredentialTest": "Cancel test",
+    "credentialsFailed": "Could not connect with these credentials.",
+    "credentialsRequired": "Enter your own credentials to verify the connection and load this MCP’s tools.",
+    "openAuthentication": "Set up authentication",
+    "authenticationInvalid": "Add a unique header name, a label and instructions for each credential.",
+    "registrationFailed": "The agent could not be saved. Check the connection and try again.",
+    "deleteFailed": "The agent could not be deleted. Try again.",
+    "create": "Create agent",
+    "edit": "Edit agent",
+    "delete": "Delete agent",
+    "editNamed": "Edit agent {{name}}",
+    "deleteNamed": "Delete agent {{name}}",
+    "deleteDescription": "This removes the agent and its admin access. Saved chats are kept.",
+    "cancel": "Cancel",
+    "save": "Save agent",
+    "name": "Agent name",
+    "endpoint": "MCP endpoint",
+    "tools": "Tool policies",
+    "toolEndpointHint": "Enter an MCP endpoint to see its tools.",
+    "unavailable": "Tool discovery is unavailable for this endpoint in the preview. You can save the agent with no tools enabled.",
+    "invalid": "Check the name, MCP address and tool limits, then try again.",
+    "reported": "Reported by server",
+    "setHere": "Set for this agent",
+    "admins": "Agent admins",
+    "creator": "Creator",
+    "creatorNameUnavailable": "Original account",
+    "addAdmin": "Add admin",
+    "adminInvalid": "Enter an email address that isn’t already listed.",
+    "remove": "Remove",
+    "removeGrant": "Remove admin {{value}}",
+    "image": "System logo",
+    "addImage": "Add logo",
+    "replaceImage": "Replace logo",
+    "removeImage": "Remove logo",
+    "imageInvalid": "Choose a PNG, JPEG or WebP image up to 5 MB.",
+    "preview": "Preview agent",
+    "storageUnavailable": "Changes to preview agents will clear when you reload or close this tab.",
+    "recipient": "User or group email",
+    "nameRequired": "Enter an agent name.",
+    "endpointInvalid": "Use HTTPS, or HTTP with localhost, 127.0.0.1 or [::1]. Leave out credentials, queries and fragments.",
+    "toolCount_one": "{{count}} tool",
+    "toolCount_other": "{{count}} tools",
+    "enableTool": "Enable {{name}}",
+    "dangerousDescription": "Requires human approval before the tool runs.",
+    "dangerousRequired": "This tool requires human approval.",
+    "evidenceDescription": "Lets the agent cite sources returned by this tool.",
+    "timeoutDescription": "Maximum time per call, in seconds.",
+    "callLimitDescription": "Maximum calls per agent run.",
+    "approval": "Require approval",
+    "evidence": "Use as evidence",
+    "timeout": "Timeout (seconds)",
+    "callLimit": "Calls per run",
+    "disableTool": "Disable {{name}}",
+    "pageRange": "{{start, number}}–{{end, number}} of {{total, number}}",
+    "previousAdmins": "Previous admins",
+    "nextAdmins": "Next admins",
+    "previousTools": "Previous tools",
+    "nextTools": "Next tools",
+    "loading": "Discovering tools…",
+    "failed": "Tool discovery is unavailable. Check that the MCP server is running.",
+    "emptyTools": "The MCP server reported no tools.",
+    "retry": "Retry discovery"
   },
   "reader": {
     "jump": "Jump to latest",

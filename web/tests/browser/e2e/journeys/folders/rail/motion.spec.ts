@@ -88,6 +88,14 @@ for (const appearance of ["light", "dark"]) {
     page,
   }) => {
     const rail = await historyFixture(page, "en", appearance);
+    for (const heading of await rail.locator(".historySectionHeading").all()) {
+      const headingBox = await heading.boundingBox();
+      await heading.hover();
+      await expect(heading).toHaveCSS("background-color", /\/ 0\.11\)$/);
+      await expect(heading).toHaveCSS("border-radius", "6px");
+      await expect(heading.locator("svg")).toHaveCSS("stroke-width", "2px");
+      expect(await heading.boundingBox()).toEqual(headingBox);
+    }
     const row = rail.locator(".historyItem").first();
     const menu = row.locator(".conversationMenu");
     await row.hover();
@@ -97,7 +105,7 @@ for (const appearance of ["light", "dark"]) {
     );
     await menu.hover();
     await expect(menu).toHaveCSS("border-radius", "8px");
-    await expect(row).toHaveCSS("border-radius", "12px");
+    await expect(row).toHaveCSS("border-radius", "6px");
     expect(await menu.boundingBox()).toEqual(before);
     expect(
       await menu.evaluate((element) => getComputedStyle(element).transform),

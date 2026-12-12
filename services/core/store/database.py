@@ -39,6 +39,7 @@ class Database:
             conn.executescript((Path(__file__).parent / "threads/pagination/schema.sql").read_text())
             conn.execute("INSERT OR IGNORE INTO pagination_secret VALUES(1,?)", (secrets.token_bytes(32),))
 
+        with self.write() as conn:
             columns = {row["name"] for row in conn.execute("PRAGMA table_info(events)")}
             if "run_version" not in columns:
                 conn.execute("ALTER TABLE events ADD COLUMN run_version INTEGER")
@@ -53,6 +54,19 @@ class Database:
                     "DEFERRABLE INITIALLY DEFERRED"
                 )
             conn.execute("CREATE INDEX IF NOT EXISTS threads_folder ON threads(owner,folder_id)")
+            if "last_user_message_at" not in columns:
+                conn.execute("ALTER TABLE threads ADD COLUMN last_user_message_at INTEGER")
+                # Old rows have an exact send time only when the final stored message is the user's.
+                conn.execute("""
+                    UPDATE threads SET last_user_message_at=last_message_at
+                    WHERE last_message_at>0 AND (
+                        SELECT m.role FROM messages m JOIN runs r ON r.id=m.run_id
+                        WHERE r.owner=threads.owner AND r.thread_id=threads.id
+                        ORDER BY m.rowid DESC LIMIT 1
+                    )='user'
+                """)
+            if "estimated_user_message_at" not in columns:
+                conn.execute("ALTER TABLE threads ADD COLUMN estimated_user_message_at INTEGER")
 
     @contextmanager
     def worker_lease(self):

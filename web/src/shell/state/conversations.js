@@ -1,6 +1,6 @@
 import { conversationOptions } from './conversation/options';
 import { useConversationManagement } from './conversation/use-management';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { draft } from '../../services/chat/schema/snapshot';
 
 export function useConversations(session, route, t) {
@@ -8,7 +8,10 @@ export function useConversations(session, route, t) {
   const [draftAgent, pickAgent] = useState(null),
     [draftTitle, setDraftTitle] = useState(null);
   const [instance, newInstance] = useState(0);
-  const chats = [...session.chats].sort((a, b) => b.lastMessageAt - a.lastMessageAt);
+  const chats = useMemo(
+    () => [...session.chats].sort((a, b) => b.lastMessageAt - a.lastMessageAt),
+    [session.chats],
+  );
   const draftId = draftAgent || session.agents.find((a) => a.available)?.id;
   function start(chosen) {
     newInstance((previous) => previous + 1);

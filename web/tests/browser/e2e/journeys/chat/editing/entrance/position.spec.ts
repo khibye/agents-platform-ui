@@ -23,6 +23,7 @@ for (const language of ["en", "he"])
             language,
             appearance: language === "he" ? "dark" : "light",
           },
+          reduced ? "reduce" : "no-preference",
         );
         const row = page.locator(".question").nth(23);
         await expect(row).toBeVisible();
@@ -45,8 +46,12 @@ for (const language of ["en", "he"])
             }),
           )
           .toBe(32);
-        await page.emulateMedia({
-          reducedMotion: reduced ? "reduce" : "no-preference",
+        await row.evaluate(async (message) => {
+          const pane = message.closest(".chatShell")!;
+          const animations = pane.getAnimations({ subtree: true });
+          await Promise.allSettled(animations
+            .filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime))
+            .map((animation) => animation.finished));
         });
         await row.evaluate(
           (row, inset) => {

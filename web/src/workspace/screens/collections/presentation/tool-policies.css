@@ -1,0 +1,190 @@
+.agentPolicySwitch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-inline-size: 0;
+  cursor: pointer;
+}
+.agentPolicySwitch:has(input:disabled) { cursor: default; }
+.agentPolicyCopy {
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.agentSwitchControl {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 44px;
+  block-size: 44px;
+}
+.agentSwitchControl input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.agentSwitchTrack {
+  position: relative;
+  inline-size: 32px;
+  block-size: 18px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--text-secondary) 42%, var(--surface-raised));
+  color: var(--text-primary);
+  pointer-events: none;
+}
+.agentSwitchTrack::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.agentSwitchControl input:checked + .agentSwitchTrack {
+  background: var(--text-accent);
+  color: var(--surface-canvas);
+}
+.agentSwitchControl input:checked + .agentSwitchTrack::after { inset-inline-start: 17px; }
+.agentPolicySwitch:hover input:not(:disabled) + .agentSwitchTrack { filter: brightness(1.08); }
+.agentSwitchControl input:disabled + .agentSwitchTrack { opacity: .58; }
+.agentSwitchControl input:focus-visible + .agentSwitchTrack {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  .agentSwitchTrack {
+    forced-color-adjust: none;
+    box-shadow: inset 0 0 0 1px ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+  .agentSwitchControl input:checked + .agentSwitchTrack {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .agentSwitchTrack { transition: background-color var(--motion-fast), filter var(--motion-fast); }
+  .agentSwitchTrack::after {
+    transition: inset-inline-start var(--motion-interaction) ease-out, background-color var(--motion-fast);
+  }
+}
+
+.agentPolicyLayout {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 1.9fr);
+  border-radius: 9px;
+  background: var(--surface-raised);
+  margin-block: 3px 6px;
+  padding: 5px;
+  gap: 6px;
+}
+.agentPolicyIndex {
+  list-style: none;
+  margin: 0;
+  padding: 3px;
+  min-inline-size: 0;
+}
+.agentPolicyRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px;
+}
+.agentPolicyRow:has(> [aria-current="true"])::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: calc(50% - 7px);
+  inline-size: 2px;
+  block-size: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--text-accent);
+  pointer-events: none;
+}
+.agentPolicyRow .agentPolicySelect {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 5px 6px;
+  padding-inline-start: 10px;
+  border-radius: 5px;
+  text-align: start;
+  font-size: 13px;
+}
+.agentPolicyRow .agentPolicySelect > svg {
+  inline-size: 14px;
+  block-size: 14px;
+  color: var(--text-secondary);
+}
+.agentPolicyRow bdi { overflow-wrap: anywhere; }
+.agentPolicyIndex .agentPolicyRow > .agentPolicySelect:is(:hover, :active) {
+  background: transparent;
+  transform: none;
+  box-shadow: none;
+  color: var(--utility-emphasis-ink);
+}
+.agentPolicyRow .agentPolicySelect:hover > svg {
+  color: currentColor;
+  stroke-width: var(--utility-emphasis-stroke);
+}
+.agentPolicyRow .agentPolicySelect[aria-current="true"] { font-weight: 620; }
+.agentPolicyNavigation {
+  display: grid;
+  align-content: start;
+  min-inline-size: 0;
+}
+.agentPolicyNavigation .agentPager { margin-inline: 5px; }
+.agentPolicyRow .agentToolAvailability {
+  inline-size: 38px;
+  block-size: 44px;
+  color: var(--text-secondary);
+}
+.agentPolicyRow .agentToolAvailability[aria-pressed="true"] { color: var(--text-accent); }
+.agentPolicyRow .agentToolAvailability:is(:hover, :active) { color: var(--utility-emphasis-ink); }
+
+.agentPolicyPanel {
+  min-inline-size: 0;
+  padding: 12px;
+  background: var(--surface-panel);
+  border-radius: 6px;
+}
+.agentPolicyHeading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-block-end: 8px;
+}
+.agentPolicyHeading h4 {
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.agentMetadata {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 12px;
+  align-items: start;
+}
+.agentMetadata .agentPolicySwitch { grid-column: 1 / -1; }
+@container (inline-size < 520px) {
+  .agentPolicyLayout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .agentPolicyPanel { animation: fade var(--motion-fast) ease-out both; }
+}

@@ -38,7 +38,7 @@ export function useSession(selected) {
     { api, cache, streams, recovery, report },
   );
   const guarded = useRequestGuard(cache, resources.refresh, report, setError);
-  const folderActions = useFolderActions(api, guarded, resources.refresh, report);
+  const folderActions = useFolderActions(api, cache, guarded, resources.refresh, report);
   return {
     ...resources,
     ...folderActions,

@@ -23,19 +23,25 @@ for (const [language, workspace, preferences] of [
     await expect.soft(page.getByRole("button", settings)).toHaveCount(1);
     const settingsButton = header.getByRole("button", settings);
     await settingsButton.click();
-    await expect(page).toHaveURL(/preferences$/);
-    await expect(settingsButton).toHaveAttribute("aria-current", "page");
-    const signOut = page.getByRole("button", {
+    const panel = page.getByRole("dialog", settings);
+    await expect(panel).toBeVisible();
+    await expect(panel.getByRole("heading", settings)).toBeFocused();
+    await expect(settingsButton).toHaveAttribute("aria-expanded", "true");
+    const signOut = panel.getByRole("button", {
       name: language === "en" ? "Sign out" : "יציאה מהחשבון",
       exact: true,
     });
     await expect(signOut).toBeVisible();
     await page.setViewportSize({ width: 320, height: 680 });
-    await signOut.scrollIntoViewIfNeeded();
+    await expect(panel).toBeInViewport({ ratio: 1 });
     await expect(signOut).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("Escape");
+    await expect(settingsButton).toBeFocused();
+    await settingsButton.click();
+    await expect(panel).toBeInViewport({ ratio: 1 });
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.getByRole("link", home).click();
-    await expect(settingsButton).not.toHaveAttribute("aria-current", "page");
+    await page.getByRole("heading", home).click();
+    await expect(settingsButton).toHaveAttribute("aria-expanded", "false");
     await expect(page.getByRole("heading", home)).toBeVisible();
   });
 }

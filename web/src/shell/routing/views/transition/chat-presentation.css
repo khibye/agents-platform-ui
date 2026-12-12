@@ -1,5 +1,12 @@
 .chatPresentation { display: flex; flex: 1; flex-direction: column; min-height: 0; min-width: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .chatPresentation { animation: chatArrive 180ms cubic-bezier(.2,.7,.25,1) both; }
+  .chatPresentation[data-entry="recent"] {
+    animation: recentChatArrive 175ms cubic-bezier(.2,.7,.25,1) both;
+  }
 }
 @keyframes chatArrive { from { opacity: .35; } to { opacity: 1; } }
+@keyframes recentChatArrive {
+  from { opacity: .55; translate: 0 4px; }
+  to { opacity: 1; translate: none; }
+}

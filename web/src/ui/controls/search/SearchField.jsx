@@ -35,7 +35,7 @@ export function SearchField({ expanded, expand, close, label, ...input }) {
           aria-expanded={false}
           onClick={expand}
         >
-          <Search />
+          <Search aria-hidden="true" />
         </button>
       )}
     </>

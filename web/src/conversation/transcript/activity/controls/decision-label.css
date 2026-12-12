@@ -10,7 +10,6 @@
   align-items: center;
   justify-content: center;
   gap: inherit;
-  transition-property: none;
 }
 .decisionLabel > [aria-hidden="true"] {
   opacity: 0;

@@ -5,6 +5,7 @@ from uuid import uuid4
 
 from fastapi import HTTPException
 
+from .branch import branch_inventory, branch_scope, delete_branch
 from .lookup import folder_list, require_folder, require_revision, validate_parent
 
 
@@ -67,3 +68,19 @@ class FolderRepository:
                 "UPDATE threads SET folder_id=?,metadata_revision=metadata_revision+1 WHERE owner=? AND folder_id=?",
                 target,
             )
+
+    def preview_delete(self, owner, folder_id, revision):
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN")
+            require_revision(db, owner, folder_id, revision)
+            folders, chats = branch_inventory(db, owner, folder_id)
+            return {
+                "scope": branch_scope(owner, folder_id, folders, chats),
+                "folders": len(folders),
+                "chats": len(chats),
+            }
+
+    def delete_contents(self, owner, folder_id, revision, scope):
+        with self.write() as db:
+            require_revision(db, owner, folder_id, revision)
+            return delete_branch(db, owner, folder_id, scope)

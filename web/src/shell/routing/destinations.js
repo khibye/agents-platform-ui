@@ -4,8 +4,8 @@ export const destinations = [
   { path: '/conversations', area: 'Workspace' },
   { path: '/chat/:id', area: 'Single agent' },
   { path: '/orchestration', area: 'Orchestration' },
-  { path: '/preferences', area: 'Preferences' },
-  { path: '/notifications', area: 'Notifications' },
+  { path: '/preferences', area: 'Workspace' },
+  { path: '/notifications', area: 'Workspace' },
   { path: '/connections', area: 'Connections' },
   { path: '*', area: 'Workspace' },
 ];

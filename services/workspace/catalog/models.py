@@ -19,6 +19,9 @@ class AgentInfo(Model):
     id: Key
     name: Text
     icon: Key
+    image: Annotated[str, StringConstraints(
+        max_length=65536, pattern=r"^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$",
+    )] | None = None
     names: LocalizedText
     descriptions: LocalizedText
     capabilities: tuple[Key, ...]

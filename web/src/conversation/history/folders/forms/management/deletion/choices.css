@@ -1,0 +1,85 @@
+.folderDeletionChoices {
+  display: grid;
+  min-inline-size: 0;
+  gap: 3px;
+  border: 0;
+  padding: 0;
+  margin: 16px 0 0;
+}
+.folderDeletionChoices legend {
+  margin: 0 0 3px;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.folderDeletionChoices label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-block-size: 30px;
+  width: fit-content;
+  font-size: 13px;
+  font-weight: 570;
+  transition: color var(--motion-fast) ease-out;
+}
+.folderDeletionChoices label:not(:has(:checked)) {
+  color: var(--text-secondary);
+}
+.sheet .folderDeletionChoices input[type="radio"] {
+  flex: none;
+  inline-size: 16px;
+  block-size: 16px;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--text-accent);
+}
+.folderDeletionChoices > p {
+  margin-inline-start: 21px;
+}
+.folderDeletionPreview {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 44px;
+  margin-block-start: 3px;
+  margin-inline: 21px 0;
+}
+.folderDeletionPreview [role="status"] {
+  color: var(--text-primary);
+}
+.folderDeletionStatus {
+  display: block;
+}
+.folderDeletionLabel {
+  display: inline-grid;
+}
+.folderDeletionLabel > span {
+  grid-area: 1 / 1;
+}
+.folderDeletionLabel > span[data-active="false"] {
+  visibility: hidden;
+}
+.folderDeletionChoices ~ .confirmButtons {
+  margin-block-start: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .folderDeletionStatus,
+  .folderDeletionLabel > span[data-active="true"] {
+    animation: folderDeletionDetail var(--motion-fast) ease-out both;
+  }
+}
+@keyframes folderDeletionDetail {
+  from { opacity: 0.35; translate: 0 2px; }
+  to { opacity: 1; translate: none; }
+}
+.folderDeletionError {
+  margin-block-start: 12px;
+}
+.folderDeletionChoices ~ .confirmButtons {
+  flex-wrap: wrap;
+}
+@media (pointer: coarse) {
+  .folderDeletionChoices label {
+    min-block-size: var(--touch-target);
+  }
+}

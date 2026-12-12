@@ -1,6 +1,8 @@
 html[data-theme="dark"] {
+  --utility-emphasis-ink: #fcf8fd;
   --focus-ring: #c5a0bc;
-  --button-hover-surface: #51414e;
+  --button-hover-surface: color-mix(in srgb, var(--text-accent) 13%, var(--surface-panel));
   --button-hover-ink: #fff;
+  --button-shadow-ink: var(--surface-frame);
   --page-scrollbar: #616166 transparent;
 }

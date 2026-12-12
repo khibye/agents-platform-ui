@@ -6,10 +6,12 @@
     radial-gradient(ellipse 90% 260px at 10% 0, #f4e5dd, transparent) fixed,
     var(--surface-frame);
   --toolbar-control-ink: #6f5c69;
-  --toolbar-control-hover-surface: #efe6ec;
-  --toolbar-control-hover-ink: #62384f;
   --workspace-canvas:
     radial-gradient(ellipse at 90% 0, #f8e9d985, transparent 40%), #fffcf8;
+  --workspace-feature-surface:
+    radial-gradient(ellipse 90% 360px at 0 0, #f9eee7, transparent),
+    radial-gradient(ellipse 75% 450px at 100% 0, #f5edf2, transparent),
+    #fff9f4;
   --toolbar-ink: #513c4c;
   --brand-icon: #99667a;
   --location-ink: #70656e;

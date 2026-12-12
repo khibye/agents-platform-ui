@@ -30,6 +30,12 @@ class Gateway:
     async def list_tools(self, token: str) -> list[dict]:
         return await self._request("GET", "/tools", token, list)
 
+    async def list_office_tools(self, token: str) -> list[dict]:
+        return await self._request("GET", "/office/tools", token, list)
+
+    async def call_office(self, tool: str, args: dict, token: str) -> dict:
+        return await self._request("POST", f"/office/tools/{tool}", token, dict, json=args)
+
     async def _request(self, method, path, token, expected, **options):
         headers = {"Authorization": f"Bearer {token}", "X-Tact-Service": gateway_channel_key()}
         try:

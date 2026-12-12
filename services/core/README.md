@@ -14,7 +14,9 @@ The default model is `glm-4.7` on the general Z.ai API. Set `ZAI_MODEL` or `ZAI_
 
 ## Streaming interface
 
-`GET /v1/models` lists the available chat model. `POST /v1/chat/completions` accepts a streaming text completion with `model: "bookstore"`, `stream: true` and a final user message. The UI also sends stable `thread_id`, per-submission `request_id` and `locale`. Plain clients that omit these extension fields get a fresh conversation and request ID. Repeating a previously accepted command with the same owner, ID and payload is safe. Reusing a request ID for a different command returns 409.
+`GET /v1/models` lists Bookstore. `POST /v1/chat/completions` accepts a streaming text completion with `model` set to `bookstore` or a chat-capable Workspace connection UUID, `stream: true` and a final user message. The UI also sends stable `thread_id`, per-submission `request_id` and `locale`. Plain clients that omit these extension fields get a fresh conversation and request ID. Repeating a previously accepted command with the same owner, ID and payload is safe. Reusing a request ID for a different command returns 409.
+
+For a registered connection, Core checks access through the trusted Workspace origin before accepting a turn. Missing personal credentials return HTTP 428 without creating chat state. The local connected-agent fixture supports listing offices through the registered MCP using the same streaming and history interfaces as Bookstore. Workspace handles delegation and per-user credentials. Configure the trusted Workspace origin with `TACT_WORKSPACE_INTERNAL_URL` (default `http://localhost:8101`).
 
 The response is an SSE stream of OpenAI-style `chat.completion.chunk` objects, followed by `data: [DONE]`. The independent worker continues when a reader disconnects. Every event has a durable SSE ID and an extension:
 

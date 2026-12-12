@@ -4,9 +4,8 @@
   --sheet-surface: #fffefa;
   --context-panel-surface: #f6f0ee;
   --context-panel-input-surface: #ede6e8;
-  --destructive-surface: #954b57;
   --delete-icon-surface: #f3e5e7;
   --delete-icon-ink: #905565;
-  --delete-confirm-resting-surface: #804856;
+  --delete-action-ink: #804856;
   --delete-target-scrollbar: #99859785 transparent;
 }

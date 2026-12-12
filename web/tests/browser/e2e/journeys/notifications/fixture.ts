@@ -96,14 +96,21 @@ export async function route(page: Page, destination: string) {
   }, destination);
 }
 
+export function desktopSwitch(page: Page) {
+  return page.getByRole("switch", { name: "Desktop notifications", exact: true });
+}
+
+export async function openPreferences(page: Page) {
+  const trigger = page.locator(".preferencesTrigger");
+  await expect(trigger).toBeVisible();
+  if ((await trigger.getAttribute("aria-expanded")) !== "true") await trigger.click();
+  await expect(page.locator(".preferencesPanel")).toBeVisible();
+}
+
 export async function enable(page: Page) {
-  await route(page, "/notifications");
-  await page
-    .getByRole("button", { name: "Enable notifications", exact: true })
-    .click();
-  await expect(
-    page.getByRole("button", { name: "Turn off notifications", exact: true }),
-  ).toBeVisible();
+  await openPreferences(page);
+  await desktopSwitch(page).click();
+  await expect(desktopSwitch(page)).toBeChecked();
   await route(page, "/chat/control-fixture");
   await expect(
     page.getByRole("textbox", { name: "Message Bookstore" }),

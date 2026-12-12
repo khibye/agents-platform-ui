@@ -21,14 +21,30 @@
 .localSearch input:focus-visible {
   outline: none;
 }
-.localSearch button {
+.localSearch .searchClose {
   padding: 2px;
+}
+.shell button:is(.searchClose, .searchTrigger, .chatAgentFilterTrigger):is(:hover, :active, :focus-visible, [data-state="open"]) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+}
+.shell button:is(.searchClose, .searchTrigger, .chatAgentFilterTrigger):is(:hover, :active, :focus-visible, [data-state="open"]) > svg {
+  color: var(--utility-emphasis-ink);
+  stroke-width: var(--utility-emphasis-stroke);
+}
+.shell button:is(.searchClose, .searchTrigger, .chatAgentFilterTrigger):active > svg {
+  stroke-width: var(--utility-pressed-stroke);
 }
 .sidebar .localSearch {
   margin-block: 6px;
 }
-.resumeHeading:has(.localSearch) {
-  flex-wrap: wrap;
+.resumeHeading:has(.localSearch) h2 {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .recentWork .localSearch {
   margin: 8px 0;
@@ -42,6 +58,10 @@
   min-height: 30px;
   --surface-shift: 3px 0;
   --surface-duration: var(--motion-interaction);
+}
+.recentWork .resumeHeading .localSearch {
+  flex: none;
+  width: min(50%, 235px);
 }
 [dir="rtl"] .localSearch {
   --surface-shift: -3px 0;

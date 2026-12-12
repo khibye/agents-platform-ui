@@ -56,3 +56,40 @@ def test_invalid_catalog_is_rejected(tmp_path):
         path.write_text(json.dumps(lines))
         with pytest.raises(ValueError):
             AgentCatalog(path, "http://localhost:8000")
+
+
+def test_mcp_catalog_requires_identity_and_lists_only_registered_sources(tmp_path, monkeypatch):
+    from services.workspace.discovery import mcp
+
+    requests = []
+
+    async def office(endpoint):
+        requests.append(("office", endpoint))
+        return [{"name": "lookup_office", "_meta": {"ignored": "internal"}}]
+
+    async def bookstore(token):
+        requests.append(("bookstore", token))
+        return [{"name": "reserve_book", "_meta": {
+            "dangerous": True, "evidence": False, "timeout": 5, "max_calls_per_run": 1,
+            "ignored": "internal",
+        }}]
+
+    monkeypatch.setattr(mcp, "_office_tools", office)
+    monkeypatch.setattr(mcp, "_bookstore_tools", bookstore)
+    app = create_app(settings(tmp_path))
+    with TestClient(app) as client:
+        assert client.get("/v1/mcp-tools/office").status_code == 401
+        assert requests == []
+        app.dependency_overrides[workspace_user] = lambda: Principal(
+            "a", "charlie", "Charlie", "workspace-bearer", frozenset({"workspace"})
+        )
+        assert client.get("/v1/mcp-tools/unregistered").status_code == 422
+        assert requests == []
+        office_response = client.get("/v1/mcp-tools/office")
+        assert office_response.json() == {"tools": [{"name": "lookup_office"}]}
+        assert office_response.headers["cache-control"] == "no-store"
+        assert client.get("/v1/mcp-tools/bookstore").json() == {"tools": [{
+            "name": "reserve_book",
+            "_meta": {"dangerous": True, "evidence": False, "timeout": 5, "max_calls_per_run": 1},
+        }]}
+        assert requests == [("office", "http://localhost:5180/mcp"), ("bookstore", "workspace-bearer")]

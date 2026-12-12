@@ -40,7 +40,7 @@ export function EditProposal({ action, save, cancel, pending }) {
         inert={pending}
       />
       <div className="approvalEditActions">
-        <button type="button" onClick={cancel} disabled={pending}>
+        <button className="taskButton" data-tone="quiet" type="button" onClick={cancel} disabled={pending}>
           <X aria-hidden="true" />
           {t("common:actions.cancel")}
         </button>

@@ -22,10 +22,7 @@ html[data-theme="dark"]
     .agent small,
     .sidebar label,
     .tools .ico,
-    .areaLabel,
-    .platformPage > p,
     .platformRow small,
-    .end,
     .citation span
   ) {
   color: var(--heading-ink);
@@ -36,7 +33,7 @@ html[data-theme="dark"]:root
     .proposal,
     .receipt,
     .dock form,
-    .agentpick button,
+    .agentpick button:not(:where(.conversationMenu)),
     .stepper,
     .sheet input,
     .agent span,
@@ -56,7 +53,7 @@ html[data-theme="dark"]
   ) {
   color: var(--live-ink);
 }
-html[data-theme="dark"] button:where(:not(:disabled, [aria-disabled="true"])):hover {
+html[data-theme="dark"] button:where(:not(:disabled, [aria-disabled="true"], .queueGrip)):hover {
   background: var(--button-hover-surface);
   color: var(--button-hover-ink);
 }

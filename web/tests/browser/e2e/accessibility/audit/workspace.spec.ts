@@ -21,7 +21,7 @@ for (const appearance of ["light", "dark"]) {
       );
       await installAuditEngine(page);
       await checkAccessibility(page, "workspace", info);
-      await page.getByRole("button", { name: /^Single agent/ }).click();
+      await page.getByRole("button", { name: /^Start a chat/ }).click();
       const dialog = page.getByRole("dialog");
       await expect(dialog).toBeVisible();
       await checkAccessibility(page, "select-agent", info);

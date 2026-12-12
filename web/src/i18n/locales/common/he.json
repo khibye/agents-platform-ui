@@ -36,7 +36,15 @@
     "signIn": "כניסה באמצעות הארגון"
   },
   "agents": {
+    "connectNamed": "התחברות אל {{name}}",
+    "checkingConnection": "בודקים את החיבור שלך…",
+    "connectionUnavailable": "לא ניתן היה לבדוק את החיבור.",
+    "personalCredentials": "יש להזין את פרטי הגישה האישיים שלך למערכת.",
+    "credentialRejected": "לא ניתן היה לאמת את פרטי הגישה. יש לבדוק את הערכים ולנסות שוב.",
+    "connect": "התחברות",
+    "reconnect": "יש להתחבר למערכת כדי להמשיך.",
     "directory": "ספריית סוכנים",
+    "previewAgent": "סוכן בתצוגה מקדימה · צ׳אט לא זמין",
     "unavailable": "לא זמין"
   },
   "brand": {

@@ -16,7 +16,7 @@ test("utility icons stay still while primary-card feedback remains restrained", 
   await expect(icon).toHaveCSS("translate", "none");
   expect(await language.boundingBox()).toEqual(bounds);
 
-  const card = page.getByRole("button", { name: /^Single agent/ });
+  const card = page.getByRole("button", { name: /^Start a chat/ });
   await card.hover({ position: { x: 20, y: 20 } });
   await expect(icon).toHaveCSS("translate", "none");
   const spotlight = () =>
@@ -47,7 +47,7 @@ test("high contrast clears pointer effects and preserves the action", async ({
   page,
 }) => {
   await new Workspace(page).open();
-  const card = page.getByRole("button", { name: /^Single agent/ });
+  const card = page.getByRole("button", { name: /^Start a chat/ });
   const arrow = card.locator("svg").last();
   await card.hover({ position: { x: 20, y: 20 } });
   await expect(arrow).toHaveCSS("translate", "none");
