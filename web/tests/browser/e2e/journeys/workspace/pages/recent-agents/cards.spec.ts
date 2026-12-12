@@ -27,7 +27,7 @@ async function workspace(page: Page, language = "en") {
 
 test("a used agent card opens the latest chat with just that agent's history", async ({ page }) => {
   await workspace(page);
-  const cards = page.getByRole("region", { name: "Agents you’ve used" });
+  const cards = page.getByRole("region", { name: "Chasers you’ve used" });
   await expect(page.getByRole("button", { name: /^Start a chat/ })).toBeVisible();
   await expect(cards.getByRole("listitem")).toHaveCount(4);
   const card = cards.getByRole("button", { name: /^Bookstore/ });
@@ -36,7 +36,7 @@ test("a used agent card opens the latest chat with just that agent's history", a
   const label = (await card.locator(".usedAgentLabel").boundingBox())!;
   expect(mark.y + mark.height).toBeLessThan(label.y);
   expect(mark.x).toBe(label.x);
-  const searchToggle = cards.getByRole("button", { name: "Search used agents" });
+  const searchToggle = cards.getByRole("button", { name: "Search Chasers" });
   await searchToggle.focus();
   await page.keyboard.press("Tab");
   await expect(card).toBeFocused();
@@ -55,12 +55,12 @@ test("a used agent card opens the latest chat with just that agent's history", a
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(card.locator(".usedAgentSymbol")).toHaveCSS("translate", "none");
   await expect(card.locator(".usedAgentArrow")).toHaveCSS("translate", "none");
-  const search = cards.getByRole("textbox", { name: "Search used agents" });
+  const search = cards.getByRole("textbox", { name: "Search Chasers" });
   await searchToggle.press("Enter");
   await expect(search).toBeFocused();
   await expect(search).toHaveAttribute("placeholder", "Search");
   await search.fill("no such agent");
-  await expect(cards.getByRole("status")).toHaveText("No matching agents.");
+  await expect(cards.getByRole("status")).toHaveText("No matching Chasers.");
   await search.press("Escape");
   await expect(cards.getByRole("listitem")).toHaveCount(4);
   await expect(searchToggle).toBeFocused();
@@ -78,12 +78,12 @@ test("a used agent card opens the latest chat with just that agent's history", a
 test("used agents scroll in Hebrew and reveal matching archived chats", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 780 });
   await workspace(page, "he");
-  const cards = page.getByRole("region", { name: "סוכנים שהשתמשת בהם" });
+  const cards = page.getByRole("region", { name: "צ׳ייסרים שהשתמשת בהם" });
   const list = cards.getByRole("list");
   await expect(cards.getByRole("listitem")).toHaveCount(4);
   expect(await list.evaluate(node => node.scrollWidth > node.clientWidth)).toBe(true);
   expect(await page.locator("html").evaluate(node => node.scrollWidth)).toBeLessThanOrEqual(390);
-  await cards.getByRole("button", { name: "חיפוש סוכנים שהשתמשת בהם" }).click();
+  await cards.getByRole("button", { name: "חיפוש צ׳ייסרים שהשתמשת בהם" }).click();
   const search = cards.getByRole("textbox");
   const fieldWidth = (await search.boundingBox())!.width;
   const sectionWidth = (await cards.boundingBox())!.width;

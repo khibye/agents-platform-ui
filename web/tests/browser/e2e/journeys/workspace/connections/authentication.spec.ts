@@ -10,7 +10,7 @@ test("personal authentication fits on desktop and additional headers reuse the e
   await page.route("**/v1/mcp-connections", route => route.fulfill({ json: { connections: [] } }));
   await page.goto("/#/connections");
   await page.locator(".agentEditorToggle").click();
-  const editor = page.getByRole("form", { name: "Create agent" });
+  const editor = page.getByRole("form", { name: "Create Chaser" });
   await editor.getByRole("button", { name: "Authentication", exact: true }).click();
   await editor.getByRole("radio", { name: "Personal credentials" }).check();
   const first = editor.getByRole("textbox", { name: "Header name" });
@@ -61,10 +61,10 @@ test("personal authentication stacks inside a narrow Hebrew dark editor", async 
 test("gateway registration gates Organizational SSO and signed-in users can use the registered MCP", async ({ page }) => {
   await page.goto("/#/connections");
   await page.locator(".agentEditorToggle").click();
-  const editor = page.getByRole("form", { name: "Create agent" });
-  await editor.getByRole("textbox", { name: "Agent name" }).fill("Organizational office");
+  const editor = page.getByRole("form", { name: "Create Chaser" });
+  await editor.getByRole("textbox", { name: "Chaser name" }).fill("Organizational office");
   const endpoint = editor.getByRole("textbox", { name: "MCP endpoint" });
-  const submit = editor.getByRole("button", { name: "Create agent", exact: true });
+  const submit = editor.getByRole("button", { name: "Create Chaser", exact: true });
   await endpoint.fill("https://unregistered.example/mcp");
   await expect(editor.getByRole("alert")).toContainText("Register this MCP in the LiteLLM gateway");
   await expect(submit).toBeDisabled();
@@ -85,8 +85,8 @@ test("gateway registration gates Organizational SSO and signed-in users can use 
 test("creator discovery is separate from a user's first-use personal credential", async ({ page }) => {
   await page.goto("/#/connections");
   await page.locator(".agentEditorToggle").click();
-  const editor = page.getByRole("form", { name: "Create agent" });
-  await editor.getByRole("textbox", { name: "Agent name" }).fill("Personal office");
+  const editor = page.getByRole("form", { name: "Create Chaser" });
+  await editor.getByRole("textbox", { name: "Chaser name" }).fill("Personal office");
   await editor.getByRole("textbox", { name: "MCP endpoint" }).fill(office);
   await editor.getByRole("button", { name: "Authentication", exact: true }).click();
   await editor.getByRole("radio", { name: "Personal credentials" }).check();
@@ -116,7 +116,7 @@ test("creator discovery is separate from a user's first-use personal credential"
   await expect(editor.getByRole("button", { name: "Test connection", exact: true })).toHaveCount(0);
   await expect(editor.getByRole("button", { name: "Test with my credentials" })).toHaveCount(0);
   await expect(editor.getByText("These values are used only for this discovery check.")).toHaveCount(0);
-  await editor.getByRole("button", { name: "Create agent", exact: true }).click();
+  await editor.getByRole("button", { name: "Create Chaser", exact: true }).click();
   await expect(editor).toHaveCount(0);
 
   const workspace = new Workspace(page);

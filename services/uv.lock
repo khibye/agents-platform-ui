@@ -2146,7 +2146,7 @@ wheels = [
 ]
 
 [[package]]
-name = "tact-workspace"
+name = "ace-workspace"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

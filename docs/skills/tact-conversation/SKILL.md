@@ -1,6 +1,6 @@
 ---
 name: tact-conversation
-description: Preserve Tact History, search, transcript anchoring, editing, queued delivery, tool review and recovery when changing chat behavior.
+description: Preserve Ace History, search, transcript anchoring, editing, queued delivery, tool review and recovery when changing chat behavior.
 ---
 
 # Conversation continuity
@@ -67,7 +67,7 @@ Successful recursive deletion
 | Typing or queueing | A draft or queue entry is local or pending work. No committed message time appears. |
 | Request pending | Keep a distinct in-flight state. Return to the live edge after explicit send, with the existing messages moving coherently when motion is enabled. |
 | Server acknowledges the send | The message becomes a saved turn with its authoritative send time. Its time can appear before an agent reply. |
-| Agent result is persisted | The reply can receive its saved time. Unavailable times from legacy history stay blank. |
+| Chaser result is persisted | The reply can receive its saved time. Unavailable times from legacy history stay blank. |
 | Reconnect or history page | Merge by stable identities and cursor, preserve already visible results and keep the reader anchored if they are reviewing older turns. |
 | Replace and regenerate | Replace the displayed suffix when the server accepts the edit. Use the same transition policy as other content replacements while preserving the draft and chosen reader position on failure. |
 

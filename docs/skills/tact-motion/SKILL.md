@@ -1,11 +1,11 @@
 ---
 name: tact-motion
-description: Design and verify Tact motion offline. Includes a 25-pattern catalog and examples for anchored scrolling, chat switches, disclosure, reflow and interruption.
+description: Design and verify Ace motion offline. Includes a 25-pattern catalog and examples for anchored scrolling, chat switches, disclosure, reflow and interruption.
 ---
 
-# Tact motion playbook
+# Ace motion playbook
 
-Use this skill for movement, loading handoffs, transition timing, focus and scroll continuity. Tact has a pinned composer, a transcript, History and page navigation. Workspace also holds Recent chats, Preferences and Connected systems. A transition must help users follow a change on one of those surfaces. It must work in Hebrew and English, with pointer, touch and keyboard input.
+Use this skill for movement, loading handoffs, transition timing, focus and scroll continuity. Ace has a pinned composer, a transcript, History and page navigation. Workspace also holds Recent chats, Preferences and Connected systems. A transition must help users follow a change on one of those surfaces. It must work in Hebrew and English, with pointer, touch and keyboard input.
 
 The companion recipes carry forward all 25 Astra proposals. Each says when to activate the pattern, what to implement and what to test.
 

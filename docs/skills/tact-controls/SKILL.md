@@ -1,6 +1,6 @@
 ---
 name: tact-controls
-description: Choose Tact action buttons, utility glyphs, accessible form controls and stable pagination for dense settings lists.
+description: Choose Ace action buttons, utility glyphs, accessible form controls and stable pagination for dense settings lists.
 ---
 
 # Controls and dense lists
@@ -59,7 +59,7 @@ Test 0, 1, 5 and 6 rows. Adding a grant reveals its page. Removing the sole item
 | Failed | Preserve the draft and provide an actionable inline message. Return focus to the field when the error belongs there. |
 | Confirmed | Update the intended state only after acknowledgement. Use a temporary notice when the user needs confirmation or Undo. |
 
-Use the one shared treatment for common actions. A feature-level primary button can have a distinct finish when the action carries the page. Keep its geometry, states and focus semantics consistent with the base button and scope its overrides to that action. For example, a Create agent variant can pair a paired-theme accent surface with a leading plus and a distinct hover edge while the Edit agent submit and toolbar commands continue to use their shared treatments.
+Use the one shared treatment for common actions. A feature-level primary button can have a distinct finish when the action carries the page. Keep its geometry, states and focus semantics consistent with the base button and scope its overrides to that action. For example, a Create Chaser variant can pair a paired-theme accent surface with a leading plus and a distinct hover edge while the Edit Chaser submit and toolbar commands continue to use their shared treatments.
 
 For a form that needs to preserve the focused target during a short in-flight check, `aria-disabled` provides semantics while the synchronous guard prevents a repeat click or Enter. Native `disabled` is suitable for a prerequisite that makes the action unavailable.
 

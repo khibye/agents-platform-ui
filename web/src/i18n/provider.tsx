@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, type ReactNode } from 'react';
 import { I18nextProvider, useTranslation } from 'react-i18next';
-import { directionOf, formatsFor, instanceFor, normalizeLocale, type Locale } from './language';
+import { directionOf, forLocale, formatsFor, instanceFor, normalizeLocale, type Locale } from './language';
 
 const languageKey = 'tact.interface-language';
 
@@ -14,8 +14,10 @@ export function initialLocale(): Locale {
 
 export function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
   useLayoutEffect(() => {
+    const t = forLocale(locale);
     document.documentElement.lang = locale;
     document.documentElement.dir = directionOf(locale);
+    document.title = `${t('common:brand.name')} · ${t('common:navigation.workspace')}`;
   }, [locale]);
   return <I18nextProvider i18n={instanceFor(locale)}>{children}</I18nextProvider>;
 }

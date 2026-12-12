@@ -144,7 +144,7 @@ test("denied permission explains browser settings and never re-prompts automatic
   await expect.poll(() => notices(page)).toBe(0);
 });
 
-test("another focused Tact tab suppresses a background completion", async ({
+test("another focused Ace tab suppresses a background completion", async ({
   page,
   context,
 }) => {

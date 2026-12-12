@@ -23,13 +23,13 @@ test("one agent editor validates the MCP endpoint without contacting it", async 
   }));
   await page.goto("/#/connections");
   const create = page.locator(".agentEditorToggle");
-  await expect(page.getByRole("button", { name: "Create agent", exact: true })).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Create Chaser", exact: true })).toHaveCount(1);
   await expect(page.getByRole("button", { name: "Add MCP", exact: true })).toHaveCount(0);
   await expect(page.getByText("Bookstore", { exact: true })).toBeVisible();
   await expect(create).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await create.click();
-  const dialog = page.getByRole("form", { name: "Create agent", exact: true });
-  const name = dialog.getByRole("textbox", { name: "Agent name" });
+  const dialog = page.getByRole("form", { name: "Create Chaser", exact: true });
+  const name = dialog.getByRole("textbox", { name: "Chaser name" });
   const endpoint = dialog.getByRole("textbox", { name: "MCP endpoint" });
   await expect(dialog.getByRole("textbox", { name: /MCP/ })).toHaveCount(1);
   await expect(dialog.getByLabel("MCP connection")).toHaveCount(0);
@@ -44,7 +44,7 @@ test("one agent editor validates the MCP endpoint without contacting it", async 
   await expect(endpoint).toHaveCSS("outline-style", "none");
   await expect(endpoint).not.toHaveCSS("border-color", restingBorder);
   await name.fill("Orders");
-  const submit = dialog.getByRole("button", { name: "Create agent", exact: true });
+  const submit = dialog.getByRole("button", { name: "Create Chaser", exact: true });
   const cancel = dialog.getByRole("button", { name: "Cancel", exact: true }).filter({ hasText: "Cancel" });
   await expect(submit).toHaveCSS("border-radius", "8px");
   await expect(submit).toHaveCSS("background-image", /linear-gradient/);
@@ -77,12 +77,12 @@ test("one agent editor validates the MCP endpoint without contacting it", async 
   const row = page.getByRole("listitem").filter({ hasText: "Orders" });
   await expect(row).toContainText(url);
   await page.reload();
-  await expect(row.getByRole("button", { name: "Edit agent Orders" })).toBeVisible();
+  await expect(row.getByRole("button", { name: "Edit Chaser Orders" })).toBeVisible();
   await expect(row.getByRole("link")).toHaveCount(0);
 
   await page.getByRole("link", { name: "Workspace", exact: true }).click();
   await page.getByRole("button", { name: /^Start a chat/ }).click();
-  const picker = page.getByRole("dialog", { name: "Agent directory" });
+  const picker = page.getByRole("dialog", { name: "Chaser directory" });
   await expect(picker.getByRole("button", { name: /Bookstore/ })).toBeVisible();
   await expect(picker.getByRole("button", { name: /Orders/ })).toBeDisabled();
   expect(contacted).toEqual([]);
@@ -96,16 +96,16 @@ test("the local preview accepts a loopback HTTP MCP without calling its tools", 
     return route.abort();
   });
   await page.goto("/#/connections");
-  await page.getByRole("button", { name: "Create agent", exact: true }).click();
-  const dialog = page.getByRole("form", { name: "Create agent", exact: true });
-  await dialog.getByRole("textbox", { name: "Agent name" }).fill("Office Directory");
+  await page.getByRole("button", { name: "Create Chaser", exact: true }).click();
+  const dialog = page.getByRole("form", { name: "Create Chaser", exact: true });
+  await dialog.getByRole("textbox", { name: "Chaser name" }).fill("Office Directory");
   await dialog.getByRole("textbox", { name: "MCP endpoint" }).fill(url);
-  await dialog.getByRole("button", { name: "Create agent", exact: true }).click();
+  await dialog.getByRole("button", { name: "Create Chaser", exact: true }).click();
   const row = page.getByRole("listitem").filter({ hasText: "Office Directory" });
   await expect(row).toContainText(url);
   await page.getByRole("link", { name: "Workspace", exact: true }).click();
   await page.getByRole("button", { name: /^Start a chat/ }).click();
-  const directory = page.getByRole("dialog", { name: "Agent directory" });
+  const directory = page.getByRole("dialog", { name: "Chaser directory" });
   await expect(directory.getByText("Office Directory", { exact: true })).toBeVisible();
   await expect(directory.getByRole("button", { name: /^Office Directory/ })).toBeEnabled();
   expect(requests).toEqual([]);
@@ -118,9 +118,9 @@ test("the Hebrew agent editor fits at 320px and returns focus on Escape", async 
     json: { language: "he", appearance: "light", revision: 0 },
   }));
   await page.goto("/#/connections");
-  const create = page.getByRole("button", { name: "יצירת סוכן", exact: true });
+  const create = page.getByRole("button", { name: "יצירת צ׳ייסר", exact: true });
   await create.press("Enter");
-  const dialog = page.getByRole("form", { name: "יצירת סוכן", exact: true });
+  const dialog = page.getByRole("form", { name: "יצירת צ׳ייסר", exact: true });
   const endpoint = dialog.getByRole("textbox", { name: "כתובת MCP", exact: true });
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(endpoint).toHaveAttribute("dir", "ltr");
@@ -165,18 +165,18 @@ test("an existing standalone MCP preview becomes an editable agent without being
   await page.goto("/#/connections");
   const row = page.getByRole("listitem").filter({ hasText: "Previous Office Directory" });
   await expect(row).toHaveCount(1);
-  await row.getByRole("button", { name: "Edit agent Previous Office Directory", exact: true }).click();
-  const dialog = page.getByRole("form", { name: "Edit agent", exact: true });
+  await row.getByRole("button", { name: "Edit Chaser Previous Office Directory", exact: true }).click();
+  const dialog = page.getByRole("form", { name: "Edit Chaser", exact: true });
   await expect(dialog.getByRole("textbox", { name: "MCP endpoint", exact: true })).toHaveValue("http://127.0.0.1:5180/mcp");
-  await dialog.getByRole("textbox", { name: "Agent name", exact: true }).fill("Edited Office Directory");
-  await dialog.getByRole("button", { name: "Save agent", exact: true }).click();
+  await dialog.getByRole("textbox", { name: "Chaser name", exact: true }).fill("Edited Office Directory");
+  await dialog.getByRole("button", { name: "Save Chaser", exact: true }).click();
   await page.reload();
   const edited = page.getByRole("listitem").filter({ hasText: "Edited Office Directory" });
   await expect(row).toHaveCount(0);
   await expect(edited).toHaveCount(1);
-  await edited.getByRole("button", { name: "Delete agent Edited Office Directory", exact: true }).click();
-  await page.getByRole("dialog", { name: "Delete agent", exact: true })
-    .getByRole("button", { name: "Delete agent", exact: true }).click();
+  await edited.getByRole("button", { name: "Delete Chaser Edited Office Directory", exact: true }).click();
+  await page.getByRole("dialog", { name: "Delete Chaser", exact: true })
+    .getByRole("button", { name: "Delete Chaser", exact: true }).click();
   await page.reload();
   await expect(row).toHaveCount(0);
   await expect(edited).toHaveCount(0);
@@ -193,7 +193,7 @@ test("the inline editor and its sections reveal and collapse without trapping fo
     animation => animation instanceof CSSTransition && animation.transitionProperty === "grid-template-rows",
   );
   await expect(page.locator(".connectionsHeading").getByRole("button")).toHaveCount(0);
-  await expect(trigger).toHaveAccessibleName("Create agent");
+  await expect(trigger).toHaveAccessibleName("Create Chaser");
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await expect(trigger).toHaveAttribute("aria-controls", (await surface.getAttribute("id"))!);
   await expect(chevron).toHaveCSS("opacity", "1");
@@ -201,9 +201,9 @@ test("the inline editor and its sections reveal and collapse without trapping fo
   await trigger.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
   expect(await surface.evaluate(animate)).toBe(true);
-  const editor = surface.getByRole("form", { name: "Create agent" });
-  await expect(editor.getByRole("textbox", { name: "Agent name" })).toBeFocused();
-  const admins = editor.getByRole("button", { name: "Agent admins", exact: true });
+  const editor = surface.getByRole("form", { name: "Create Chaser" });
+  await expect(editor.getByRole("textbox", { name: "Chaser name" })).toBeFocused();
+  const admins = editor.getByRole("button", { name: "Chaser admins", exact: true });
   await admins.click();
   const section = page.locator(".agentSettings .agentReveal").last();
   expect(await section.evaluate(animate)).toBe(true);
@@ -271,8 +271,8 @@ test.describe("touch editor", () => {
     await page.goto("/#/connections");
     const toggle = page.locator(".agentEditorToggle");
     await toggle.tap();
-    const editor = page.getByRole("form", { name: "Create agent" });
-    await expect(editor.getByRole("textbox", { name: "Agent name" })).not.toBeFocused();
+    const editor = page.getByRole("form", { name: "Create Chaser" });
+    await expect(editor.getByRole("textbox", { name: "Chaser name" })).not.toBeFocused();
     await editor.getByRole("textbox", { name: "MCP endpoint" }).fill("http://127.0.0.1:5180/mcp");
     await editor.getByRole("button", { name: "Tool policies" }).tap();
     await expect(editor.getByRole("region", { name: "list_offices" })).toBeVisible();
@@ -322,7 +322,7 @@ test("the tool count stays in place while discovered policies expand", async ({ 
   });
   await page.goto("/#/connections");
   await page.locator(".agentEditorToggle").click();
-  const editor = page.getByRole("form", { name: "Create agent" });
+  const editor = page.getByRole("form", { name: "Create Chaser" });
   const tools = editor.getByRole("button", { name: "Tool policies" });
   const count = tools.locator(".agentDisclosureDetail");
   await tools.click();
@@ -356,7 +356,7 @@ test("the tool count stays in place while discovered policies expand", async ({ 
   expect(frames.filter(height => height > 1 && height < end - 1).length).toBeGreaterThan(4);
 });
 
-test("pasting an endpoint keeps the Create agent button steady while the count fades in", async ({ page }) => {
+test("pasting an endpoint keeps the Create Chaser button steady while the count fades in", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 860 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   let release!: () => void;
@@ -367,10 +367,10 @@ test("pasting an endpoint keeps the Create agent button steady while the count f
   });
   await page.goto("/#/connections");
   await page.locator(".agentEditorToggle").click();
-  const editor = page.getByRole("form", { name: "Create agent" });
-  const submit = editor.getByRole("button", { name: "Create agent", exact: true });
+  const editor = page.getByRole("form", { name: "Create Chaser" });
+  const submit = editor.getByRole("button", { name: "Create Chaser", exact: true });
   const count = editor.getByRole("button", { name: "Tool policies" }).locator(".agentDisclosureDetail");
-  await editor.getByRole("textbox", { name: "Agent name" }).fill("Draft");
+  await editor.getByRole("textbox", { name: "Chaser name" }).fill("Draft");
   await editor.locator("xpath=../..").evaluate(async reveal => {
     await Promise.all(reveal.getAnimations().map(animation => animation.finished));
   });
@@ -458,8 +458,8 @@ test("closing Tool policies near the bottom settles with the shrinking page", as
   await page.setViewportSize({ width: 1024, height: 680 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/#/connections");
-  await page.getByRole("button", { name: "Create agent", exact: true }).click();
-  const editor = page.getByRole("form", { name: "Create agent" });
+  await page.getByRole("button", { name: "Create Chaser", exact: true }).click();
+  const editor = page.getByRole("form", { name: "Create Chaser" });
   await editor.getByRole("textbox", { name: "MCP endpoint" }).fill("http://127.0.0.1:5180/mcp");
   const toggle = editor.getByRole("button", { name: "Tool policies", exact: true });
   await toggle.click();
@@ -507,13 +507,13 @@ test("the wide editor fits expanded policies and admins in the desktop viewport"
   }));
   await emptyRegisteredAgents(page);
   await page.goto("/#/connections");
-  await page.getByRole("button", { name: "Create agent", exact: true }).click();
-  const editor = page.getByRole("form", { name: "Create agent" });
+  await page.getByRole("button", { name: "Create Chaser", exact: true }).click();
+  const editor = page.getByRole("form", { name: "Create Chaser" });
   const surface = page.locator(".agentEditorSection");
   await expect(surface).toHaveCSS("background-image", /^radial-gradient\(.*radial-gradient\(/);
   await expect(surface).toHaveCSS("background-color", "rgb(255, 249, 244)");
   const policies = editor.getByRole("button", { name: "Tool policies", exact: true });
-  const admins = editor.getByRole("button", { name: "Agent admins" });
+  const admins = editor.getByRole("button", { name: "Chaser admins" });
   await policies.click();
   await expect(editor.getByRole("status")).toHaveText("Enter an MCP endpoint to see its tools.");
   await policies.click();

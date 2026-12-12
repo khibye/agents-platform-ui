@@ -1,6 +1,6 @@
 ---
 name: tact-connections
-description: Change Tact MCP registration, credentials and tool policies or connect production services behind the existing Workspace and Agent Core contracts.
+description: Change Ace Chaser registration, credentials and tool policies or connect production services behind the existing Workspace and Agent Core contracts.
 ---
 
 # Replace integrations without changing the interaction
@@ -48,7 +48,7 @@ Run the same contract checks against isolated adapters. Cover an unregistered sy
 | Workspace | Authorized catalog, preferences, persisted connection definitions and scoped credential use | Storage migration, ownership, concurrency, revocation and directory integration |
 | Gateway and MCP | Only configured local Bookstore and Office Directory discovery sources. Local Bookstore uses delegation and supports reservation writes. Office Directory exposes read-only tools. | Real registry and gateway mapping, approved destinations, per-method credential flow and operational readiness |
 | Core | Interactive Bookstore development runtime and a separate scripted browser engine. The connected mock chat recognizes Office Directory requests and calls `list_offices`. | Real SDK and agent compatibility, run and event parity, shared recovery routing and enforced effective tool policy |
-| Deployment | Create agent saves a definition | Versioned provisioning, cluster rollout, readiness, rollback and removal remain production integration work |
+| Deployment | Create Chaser saves a definition | Versioned provisioning, cluster rollout, readiness, rollback and removal remain production integration work |
 
 The local Bookstore engine ignores the policy timeout and call limits. A local Office approval setting prevents the connected chat path from proceeding instead of starting a review. Use the production contract to decide whether settings may be exposed as enforced. A green unit test for defaults is evidence about preference parsing. Enforcement needs a test of a denied or constrained runtime call.
 

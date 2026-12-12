@@ -1,6 +1,6 @@
 # Workspace service
 
-The workspace service supplies the signed-in user's agent catalog and preferences. Agent Core owns conversations and runs together, so a queued message, new run, approval, or deletion can be committed in one transaction. Core mounts the conversation management router from this package.
+The workspace service supplies the signed-in user's agent catalog and preferences. Ace presents single-system specialists from that catalog as Chasers. Agent Core owns conversations and runs together, so a queued message, new run, approval, or deletion can be committed in one transaction. Core mounts the conversation management router from this package.
 
 From the repository root, install the locked Python dependencies and run the service with the local issuer available.
 

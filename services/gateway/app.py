@@ -19,7 +19,7 @@ from services.shared.limits import RequestLimits
 from .channel import gateway_channel_key
 from .delegation import delegated_token
 
-app = FastAPI(title="Tact MCP gateway", docs_url=None, redoc_url=None)
+app = FastAPI(title="Ace MCP gateway", docs_url=None, redoc_url=None)
 app.add_middleware(RequestLimits)
 principal = principal_dependency()
 

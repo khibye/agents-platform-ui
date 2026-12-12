@@ -3,10 +3,10 @@ import { configurePersonalHeaders } from "./helpers/personal-auth";
 
 test("review external tools, then edit and delete a created preview agent", async ({ page }) => {
   await page.goto("/#/connections");
-  await expect(page.getByRole("button", { name: "Edit agent Reception", exact: true })).toHaveCount(0);
-  await page.getByRole("button", { name: "Create agent", exact: true }).click();
-  const create = page.getByRole("form", { name: "Create agent", exact: true });
-  await create.getByRole("textbox", { name: "Agent name" }).fill("Reception");
+  await expect(page.getByRole("button", { name: "Edit Chaser Reception", exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Create Chaser", exact: true }).click();
+  const create = page.getByRole("form", { name: "Create Chaser", exact: true });
+  await create.getByRole("textbox", { name: "Chaser name" }).fill("Reception");
   await create.getByRole("textbox", { name: "MCP endpoint" }).fill("http://127.0.0.1:5180/mcp");
   await create.getByRole("button", { name: "Tool policies", exact: true }).click();
   const enabled = create.getByRole("button", { name: "Enable lookup_office" });
@@ -25,14 +25,14 @@ test("review external tools, then edit and delete a created preview agent", asyn
   const evidence = tool.getByRole("switch", { name: "Use as evidence" });
   const approval = tool.getByRole("switch", { name: "Require approval" });
   await expect(approval).toBeChecked();
-  await tool.getByText("Lets the agent cite sources returned by this tool.", { exact: true }).click();
+  await tool.getByText("Lets the Chaser cite sources returned by this tool.", { exact: true }).click();
   await expect(evidence).toBeChecked();
   await tool.getByText("Requires human approval before the tool runs.", { exact: true }).click();
   await expect(approval).not.toBeChecked();
   const timeout = tool.getByRole("spinbutton", { name: "Timeout (seconds)" });
   const calls = tool.getByRole("spinbutton", { name: "Calls per run" });
   const timeoutHelp = "Maximum time per call, in seconds.";
-  const callsHelp = "Maximum calls per agent run.";
+  const callsHelp = "Maximum calls per Chaser run.";
   await expect(timeout).toHaveAccessibleDescription(timeoutHelp);
   await expect(calls).toHaveAccessibleDescription(callsHelp);
   await tool.getByText(timeoutHelp, { exact: true }).click();
@@ -45,11 +45,11 @@ test("review external tools, then edit and delete a created preview agent", asyn
   await expect(evidence).toBeChecked();
   await expect(approval).not.toBeChecked();
   await create.getByRole("button", { name: "Enable list_offices" }).click();
-  await create.getByRole("button", { name: "Create agent", exact: true }).click();
+  await create.getByRole("button", { name: "Create Chaser", exact: true }).click();
   await page.reload();
 
-  await page.getByRole("button", { name: "Edit agent Reception", exact: true }).click();
-  const editor = page.getByRole("form", { name: "Edit agent", exact: true });
+  await page.getByRole("button", { name: "Edit Chaser Reception", exact: true }).click();
+  const editor = page.getByRole("form", { name: "Edit Chaser", exact: true });
   await expect(editor.getByRole("textbox", { name: "MCP endpoint" })).toHaveValue("http://127.0.0.1:5180/mcp");
   await editor.getByRole("button", { name: "Tool policies", exact: true }).click();
   await expect(editor.getByRole("button", { name: "Enable list_offices" })).toHaveAttribute("aria-pressed", "false");
@@ -58,25 +58,25 @@ test("review external tools, then edit and delete a created preview agent", asyn
   await expect(editor.getByRole("button", { name: "Enable lookup_office" })).toHaveAttribute("aria-pressed", "true");
   await expect(savedTool.getByRole("switch", { name: /^Use as evidence/ })).toBeChecked();
   await expect(savedTool.getByRole("switch", { name: /^Require approval/ })).not.toBeChecked();
-  await editor.getByRole("textbox", { name: "Agent name" }).fill("Office assistant");
-  await editor.getByRole("button", { name: "Save agent", exact: true }).click();
+  await editor.getByRole("textbox", { name: "Chaser name" }).fill("Office assistant");
+  await editor.getByRole("button", { name: "Save Chaser", exact: true }).click();
 
-  await page.getByRole("button", { name: "Delete agent Office assistant" }).click();
-  const confirmation = page.getByRole("dialog", { name: "Delete agent", exact: true });
+  await page.getByRole("button", { name: "Delete Chaser Office assistant" }).click();
+  const confirmation = page.getByRole("dialog", { name: "Delete Chaser", exact: true });
   const row = page.getByRole("listitem").filter({ hasText: "Office assistant" });
   await confirmation.getByRole("button", { name: "Cancel", exact: true }).click();
   await expect(confirmation).toBeHidden();
   await expect(row).toBeVisible();
-  await page.getByRole("button", { name: "Delete agent Office assistant" }).click();
-  await confirmation.getByRole("button", { name: "Delete agent", exact: true }).click();
+  await page.getByRole("button", { name: "Delete Chaser Office assistant" }).click();
+  await confirmation.getByRole("button", { name: "Delete Chaser", exact: true }).click();
   await expect(row).toHaveCount(0);
 });
 
 test("SDK defaults, endpoint changes, email grants, and images persist as preview configuration", async ({ page }) => {
   await page.goto("/#/connections");
-  await page.getByRole("button", { name: "Create agent", exact: true }).click();
-  const create = page.getByRole("form", { name: "Create agent", exact: true });
-  await create.getByRole("textbox", { name: "Agent name" }).fill("Library specialist");
+  await page.getByRole("button", { name: "Create Chaser", exact: true }).click();
+  const create = page.getByRole("form", { name: "Create Chaser", exact: true });
+  await create.getByRole("textbox", { name: "Chaser name" }).fill("Library specialist");
   await create.getByRole("textbox", { name: "MCP endpoint" }).fill("http://localhost:8103/mcp");
   await create.getByRole("button", { name: "Tool policies", exact: true }).click();
   await create.getByRole("button", { name: "reserve_book", exact: true }).click();
@@ -91,7 +91,7 @@ test("SDK defaults, endpoint changes, email grants, and images persist as previe
   expect(toolTops).toHaveLength(2);
   expect(new Set(toolTops).size).toBe(1);
 
-  await create.getByRole("button", { name: "Agent admins", exact: true }).click();
+  await create.getByRole("button", { name: "Chaser admins", exact: true }).click();
   await expect(create.getByLabel("Admin type")).toHaveCount(0);
   const address = create.getByRole("textbox", { name: "User or group email", exact: true });
   const add = create.getByRole("button", { name: "Add admin", exact: true });
@@ -124,13 +124,13 @@ test("SDK defaults, endpoint changes, email grants, and images persist as previe
   await configurePersonalHeaders(create);
   await create.getByRole("textbox", { name: "MCP endpoint" }).fill("https://preview-mcp.example.com/new");
   await expect(reserve).toHaveCount(0);
-  await create.getByRole("button", { name: "Create agent", exact: true }).click();
+  await create.getByRole("button", { name: "Create Chaser", exact: true }).click();
   await page.reload();
 
-  await page.getByRole("button", { name: "Edit agent Library specialist", exact: true }).click();
-  const editor = page.getByRole("form", { name: "Edit agent", exact: true });
+  await page.getByRole("button", { name: "Edit Chaser Library specialist", exact: true }).click();
+  const editor = page.getByRole("form", { name: "Edit Chaser", exact: true });
   await expect(editor.getByRole("textbox", { name: "MCP endpoint" })).toHaveValue("https://preview-mcp.example.com/new");
-  await editor.getByRole("button", { name: "Agent admins", exact: true }).click();
+  await editor.getByRole("button", { name: "Chaser admins", exact: true }).click();
   await expect(editor.getByRole("button", { name: "Remove admin reader@try.bro", exact: true })).toBeVisible();
   await expect(editor.getByRole("button", { name: "Remove admin blabla@try.bro", exact: true })).toBeVisible();
   await expect(editor.locator("img.agentAvatar")).toBeVisible();
@@ -146,10 +146,10 @@ for (const { width, motion } of [{ width: 1440, motion: "no-preference" }, { wid
     await page.emulateMedia({ reducedMotion: motion });
     await page.goto("/#/connections");
     await page.locator(".agentEditorToggle").click();
-    const editor = page.getByRole("form", { name: "Create agent" });
+    const editor = page.getByRole("form", { name: "Create Chaser" });
     const field = editor.locator(".agentImageField");
     const preview = field.locator(".agentLogoPreview");
-    const submit = editor.getByRole("button", { name: "Create agent", exact: true });
+    const submit = editor.getByRole("button", { name: "Create Chaser", exact: true });
     await editor.evaluate(async form => {
       await document.fonts.ready;
       await Promise.all(form.closest(".agentReveal")!.getAnimations().map(animation => animation.finished));
@@ -203,19 +203,19 @@ test("a delegated admin can edit and delete a saved agent while unrelated agents
   });
   await page.goto("/#/connections");
   await expect(page.getByText("Private assistant", { exact: true })).toHaveCount(0);
-  await page.getByRole("button", { name: "Edit agent Shared assistant", exact: true }).click();
-  const editor = page.getByRole("form", { name: "Edit agent", exact: true });
-  await editor.getByRole("button", { name: "Agent admins" }).click();
+  await page.getByRole("button", { name: "Edit Chaser Shared assistant", exact: true }).click();
+  const editor = page.getByRole("form", { name: "Edit Chaser", exact: true });
+  await editor.getByRole("button", { name: "Chaser admins" }).click();
   await expect(editor.locator(".agentCreator")).toContainText("alice@example.test");
   await expect(editor.locator(".agentCreator")).toContainText("Creator");
   await expect(editor.getByRole("button", { name: "Add admin" })).toHaveCount(0);
   await expect(editor.locator(".agentGrants button")).toHaveCount(0);
   await expect(editor.getByRole("textbox", { name: "MCP endpoint" })).toHaveValue("https://example.test/mcp");
-  await editor.getByRole("textbox", { name: "Agent name" }).fill("Shared office assistant");
-  await editor.getByRole("button", { name: "Save agent", exact: true }).click();
-  await page.getByRole("button", { name: "Delete agent Shared office assistant", exact: true }).click();
-  await page.getByRole("dialog", { name: "Delete agent", exact: true })
-    .getByRole("button", { name: "Delete agent", exact: true }).click();
+  await editor.getByRole("textbox", { name: "Chaser name" }).fill("Shared office assistant");
+  await editor.getByRole("button", { name: "Save Chaser", exact: true }).click();
+  await page.getByRole("button", { name: "Delete Chaser Shared office assistant", exact: true }).click();
+  await page.getByRole("dialog", { name: "Delete Chaser", exact: true })
+    .getByRole("button", { name: "Delete Chaser", exact: true }).click();
   await expect(page.getByText("Shared office assistant", { exact: true })).toHaveCount(0);
   await page.reload();
   await expect(page.getByText("Shared assistant", { exact: true })).toHaveCount(0);
@@ -229,8 +229,8 @@ test("tool selection uses a marker and dark-mode hover emphasizes the glyph with
     json: { language: "en", appearance: "dark", revision: 0 },
   }));
   await page.goto("/#/connections");
-  await page.getByRole("button", { name: "Create agent", exact: true }).click();
-  const editor = page.getByRole("form", { name: "Create agent" });
+  await page.getByRole("button", { name: "Create Chaser", exact: true }).click();
+  const editor = page.getByRole("form", { name: "Create Chaser" });
   await editor.getByRole("textbox", { name: "MCP endpoint" }).fill("http://127.0.0.1:5180/mcp");
   await editor.getByRole("button", { name: "Tool policies", exact: true }).click();
   const current = editor.getByRole("button", { name: "list_offices", exact: true });
@@ -250,8 +250,8 @@ test("tool selection uses a marker and dark-mode hover emphasizes the glyph with
 
 test("the Office Directory exposes ten tools across two clearly numbered pages", async ({ page }) => {
   await page.goto("/#/connections");
-  await page.getByRole("button", { name: "Create agent", exact: true }).click();
-  const editor = page.getByRole("form", { name: "Create agent" });
+  await page.getByRole("button", { name: "Create Chaser", exact: true }).click();
+  const editor = page.getByRole("form", { name: "Create Chaser" });
   await editor.getByRole("textbox", { name: "MCP endpoint" }).fill("http://127.0.0.1:5180/mcp");
   await editor.getByRole("button", { name: "Tool policies", exact: true }).click();
   const counter = editor.getByRole("status");
@@ -275,13 +275,13 @@ test("the Office Directory exposes ten tools across two clearly numbered pages",
   await expect(enable).toHaveAttribute("aria-pressed", "false");
 });
 
-test("expanded Agent admins aligns its dividers and centers each address", async ({ page }) => {
+test("expanded Chaser admins aligns its dividers and centers each address", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 800 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#/connections");
-  await page.getByRole("button", { name: "Create agent", exact: true }).click();
-  const editor = page.getByRole("form", { name: "Create agent" });
-  await editor.getByRole("button", { name: "Agent admins" }).click();
+  await page.getByRole("button", { name: "Create Chaser", exact: true }).click();
+  const editor = page.getByRole("form", { name: "Create Chaser" });
+  await editor.getByRole("button", { name: "Chaser admins" }).click();
   await expect(editor.locator(".agentGrants li").first()).toHaveText(/charlie.*Creator/i);
   await expect(editor.locator(".agentCreator button")).toHaveCount(0);
   await editor.getByRole("textbox", { name: "User or group email" }).fill("admin@example.com");
@@ -334,12 +334,12 @@ test("compact admin pages align with tool pages and show the creator once", asyn
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#/connections");
   await page.locator(".agentEditorToggle").click();
-  const editor = page.getByRole("form", { name: "Create agent" });
+  const editor = page.getByRole("form", { name: "Create Chaser" });
   await editor.getByRole("textbox", { name: "MCP endpoint" }).fill("http://127.0.0.1:5180/mcp");
   await editor.getByRole("button", { name: "Tool policies", exact: true }).click();
   const toolRange = editor.locator(".agentPolicyNavigation").getByRole("status");
   await expect(toolRange).toHaveText("1–5 of 10");
-  await editor.getByRole("button", { name: "Agent admins" }).click();
+  await editor.getByRole("button", { name: "Chaser admins" }).click();
   const admins = editor.locator(".agentAdminsBody");
   const email = admins.getByRole("textbox", { name: "User or group email" });
   const rows = admins.locator(".agentGrants li");
@@ -394,7 +394,7 @@ test("duplicate admin validation uses the theme error color", async ({ page }) =
     await page.reload();
     await page.locator(".agentEditorToggle").click();
     const editor = page.locator(".agentEditor");
-    await editor.getByRole("button", { name: "Agent admins" }).click();
+    await editor.getByRole("button", { name: "Chaser admins" }).click();
     const email = editor.getByRole("textbox", { name: "User or group email" });
     const add = editor.getByRole("button", { name: "Add admin" });
     await email.fill("admin@example.test");
@@ -412,8 +412,8 @@ test("the editor builds tool policies from the discovery response", async ({ pag
     json: { status: "ready", tools: [{ name: "new_directory_tool", _meta: { timeout: 17, evidence: true } }] },
   }));
   await page.goto("/#/connections");
-  await page.getByRole("button", { name: "Create agent", exact: true }).click();
-  const editor = page.getByRole("form", { name: "Create agent" });
+  await page.getByRole("button", { name: "Create Chaser", exact: true }).click();
+  const editor = page.getByRole("form", { name: "Create Chaser" });
   await editor.getByRole("textbox", { name: "MCP endpoint" }).fill("http://127.0.0.1:5180/mcp");
   await editor.getByRole("button", { name: "Tool policies", exact: true }).click();
   await expect(editor.getByRole("button", { name: "new_directory_tool", exact: true })).toBeVisible();

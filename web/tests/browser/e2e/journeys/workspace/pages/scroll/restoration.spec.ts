@@ -124,13 +124,13 @@ test("chat chooser rows use a restrained hover and retain keyboard focus", async
   const history = page.getByRole("complementary", { name: "History", exact: true });
   await history.getByRole("button", { name: "New chat", exact: true }).click();
   const single = page.getByRole("dialog", { name: "New chat" })
-    .getByRole("button", { name: /^Single agent/ });
+    .getByRole("button", { name: /^Single Chaser/ });
   await single.hover();
   await expect(single).toHaveCSS("border-radius", "8px");
   await expect(single).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await single.click();
 
-  const directory = page.getByRole("dialog", { name: "Agent directory" });
+  const directory = page.getByRole("dialog", { name: "Chaser directory" });
   const bookstore = directory.getByRole("button", { name: /^Bookstore/ });
   const mail = directory.getByRole("button", { name: /^Mail/ });
   await bookstore.hover();

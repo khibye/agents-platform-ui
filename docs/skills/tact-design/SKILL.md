@@ -1,6 +1,6 @@
 ---
 name: tact-design
-description: Design Tact screens with the approved Workspace composition, typography, semantic palette, responsive navigation and bidirectional layout.
+description: Design Ace screens with the approved Workspace composition, typography, semantic palette, responsive navigation and bidirectional layout.
 ---
 
 # Design and layout
@@ -20,7 +20,7 @@ Use Inter for reading and controls, Fraunces for editorial titles and tabular fi
 | `--text-primary` | `#382e34` | `#f3eff4` |
 | `--text-accent` | `#745c72` | `#edccdf` |
 
-Carry one viewport-aligned `--workspace-ambient` gradient behind the toolbar, desktop Pages rail and canvas surround. Keep the rounded `--workspace-canvas` distinct. Light mode should feel warm and ivory. Dark mode keeps the same layers with subtle blush illumination. Use the anchored peach and rose treatment of `--workspace-feature-surface` on the agent editor and Orchestration diagram, so changing height never stretches the color.
+Carry one viewport-aligned `--workspace-ambient` gradient behind the toolbar, desktop Pages rail and canvas surround. Keep the rounded `--workspace-canvas` distinct. Light mode should feel warm and ivory. Dark mode keeps the same layers with subtle blush illumination. Use the anchored peach and rose treatment of `--workspace-feature-surface` on the Chaser editor and Orchestration diagram, so changing height never stretches the color.
 
 ```css
 .agentSummary {
@@ -38,7 +38,7 @@ Define new shared roles in matching light and dark files under `web/src/ui/theme
 
 - Reserve a 66px desktop Pages rail at inline-start. At 820px and below, open a compact labeled menu from that edge. Show the current destination, allow independent scrolling and return focus on dismissal.
 - Mirror directional chevrons, active markers, branch guides and pagination. Keep History collapse at inline-start and reopen at the same point. Hold the language control steady across switches. Preserve physical user-message alignment and the orientation of ordinary symbols.
-- Pair English and Hebrew copy, including errors and accessible names. Use logical spacing and isolate mixed content with `<bdi dir="auto">{name}</bdi>`. Keep abbreviated ages left-to-right. Preserve original message text when changing locale.
+- Pair English and Hebrew copy, including errors and accessible names. The app is Ace in English and אס in Hebrew. The single-system specialist is a Chaser or צ׳ייסר, with Chasers and צ׳ייסרים as plurals. Use logical spacing and isolate mixed content with `<bdi dir="auto">{name}</bdi>`. Keep abbreviated ages left-to-right. Preserve original message text when changing locale.
 
 Compare both themes and directions on desktop and narrow touch screens. Check long titles, mixed paths, keyboard focus, forced colors and classic scrollbars. Inspect the toolbar seams and welcome layout alongside the changed screen.
 
@@ -46,10 +46,10 @@ Compare both themes and directions on desktop and narrow touch screens. Check lo
 
 | Surface | Visual hierarchy | Stable elements |
 | --- | --- | --- |
-| Workspace welcome | Editorial page heading, main action cards, Recent chats, then Agents you’ve used when available | Outer frame and Pages rail retain the approved layout. |
+| Workspace welcome | Editorial page heading, main action cards, Recent chats, then Chasers you’ve used when available | Outer frame and Pages rail retain the approved layout. |
 | History | Group headings, folder hierarchy and thread rows with quiet metadata | Search occupies the same heading row. Folder guides and trailing utility slots keep their positions when states change. |
 | Chat | Pinned title, transcript, composer and optional History surface | Distinguish the physical side of a user bubble from the language direction within the bubble. Date and time metadata stay subordinate to messages. |
-| Connected Systems | Page heading, Create agent disclosure, then saved agents | Keep labels, fields, section edges, error area and submit slot aligned through disclosure changes and asynchronous discovery. |
+| Connected Systems | Page heading, Create Chaser disclosure, then saved Chasers | Keep labels, fields, section edges, error area and submit slot aligned through disclosure changes and asynchronous discovery. |
 | Dialog or sheet | Clear title, content, decision row | Keep the frame steady while its internal detail changes. Use a visible busy or error state within the existing layout. |
 
 Start with the task the person is trying to complete. A primary action needs readable contrast, deliberate proportions and a predictable place. A utility needs an effective hit area and a recognizable mark. A row needs to retain the room used by its metadata even when that metadata yields to an action.

@@ -20,7 +20,7 @@
     "pages": "דפים",
     "workspace": "סביבת עבודה",
     "preferences": "העדפות",
-    "singleAgent": "סוכן יחיד",
+    "singleAgent": "צ׳ייסר יחיד",
     "conversations": "צ'אטים",
     "appearance": "שינוי מראה",
     "changeLanguage": "Switch to English",
@@ -43,11 +43,11 @@
     "credentialRejected": "לא ניתן היה לאמת את פרטי הגישה. יש לבדוק את הערכים ולנסות שוב.",
     "connect": "התחברות",
     "reconnect": "יש להתחבר למערכת כדי להמשיך.",
-    "directory": "ספריית סוכנים",
-    "previewAgent": "סוכן בתצוגה מקדימה · צ׳אט לא זמין",
+    "directory": "ספריית צ׳ייסרים",
+    "previewAgent": "צ׳ייסר בתצוגה מקדימה · צ׳אט לא זמין",
     "unavailable": "לא זמין"
   },
   "brand": {
-    "name": "Tact"
+    "name": "אס"
   }
 }

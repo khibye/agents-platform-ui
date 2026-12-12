@@ -89,7 +89,7 @@ for (const width of [1280, 390, 320])
     const rail = page.locator("#workspace-pages");
     const launcher = page.locator(".railLauncher");
     const history = page.locator(".historyToggle");
-    const wordmark = page.getByRole("link", { name: "Tact", exact: true });
+    const wordmark = page.locator(".wordmark");
     const before = await globe.boundingBox();
     const originalHistory = (await history.boundingBox())!;
     expect(originalHistory.x + originalHistory.width / 2).toBeLessThan(
@@ -147,7 +147,7 @@ test("the wordmark is a real workspace link with Back and opening in another tab
 }) => {
   await showCandidate(page, snapshot("stopped", null));
   const initial = page.url();
-  const brand = page.getByRole("link", { name: "Tact", exact: true });
+  const brand = page.getByRole("link", { name: "Ace", exact: true });
   await expect(brand).toHaveAttribute("href", "#/workspace");
   const opened = context.waitForEvent("page");
   await brand.click({ modifiers: ["ControlOrMeta"] });

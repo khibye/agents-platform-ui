@@ -1,4 +1,4 @@
-# Running and releasing Tact
+# Running and releasing Ace
 
 From the project root, use Node 22.18 or newer, npm, uv and Python 3.12–3.14. The lockfiles live beside their respective applications.
 

@@ -2,6 +2,29 @@ import { inspectUnresolved } from "../../support/conversation/unresolved";
 import { expect, test } from "../../../../coverage/fixture";
 import { Workspace } from "../../support/workspace";
 
+for (const [locale, brand, startChat, directory, newChaser, orchestrationHeading] of [
+  ["en", "Ace", /^Start a chat/, "Chaser directory", "Create Chaser", "Many Chasers. One answer."],
+  ["he", "אס", /^פתיחת צ׳אט/, "ספריית צ׳ייסרים", "יצירת צ׳ייסר", "כמה צ׳ייסרים. תשובה אחת."],
+] as const) {
+  test(`Ace and Chaser branding is localized in ${locale}`, async ({ page }) => {
+    await page.route("**/v1/preferences", route => route.fulfill({
+      json: { language: locale, appearance: "light", revision: 0 },
+    }));
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    await expect(page.getByRole("link", { name: brand, exact: true })).toBeVisible();
+    await expect(page).toHaveTitle(new RegExp(`^${brand} · `));
+
+    await page.getByRole("button", { name: startChat }).click();
+    await expect(page.getByRole("dialog", { name: directory })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await page.goto("/#/orchestration");
+    await expect(page.getByRole("heading", { name: orchestrationHeading })).toBeVisible();
+    await page.goto("/#/connections");
+    await expect(page.getByRole("button", { name: newChaser, exact: true })).toBeVisible();
+  });
+}
+
 test("workspace destinations retain the signed-in account and retire the unused pages", async ({
   page,
 }) => {
@@ -24,9 +47,9 @@ test("workspace destinations retain the signed-in account and retire the unused 
   await page.goto("/#/design/message-actions");
   await expect(page.getByRole("heading", { name: "Workspace", exact: true })).toBeVisible();
   await page.getByRole("button", { name: /^Orchestration/ }).click();
-  await expect(page.getByRole("heading", { name: "Many agents. One answer.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Many Chasers. One answer.", exact: true })).toBeVisible();
   await expect(page.getByText("Coming soon", { exact: true })).toBeVisible();
-  await expect(page.getByText(/calls specialist agents as tools/)).toBeVisible();
+  await expect(page.getByText(/calls specialist Chasers as tools/)).toBeVisible();
   await expect(page.getByText("Monday briefing", { exact: true })).toHaveCount(0);
   await home();
   await page.locator(".resourceMenu summary").click();
@@ -93,7 +116,7 @@ test("the Hebrew orchestration preview fits a narrow viewport", async ({ page })
     json: { language: "he", appearance: "dark", revision: 0 },
   }));
   await page.goto("/#/orchestration");
-  await expect(page.getByRole("heading", { name: "כמה סוכנים. תשובה אחת." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "כמה צ׳ייסרים. תשובה אחת." })).toBeVisible();
   await expect(page.getByText("בקרוב", { exact: true })).toBeVisible();
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBeLessThanOrEqual(320);
 });

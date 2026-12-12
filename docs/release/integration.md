@@ -1,11 +1,11 @@
-# Connecting the existing Tact UI to organizational services
+# Connecting the existing Ace UI to organizational services
 
 The React application already makes authenticated HTTP requests. Its [identity settings](../../web/src/identity/settings.ts), [Workspace client](../../web/src/services/workspace/), [chat client](../../web/src/services/chat/api/client.ts) and [stream parser](../../web/src/services/transport/parse/sse.ts) are the client integration points. Keep provider-specific translation in adapters. The production services and deployment workflow described below still need implementation or verification with their owners.
 
 ## Follow a request
 
 1. Sign in through the issuer. The browser fetches preferences, the agent catalog and saved MCP connections from Workspace. [Resources](../../web/src/services/workspace/resources.js) combines the two lists, using each connection's stable ID and chat availability.
-2. For a connected agent, Workspace checks access and takes any required personal credentials. The UI sends the agent ID as `model` to the approved completion endpoint. Core can return 428 before creating a thread when credentials are missing.
+2. For a connected Chaser, Workspace checks access and takes any required personal credentials. The UI sends the agent ID as `model` to the approved completion endpoint. Core can return 428 before creating a thread when credentials are missing.
 3. Core authorizes the run, calls tools through trusted services and streams activity, decisions and the final answer. A citation opens the underlying source page. The browser never needs the MCP service credential.
 4. Reload, pagination, folders, queue, edit, control and event recovery use the **shared Core base URL**. Only the initial completion can use a different catalog URL. Multiple independent Core deployments need a shared router and state contract or a coordinated change to all these client methods. Changing the catalog route alone leaves recovery pointing at the original Core.
 
@@ -18,9 +18,9 @@ The React application already makes authenticated HTTP requests. Its [identity s
 | Discovery and gateway | [MockMcpAdapter](../../services/workspace/connections/adapter.py) maps approved URLs to two local sources. [Gateway](../../services/gateway/app.py) on 8102 implements custom HTTP routes and [delegation](../../services/gateway/delegation.py). | Implement a trusted registry lookup for the deployed LiteLLM alias, delegation grants and destination. Adapt discovery and execution together. No LiteLLM registry client runs here. |
 | MCP SDK and business APIs | [Bookstore](../../services/bookstore/) serves business pages on 5174 and FastMCP on 8103, including reservation writes. [Office Directory](../../services/mock_mcp/) on 5180 exposes ten read-only tools. | Service owners expose their APIs with the external SDK. Agree on schemas, tool metadata, error formats, identity propagation, idempotency and stable evidence URLs. |
 | Agent Core | [Development Core](../../services/core/README.md) on 8000 runs a Deep Agent with Z.ai for interactive Bookstore. Browser tests select a scripted engine. [Connected chat](../../services/core/engine/connections/mcp.py) recognizes office requests and calls only `list_offices`. | Integrate the team's Agent Core app or an adapter implementing the contracts below. The connected chat path has no generic tool selection or orchestration. |
-| Deployment | [Supervisor](../../tools/local/processes/commands.py) starts local services and the web host on 5173. Create agent saves a definition. | Connect an authorized backend to the team's image, Helm chart, GitOps repository, Argo CD and OpenShift. There is no cluster provisioning or rollout status in this flow today. |
+| Deployment | [Supervisor](../../tools/local/processes/commands.py) starts local services and the web host on 5173. Create Chaser saves a definition. | Connect an authorized backend to the team's image, Helm chart, GitOps repository, Argo CD and OpenShift. There is no cluster provisioning or rollout status in this flow today. |
 
-## Bring up one staging agent
+## Bring up one staging Chaser
 
 Use a separate tenant, disposable data and a read-only tool first. Get approved issuer metadata, service origins, a sample catalog entry, actual stream captures with credentials removed, tool schemas, a source URL and a test identity from the respective owners.
 

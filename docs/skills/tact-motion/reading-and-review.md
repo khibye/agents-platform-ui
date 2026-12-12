@@ -205,7 +205,7 @@ function showExistingAgent({ authorizedId, rowsById, scrollWithinList, motion })
 
 **Check:** Same normalized endpoint, forbidden match, hidden row and server race. Keep the original form draft. The cue exposes only data already visible to the account.
 
-## 25 · Carry a newly saved agent name into the list
+## 25 · Carry a newly saved Chaser name into the list
 
 **Trigger:** Confirmed local or service-backed registration of a new ID. Measure the input label before closing and the existing name in the inserted row after commit. Cue a thin stroke beneath that name, with bounded scale. The actual text stays readable. This effect acknowledges registration only. Deployment remains a separate status.
 

@@ -43,7 +43,7 @@ test.describe('Workspace search with classic scrollbars', () => {
       .evaluateAll(elements => elements.map(element => element.getBoundingClientRect().toJSON()));
     const before = await geometry();
     await open.click();
-    await expect(page.getByRole('dialog', { name: 'Agent directory' })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Chaser directory' })).toBeVisible();
     await expect(page.locator('body')).toHaveAttribute('data-scroll-locked', '1');
     expect(await geometry()).toEqual(before);
     await page.keyboard.press('Escape');

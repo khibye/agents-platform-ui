@@ -1,6 +1,6 @@
 ---
 name: tact-structure
-description: Plan a Tact feature, place files, trace dependencies before cleanup, and verify changes without disturbing saved work.
+description: Plan a Ace feature, place files, trace dependencies before cleanup, and verify changes without disturbing saved work.
 ---
 
 # Structure and safe changes

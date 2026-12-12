@@ -119,7 +119,7 @@ for (const reduced of [false, true]) {
     );
     await page.emulateMedia(motion);
     await page.goto("/#/connections");
-    const add = page.getByRole("button", { name: "Create agent", exact: true });
+    const add = page.getByRole("button", { name: "Create Chaser", exact: true });
     await expect(page.locator("html")).toHaveAttribute("data-theme", locale.appearance);
     await add.focus();
     await page.keyboard.press("Shift+Tab");
@@ -130,10 +130,10 @@ for (const reduced of [false, true]) {
     await expect(add).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expect(add).toBeFocused();
     await page.keyboard.up("Space");
-    const agentDialog = page.getByRole("form", { name: "Create agent", exact: true });
-    await agentDialog.getByRole("textbox", { name: "Agent name" }).fill("Test agent");
+    const agentDialog = page.getByRole("form", { name: "Create Chaser", exact: true });
+    await agentDialog.getByRole("textbox", { name: "Chaser name" }).fill("Test agent");
     await agentDialog.getByRole("textbox", { name: "MCP endpoint" }).fill("http://127.0.0.1:5180/mcp");
-    await checkButtonFeedback(agentDialog.getByRole("button", { name: "Create agent", exact: true }), !reduced);
+    await checkButtonFeedback(agentDialog.getByRole("button", { name: "Create Chaser", exact: true }), !reduced);
     await checkButtonFeedback(agentDialog.getByRole("button", { name: "Cancel" }), !reduced);
     await agentDialog.getByRole("button", { name: "Cancel" }).click();
 

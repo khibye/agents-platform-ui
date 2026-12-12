@@ -29,7 +29,7 @@ def create_app(runtime=None, auth=None):
             finally:
                 await runtime.close()
 
-    app = FastAPI(title="Tact Mock Agent Core", version="1.0", lifespan=lifespan)
+    app = FastAPI(title="Ace Mock Agent Core", version="1.0", lifespan=lifespan)
     app.add_middleware(RequestLimits)
     app.add_middleware(
         CORSMiddleware,

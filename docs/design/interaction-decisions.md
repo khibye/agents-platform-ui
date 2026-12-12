@@ -20,7 +20,7 @@ The thirteen examples in the first reel and ten demonstrated principles in the s
 | Pointer spotlight | A faint 4% local highlight only on the primary workspace choice cards. No pointer spotlight on saved-chat rows or utility controls. |
 | Icon morph | Compact navigation uses a short opacity crossfade between open and close icons. No blur, wobble or icon translation. |
 | Expanding button labels | Retain existing contextual tooltips and responsive page labels; do not expand frequent toolbar controls and shift neighbors. Keyboard focus remains equivalent. |
-| Directional steps | Agent chooser uses forward/back direction with logical RTL inversion. |
+| Directional steps | The Chaser directory uses forward/back direction with logical RTL inversion. |
 | Animated sorting | Saved chat/recent rows move between measured positions; do not animate unchanged rows. |
 | Drag and drop | Queue keeps pointer tracking, neighbor displacement, edge scrolling, keyboard reorder and server acknowledgement on release. |
 | Interruptible motion | CSS current-page transitions and disclosure changes retarget; measured row animations cancel obsolete motion. |

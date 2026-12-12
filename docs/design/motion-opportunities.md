@@ -1,4 +1,4 @@
-# Tact · 25 motion opportunities
+# Ace · 25 motion opportunities
 
 **Design review · December 12, 2026**
 

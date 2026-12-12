@@ -20,7 +20,7 @@
     "pages": "Pages",
     "workspace": "Workspace",
     "preferences": "Preferences",
-    "singleAgent": "Single agent",
+    "singleAgent": "Single Chaser",
     "conversations": "Chats",
     "appearance": "Change appearance",
     "changeLanguage": "Switch to Hebrew · עברית",
@@ -43,11 +43,11 @@
     "credentialRejected": "The credentials couldn’t be verified. Check the values and try again.",
     "connect": "Connect",
     "reconnect": "Connect to this system to continue.",
-    "directory": "Agent directory",
-    "previewAgent": "Preview agent · Chat unavailable",
+    "directory": "Chaser directory",
+    "previewAgent": "Preview Chaser · Chat unavailable",
     "unavailable": "Unavailable"
   },
   "brand": {
-    "name": "Tact"
+    "name": "Ace"
   }
 }

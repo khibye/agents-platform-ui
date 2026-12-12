@@ -1,4 +1,4 @@
-# Resume work on Tact
+# Resume work on Ace
 
 Use the existing checkout. Start with [AGENTS.md](../../AGENTS.md), the [workspace brief](../../WORKSPACE-BRIEF.md) and the [project skills index](../skills/README.md). The brief holds user decisions and dated test results. The latest user instruction takes priority. Preserve local work, saved conversations and ignored configuration. Check current processes and available tools directly.
 
@@ -20,9 +20,11 @@ Use live data only for read-only inspection. Never print credentials, tokens or 
 
 ## Where to continue
 
+Use **Ace** / **אס** for the app and **Chaser** / **צ׳ייסר** for a single specialist. Preserve the technical vocabulary and identifiers documented in the integration guide when changing public copy.
+
 | Area | Code and current behavior |
 | --- | --- |
-| Home and navigation | [Routes](../../web/src/shell/routing/destinations.js), [Workspace](../../web/src/workspace/home/) and [used-agent tray](../../web/src/workspace/home/used-agents/). Cards search by agent name and open filtered History at the latest active chat or an archived target. Preferences owns sign-out. Orchestration is a localized coming-soon screen. |
+| Home and navigation | [Routes](../../web/src/shell/routing/destinations.js), [Workspace](../../web/src/workspace/home/) and [used-agent tray](../../web/src/workspace/home/used-agents/). Cards search by Chaser name and open filtered History at the latest active chat or an archived target. Preferences owns sign-out. Orchestration is a localized coming-soon screen. |
 | Conversations | [UI](../../web/src/conversation/), [client](../../web/src/services/chat/) and [Core wire contract](../../services/core/README.md). Preserve response evidence, approval revisions, queue order, edit eligibility, cursor recovery, cross-tab consistency and server-owned history. |
 | Connected Systems | [Editor and state](../../web/src/workspace/screens/collections/agents/), [network contract](../../web/src/services/workspace/connections.ts) and [Workspace storage](../../services/workspace/connections/). Authenticated definitions persist. Older tab-local previews remain separate. |
 | Real integrations | [Replacement and staging guide](../release/integration.md). Interactive Bookstore can call Z.ai. Isolated browser tests use the scripted engine. Office chat exercises a single read tool. Registration does not provision production infrastructure. |

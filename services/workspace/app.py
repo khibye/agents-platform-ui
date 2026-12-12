@@ -45,7 +45,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         finally:
             database.close()
 
-    app = FastAPI(title="Tact workspace", version="1.0", lifespan=lifespan)
+    app = FastAPI(title="Ace workspace", version="1.0", lifespan=lifespan)
     app.add_middleware(RequestLimits)
     app.add_middleware(
         CORSMiddleware, allow_origins=[settings.web_origin],

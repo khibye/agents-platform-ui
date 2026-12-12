@@ -65,9 +65,11 @@ export async function adoptChatWording(reference: Page) {
       "Recent conversations": "Recent chats",
       "Your conversations will appear here.": "Your chats will appear here.",
       "New conversation": "New chat",
+      "Single agent": "Single Chaser",
       "שיחות אחרונות": "צ'אטים אחרונים",
       "השיחות שלך יופיעו כאן.": "הצ'אטים שלך יופיעו כאן.",
       "שיחה חדשה": "צ'אט חדש",
+      "סוכן יחיד": "צ׳ייסר יחיד",
     };
     const walker = document.createTreeWalker(
       document.body,

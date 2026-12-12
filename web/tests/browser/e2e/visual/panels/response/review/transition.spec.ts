@@ -24,7 +24,7 @@ for (const language of ["en", "he"]) {
     const toggle = page.locator(".activityToggle");
     const active = toggle.locator('.decisionLabel > [aria-hidden="false"]');
     const rejected = he ? "פעולה נדחתה" : "Action rejected";
-    const activity = he ? "פעילות הסוכן" : "Run activity";
+    const activity = he ? "פעילות הצ׳ייסר" : "Run activity";
     await expect(active).toHaveText(rejected);
     await toggle.focus();
     await page.emulateMedia({ reducedMotion: "no-preference" });

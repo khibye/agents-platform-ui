@@ -10,7 +10,7 @@ def host(tmp_path: Path):
 
     (tmp_path / "assets").mkdir()
     (tmp_path / "assets/app-hash.js").write_text("export {}")
-    (tmp_path / "index.html").write_text("<!doctype html><title>Tact</title>")
+    (tmp_path / "index.html").write_text("<!doctype html><title>Ace</title>")
     with TestClient(static_app(tmp_path)) as client:
         yield client
 

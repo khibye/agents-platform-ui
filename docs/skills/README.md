@@ -1,4 +1,4 @@
-# Tact project skills
+# Ace project skills
 
 Choose a task below and read the corresponding local file under `docs/skills/`. Each skill contains the rules and examples needed to apply it offline. Examples illustrate the project conventions. Use the current shared implementation when available.
 

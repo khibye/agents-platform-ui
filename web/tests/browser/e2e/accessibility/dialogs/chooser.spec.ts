@@ -36,13 +36,13 @@ for (const language of ["en", "he"]) {
       await opener.press("Enter");
       await expect(title).toBeFocused();
       await dialog
-        .getByRole("button", { name: he ? /^סוכן יחיד/ : /^Single agent/ })
+        .getByRole("button", { name: he ? /^צ׳ייסר יחיד/ : /^Single Chaser/ })
         .click();
-      await expect(title).toHaveText(he ? "ספריית סוכנים" : "Agent directory");
+      await expect(title).toHaveText(he ? "ספריית צ׳ייסרים" : "Chaser directory");
       await expect(title).toBeFocused();
       await dialog.getByRole("button", { name: he ? "חזרה" : "Back", exact: true }).click();
       await expect(title).toHaveText(he ? "צ'אט חדש" : "New chat");
-      const single = dialog.getByRole("button", { name: he ? /^סוכן יחיד/ : /^Single agent/ });
+      const single = dialog.getByRole("button", { name: he ? /^צ׳ייסר יחיד/ : /^Single Chaser/ });
       await expect(single).toBeFocused();
       await single.press("Enter");
       await expect(title).toBeFocused();
@@ -50,7 +50,7 @@ for (const language of ["en", "he"]) {
       await expect(opener).toBeFocused();
       await opener.click();
       await dialog
-        .getByRole("button", { name: he ? /^סוכן יחיד/ : /^Single agent/ })
+        .getByRole("button", { name: he ? /^צ׳ייסר יחיד/ : /^Single Chaser/ })
         .click();
       await dialog
         .getByRole("button", { name: he ? /^חנות הספרים/ : /^Bookstore/ })

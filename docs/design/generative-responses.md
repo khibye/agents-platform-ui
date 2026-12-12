@@ -1,19 +1,19 @@
 # Rich agent responses
 
-Exploration as of 12 December 2026. The goal is to give Tact’s agent replies the visual clarity of a well-edited report inside a conversation. Prose, headings and lists still have a place. An inventory answer could add a compact availability card and a branch table. A business briefing could put key figures above a trend chart and attach evidence to the relevant claims. A pronunciation control could play supplied audio or use a separately configured speech service.
+Exploration as of 12 December 2026. The goal is to give Chaser replies in Ace the visual clarity of a well-edited report inside a conversation. Prose, headings and lists still have a place. An inventory answer could add a compact availability card and a branch table. A business briefing could put key figures above a trend chart and attach evidence to the relevant claims. A pronunciation control could play supplied audio or use a separately configured speech service.
 
-Tact already has a React conversation UI, a streamed run lifecycle, and a structured answer with evidence. The local Bookstore Core exercises this with Python Deep Agents and LangGraph. Production Agent Core is a separate system. Any exploration starts from those boundaries and the existing [Core behavior](../../services/core/README.md) and [production integration notes](../release/integration.md).
+Ace already has a React conversation UI, a streamed run lifecycle, and a structured answer with evidence. The local Bookstore Core exercises this with Python Deep Agents and LangGraph. Production Agent Core is a separate system. Any exploration starts from those boundaries and the existing [Core behavior](../../services/core/README.md) and [production integration notes](../release/integration.md).
 
 ## Reading the supplied comparison
 
-The supplied research favored CopilotKit with AG-UI for Deep Agents integration, OpenUI for model-composed layouts, and A2UI for a shared UI specification. Those are judgments about different jobs. The comparison contains no head-to-head benchmark, visual quality evaluation, or evidence that one option fits Tact best. The examples below illustrate each option’s role and have not been run against Tact.
+The supplied research favored CopilotKit with AG-UI for Deep Agents integration, OpenUI for model-composed layouts, and A2UI for a shared UI specification. Those are judgments about different jobs. The comparison contains no head-to-head benchmark, visual quality evaluation, or evidence that one option fits Ace best. The examples below illustrate each option’s role and have not been run against Ace.
 
 | Layer | What it supplies | Options in the comparison |
 | --- | --- | --- |
 | Agent runtime | Executes tools, manages state and produces answers | Python Deep Agents and LangGraph |
-| Agent-to-client communication | Carries messages, progress, state and interactions | AG-UI, LangChain `useStream`, Tact’s existing stream |
+| Agent-to-client communication | Carries messages, progress, state and interactions | AG-UI, LangChain `useStream`, Ace’s existing stream |
 | Response composition | Describes which components to show and what data they receive | OpenUI, A2UI, or application-defined blocks |
-| Components and chat UI | Renders messages and supplies frontend building blocks | assistant-ui, AI Elements and shadcn/ui, or the existing Tact UI |
+| Components and chat UI | Renders messages and supplies frontend building blocks | assistant-ui, AI Elements and shadcn/ui, or the existing Ace UI |
 | Python-hosted UI | Presents a conversation or data app in its own frontend | Chainlit, Streamlit |
 | Tool-supplied widgets | Associates a tool with an interface rendered by a compatible host | MCP Apps and the OpenAI Apps SDK |
 
@@ -77,7 +77,7 @@ The React components can supply polished message, source and tool presentations.
 
 ### Chainlit
 
-Chainlit can host a Python chat UI connected to LangChain or LangGraph. That makes it useful for exploring what an agent can return with a short Python prototype. Bringing a promising design back into Tact would involve implementing the experience in React or deciding how to host the separate app and carry over chat behavior. [Chainlit LangChain integration](https://docs.chainlit.io/integrations/langchain).
+Chainlit can host a Python chat UI connected to LangChain or LangGraph. That makes it useful for exploring what an agent can return with a short Python prototype. Bringing a promising design back into Ace would involve implementing the experience in React or deciding how to host the separate app and carry over chat behavior. [Chainlit LangChain integration](https://docs.chainlit.io/integrations/langchain).
 
 ```python
 import chainlit as cl
@@ -87,7 +87,7 @@ await cl.Message(content=answer).send()  # Inside a message handler
 
 ### Streamlit
 
-Streamlit supplies Python chat containers and data visualization components. It can prototype the information design of a chart or table directly from agent results. It runs its own UI, so a prototype gives evidence about which displays help users and limited evidence about how they will feel inside Tact’s transcript. [Streamlit API](https://docs.streamlit.io/develop/api-reference).
+Streamlit supplies Python chat containers and data visualization components. It can prototype the information design of a chart or table directly from agent results. It runs its own UI, so a prototype gives evidence about which displays help users and limited evidence about how they will feel inside Ace’s transcript. [Streamlit API](https://docs.streamlit.io/develop/api-reference).
 
 ```python
 import streamlit as st
@@ -99,7 +99,7 @@ with st.chat_message("assistant"):
 
 ### LangChain’s native frontend SDK
 
-The documented `useStream` path connects React to a compatible LangGraph Agent Server and exposes messages, values and subagent activity. It can supply data for viewing progress and delegation. Tact would still need components and rules for choosing their presentation. Introducing this client would require evaluating how its lifecycle matches Tact’s existing run behavior. [Deep Agents frontend overview](https://docs.langchain.com/oss/python/deepagents/frontend/overview).
+The documented `useStream` path connects React to a compatible LangGraph Agent Server and exposes messages, values and subagent activity. It can supply data for viewing progress and delegation. Ace would still need components and rules for choosing their presentation. Introducing this client would require evaluating how its lifecycle matches Ace’s existing run behavior. [Deep Agents frontend overview](https://docs.langchain.com/oss/python/deepagents/frontend/overview).
 
 ```jsx
 import { useStream } from "@langchain/react";
@@ -109,13 +109,13 @@ const run = useStream({ apiUrl: agentServerUrl, assistantId: "inventory" });
 
 ### OpenAI Apps SDK and MCP Apps
 
-The public Apps SDK describes how ChatGPT hosts tool-associated MCP Apps widgets. Its optional React kit supplies UI components for those apps. The public docs do not establish which rendering stack ChatGPT uses for its own native replies. Ordinary MCP tool calls can return data for Tact to render. To render a tool’s MCP App itself, Tact would need a compatible host with an isolated iframe, resource loading, a widget bridge and authorization for allowed tool actions. [Build a ChatGPT UI](https://developers.openai.com/plugins/build/chatgpt-ui), [Apps SDK quickstart](https://developers.openai.com/plugins/build/app-quickstart).
+The public Apps SDK describes how ChatGPT hosts tool-associated MCP Apps widgets. Its optional React kit supplies UI components for those apps. The public docs do not establish which rendering stack ChatGPT uses for its own native replies. Ordinary MCP tool calls can return data for Ace to render. To render a tool’s MCP App itself, Ace would need a compatible host with an isolated iframe, resource loading, a widget bridge and authorization for allowed tool actions. [Build a ChatGPT UI](https://developers.openai.com/plugins/build/chatgpt-ui), [Apps SDK quickstart](https://developers.openai.com/plugins/build/app-quickstart).
 
 ```json
 {"_meta":{"ui":{"resourceUri":"ui://inventory/summary"}}}
 ```
 
-### Existing Tact transcript with typed blocks
+### Existing Ace transcript with typed blocks
 
 A bounded option from the earlier discussion is to extend structured answers with a few typed blocks and render them with React components owned by the app. The agent can populate fields or select among known blocks, and the frontend controls their composition and styling. This keeps the scope small for known use cases and requires custom work for each new block or interaction. The shape below is illustrative. [LangChain structured output](https://docs.langchain.com/oss/python/langchain/structured-output).
 
@@ -124,9 +124,9 @@ A bounded option from the earlier discussion is to extend structured answers wit
 if (block.kind === "inventory") return <InventoryCard data={block.data} />;
 ```
 
-## What would need to work in Tact
+## What would need to work in Ace
 
-1. **Answer content and data.** Identify which answers warrant a richer display. Give components validated facts, units, labels and evidence from the agent or underlying tools. Decide later whether the agent composes a layout or Tact chooses one based on the result.
+1. **Answer content and data.** Identify which answers warrant a richer display. Give components validated facts, units, labels and evidence from the agent or underlying tools. Decide later whether the agent composes a layout or Ace chooses one based on the result.
 2. **Rendering and streaming.** Keep readable text and sources available if a block is unknown, incomplete or fails. Verify first usable content, partial rendering, stable scroll and layout, final answer reconciliation, and how the display replays from saved history. Include older text-only chats, stopped runs, reconnects and regeneration in the evaluation.
 3. **Visual and interaction quality.** Compare the same answers in English and Hebrew RTL, light and dark themes, and narrow and wide layouts. Try keyboard and screen reader access, chart equivalents, text selection, and reduced motion. Actual production-style examples will reveal more than component gallery screenshots.
 4. **Actions and operations.** Read-only reports mainly need validated data and frontend rendering. Forms and actions introduce authenticated callbacks, authorization, approval and error handling. Evaluate what a dependency needs to run, including licensing, telemetry, hosting and version support, then confirm behavior with the real Core in staging before making any integration claims.

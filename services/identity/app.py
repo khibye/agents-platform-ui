@@ -18,7 +18,7 @@ def create_app():
         yield
 
     app = FastAPI(
-        title="Tact development federation service",
+        title="Ace development federation service",
         lifespan=lifespan,
         docs_url=None,
         redoc_url=None,

@@ -1,6 +1,6 @@
 {
   "title": "Desktop notifications",
-  "description": "When a reply is ready while Tact is in the background.",
+  "description": "When a reply is ready while Ace is in the background.",
   "blocked": "Allow notifications in your browser’s site settings.",
   "unavailable": "Unavailable in this browser.",
   "checkPermission": "Recheck permission",

@@ -16,7 +16,7 @@ def main():
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     try:
         supervisor.start(commands(offset, "--built" in sys.argv, env))
-        print(f"Tact workspace: http://localhost:{5173 + offset}", flush=True)
+        print(f"Ace workspace: http://localhost:{5173 + offset}", flush=True)
         return supervisor.wait()
     except KeyboardInterrupt:
         return 0
