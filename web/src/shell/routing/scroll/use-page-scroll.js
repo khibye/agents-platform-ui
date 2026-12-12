@@ -3,7 +3,7 @@ import { useNavigationType } from 'react-router-dom';
 
 const retainedEntries = 50;
 
-export function usePageScroll(key, contentActive) {
+export function usePageScroll(key, contentActive, scrollRef) {
   const type = useNavigationType();
   const positions = useRef(new Map());
   const previous = useRef(null);
@@ -12,8 +12,9 @@ export function usePageScroll(key, contentActive) {
     if (!contentActive) return;
     const entries = positions.current;
     entries.delete(key);
-    if (window.scrollY === 0) return;
-    entries.set(key, window.scrollY);
+    const top = scrollRef.current?.scrollTop ?? 0;
+    if (top === 0) return;
+    entries.set(key, top);
     if (entries.size > retainedEntries) entries.delete(entries.keys().next().value);
   }
 
@@ -28,11 +29,12 @@ export function usePageScroll(key, contentActive) {
     previous.current = { key, contentActive };
     const restore = contentActive && (type === 'POP' || returningFromPanel);
     const top = restore ? positions.current.get(key) ?? 0 : 0;
-    window.scrollTo({ top, behavior: 'instant' });
-    if (!contentActive) return;
-    window.addEventListener('scroll', remember, { passive: true });
-    return () => window.removeEventListener('scroll', remember);
-  }, [key, type, contentActive]);
+    const scrollport = scrollRef.current;
+    scrollport?.scrollTo({ top, behavior: 'instant' });
+    if (!contentActive || !scrollport) return;
+    scrollport.addEventListener('scroll', remember, { passive: true });
+    return () => scrollport.removeEventListener('scroll', remember);
+  }, [key, type, contentActive, scrollRef]);
 
   return remember;
 }

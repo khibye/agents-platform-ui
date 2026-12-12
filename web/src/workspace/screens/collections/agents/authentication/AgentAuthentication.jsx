@@ -9,7 +9,11 @@ function focusFromPolicies(target) {
   if (!target) return;
   target.focus({ preventScroll: true });
   const { top, bottom } = target.getBoundingClientRect();
-  if (top < 0 || bottom > window.innerHeight) {
+  const body = target.closest('.agentEditorBody')?.getBoundingClientRect();
+  const canvas = target.closest('.work')?.getBoundingClientRect();
+  const visibleTop = Math.max(0, body?.top ?? 0, canvas?.top ?? 0);
+  const visibleBottom = Math.min(window.innerHeight, body?.bottom ?? Infinity, canvas?.bottom ?? Infinity);
+  if (top < visibleTop || bottom > visibleBottom) {
     target.scrollIntoView({
       block: 'nearest',
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',

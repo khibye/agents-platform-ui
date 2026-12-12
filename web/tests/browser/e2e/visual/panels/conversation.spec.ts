@@ -4,7 +4,7 @@ import {
   openLongConversation,
   openReferenceThread,
 } from "../../support/long-thread";
-import { adoptHistoryControls, reservePagesRail } from "../comparison/approved-shell";
+import { adoptHistoryControls, alignDesktopShell } from "../comparison/approved-shell";
 import { approvedChatCopy } from '../comparison/copy/approved-copy';
 import { compareToPreview } from "../comparison/compare";
 import { screenshotOptions, sizes } from "../reference/states";
@@ -31,7 +31,7 @@ test("approved response, composer and floating surfaces coexist with chosen Edit
       openLongConversation(page),
       openReferenceThread(reference),
     ]);
-    await reservePagesRail(reference);
+    await alignDesktopShell(reference);
     const pages = [reference, page];
     await Promise.all(pages.map(waitForMessages));
     await adoptHistoryControls(reference, page);

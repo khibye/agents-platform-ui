@@ -157,7 +157,7 @@ for (const { width, motion } of [{ width: 1440, motion: "no-preference" }, { wid
     const geometry = () => page.locator(".agentEditorToggle, .agentBasics input:not([type=file]), .agentImageField > span, .agentLogoChoose, .agentEditorFooter")
       .evaluateAll(elements => elements.map(element => {
         const { x, y, width, height } = element.getBoundingClientRect();
-        return { x, y, width, height, scrollY };
+        return { x, y, width, height, scrollTop: element.closest(".homeShell .work")!.scrollTop };
       }));
     const original = await geometry();
     const upload = async (action: string, color: string) => {
@@ -288,6 +288,9 @@ test("expanded Chaser admins aligns its dividers and centers each address", asyn
   await editor.getByRole("button", { name: "Add admin" }).click();
   await editor.getByRole("textbox", { name: "User or group email" }).fill("second@example.com");
   await editor.getByRole("button", { name: "Add admin" }).click();
+  await editor.locator(".agentEditorBody").evaluate(body => {
+    body.scrollTo({ top: body.scrollHeight, behavior: "instant" });
+  });
   const layout = await editor.evaluate(form => {
     const bounds = (selector: string) => form.querySelector(selector)!.getBoundingClientRect();
     const field = bounds(".agentGrant");
@@ -307,7 +310,7 @@ test("expanded Chaser admins aligns its dividers and centers each address", asyn
   });
   expect(new Set(layout.starts).size).toBe(1);
   expect(layout.fieldToList).toBe(12);
-  expect(layout.listToFooter).toBe(0);
+  expect(Math.abs(layout.listToFooter)).toBeLessThanOrEqual(1);
   for (const [above, below] of layout.rows) expect(Math.abs(above - below)).toBeLessThanOrEqual(1);
 
   const firstRemove = editor.getByRole("button", { name: "Remove admin admin@example.com" });

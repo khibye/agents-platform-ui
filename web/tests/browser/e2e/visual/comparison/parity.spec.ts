@@ -2,7 +2,7 @@ import { expect, test } from "../../../../coverage/fixture";
 import {
   adoptHistoryControls,
   adoptWelcomeUpdates,
-  reservePagesRail,
+  alignDesktopShell,
   adoptChatWording,
 } from "./approved-shell";
 import { compareToPreview } from "./compare";
@@ -23,7 +23,7 @@ for (const size of ["desktop", "mobile"] as const) {
       }, info) => {
         const reference = await prepareReference(browser, mode, size);
         try {
-          await reservePagesRail(reference.page);
+          await alignDesktopShell(reference.page);
           await prepareCandidate(page, mode, size);
           await Promise.all([
             showScene(reference.page, mode, scene),

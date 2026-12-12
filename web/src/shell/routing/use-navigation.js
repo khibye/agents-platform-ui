@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { matchRoutes, useLocation, useNavigate } from 'react-router-dom';
 import { useHistoryPanel } from './sidebar/use-history-panel';
 import { useConversationSearch } from './controls/use-search';
@@ -20,7 +20,8 @@ export function useNavigation() {
   const historyAtWorkspace = area === 'Workspace' && new URLSearchParams(location.search).get('history') === '1';
   useEffect(() => { if (historyAtWorkspace) sidebar(true); }, [historyAtWorkspace, location.key]);
   const chatPage = area === 'Single agent' && Boolean(id);
-  const rememberPageScroll = usePageScroll(location.key, !chatPage);
+  const pageScrollRef = useRef(null);
+  const rememberPageScroll = usePageScroll(location.key, !chatPage, pageScrollRef);
   const beforeNavigation = useChatDeparture(location.key);
 
   function reset() {
@@ -54,6 +55,7 @@ export function useNavigation() {
     side,
     sidebar,
     chatPage,
+    pageScrollRef,
     historyAtWorkspace,
     historyTarget: location.state?.historyTarget,
     chatEntry: location.state?.chatEntry,

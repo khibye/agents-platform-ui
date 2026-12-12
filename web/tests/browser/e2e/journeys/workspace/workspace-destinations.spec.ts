@@ -2,17 +2,49 @@ import { inspectUnresolved } from "../../support/conversation/unresolved";
 import { expect, test } from "../../../../coverage/fixture";
 import { Workspace } from "../../support/workspace";
 
-for (const [locale, brand, startChat, directory, newChaser, orchestrationHeading] of [
-  ["en", "Ace", /^Start a chat/, "Chaser directory", "Create Chaser", "Many Chasers. One answer."],
-  ["he", "אס", /^פתיחת צ׳אט/, "ספריית צ׳ייסרים", "יצירת צ׳ייסר", "כמה צ׳ייסרים. תשובה אחת."],
+for (const [locale, appearance, ink, brand, startChat, directory, newChaser, orchestrationHeading] of [
+  ["en", "light", "black", "Ace", /^Start a chat/, "Chaser directory", "Create Chaser", "Many Chasers. One answer."],
+  ["he", "dark", "white", "אס", /^פתיחת צ׳אט/, "ספריית צ׳ייסרים", "יצירת צ׳ייסר", "כמה צ׳ייסרים. תשובה אחת."],
 ] as const) {
   test(`Ace and Chaser branding is localized in ${locale}`, async ({ page }) => {
     await page.route("**/v1/preferences", route => route.fulfill({
-      json: { language: locale, appearance: "light", revision: 0 },
+      json: { language: locale, appearance, revision: 0 },
     }));
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
-    await expect(page.getByRole("link", { name: brand, exact: true })).toBeVisible();
+    const wordmark = page.getByRole("link", { name: brand, exact: true });
+    await expect(wordmark).toBeVisible();
+    const logo = wordmark.locator("img");
+    await expect(logo).toHaveAttribute("src", new RegExp(`ace-${ink}(-[^/]+)?\\.png$`));
+    await expect.poll(() => logo.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
+    for (const width of [1512, 390, 320]) {
+      await page.setViewportSize({ width, height: 859 });
+      const ink = await logo.evaluate(async (img: HTMLImageElement) => {
+        await img.decode();
+        const bounds = img.getBoundingClientRect();
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(bounds.width);
+        canvas.height = Math.round(bounds.height);
+        const context = canvas.getContext("2d")!;
+        context.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+        let left = canvas.width, right = 0, top = canvas.height;
+        for (let y = 0; y < canvas.height; y++) {
+          for (let x = 0; x < canvas.width; x++) {
+            if (data[(y * canvas.width + x) * 4 + 3] >= 128) {
+              left = Math.min(left, x);
+              right = Math.max(right, x);
+              top = Math.min(top, y);
+            }
+          }
+        }
+        return { left: bounds.left + left, top: bounds.top + top, width: right - left + 1 };
+      });
+      expect(ink.width).toBeGreaterThanOrEqual(width > 820 ? 49 : 42);
+      expect(ink.top).toBeGreaterThanOrEqual(5);
+      expect(Math.abs(ink.left - ink.top)).toBeLessThanOrEqual(1.5);
+    }
+    await page.setViewportSize({ width: 1280, height: 800 });
     await expect(page).toHaveTitle(new RegExp(`^${brand} · `));
 
     await page.getByRole("button", { name: startChat }).click();

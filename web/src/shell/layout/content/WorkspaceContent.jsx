@@ -7,7 +7,7 @@ import { HistoryRail } from './HistoryRail';
 
 export function WorkspaceContent() {
   const { route } = useWorkspace();
-  const work = useRef(null);
+  const work = route.pageScrollRef;
   const previousChatPage = useRef(route.chatPage);
   useLayoutEffect(() => {
     const leaving = previousChatPage.current && !route.chatPage;
@@ -18,7 +18,7 @@ export function WorkspaceContent() {
       { duration: 180, easing: 'cubic-bezier(.2,.72,.28,1)' },
     );
     return () => motion?.cancel();
-  }, [route.chatPage]);
+  }, [route.chatPage, work]);
   return (
     <div className={'shell ' + (route.chatPage ? 'chatShell' : route.historyAtWorkspace ? 'homeShell historyShell' : 'homeShell')}>
       <HistoryRail />

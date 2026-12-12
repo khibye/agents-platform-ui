@@ -65,10 +65,6 @@
 }
 
 @media (pointer: coarse) and (max-width: 820px) {
-  .globalbar .wordmark {
-    flex: none;
-  }
-
   .globalbar .location {
     min-inline-size: 0;
     overflow: hidden;

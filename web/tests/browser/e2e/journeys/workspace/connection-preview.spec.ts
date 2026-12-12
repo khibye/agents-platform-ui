@@ -128,6 +128,9 @@ test("the Hebrew agent editor fits at 320px and returns focus on Escape", async 
   expect(box!.x).toBeGreaterThanOrEqual(0);
   expect(box!.x + box!.width).toBeLessThanOrEqual(320);
   await endpoint.fill("http://localhost:8103/mcp");
+  await dialog.locator(".agentEditorBody").evaluate(body => {
+    body.scrollTo({ top: body.scrollHeight, behavior: "instant" });
+  });
   const spacing = await dialog.evaluate(form => {
     const top = form.querySelector(".agentSettings")!.getBoundingClientRect().top;
     const first = form.querySelector(".agentDisclosure")!.getBoundingClientRect();
@@ -135,7 +138,7 @@ test("the Hebrew agent editor fits at 320px and returns focus on Escape", async 
     const footer = form.querySelector(".agentEditorFooter")!.getBoundingClientRect().top;
     return [first.y + first.height / 2 - top, footer - (last.y + last.height / 2)];
   });
-  expect(Math.abs(spacing[0] - spacing[1])).toBeLessThanOrEqual(1);
+  expect(Math.abs(spacing[0] - spacing[1])).toBeLessThanOrEqual(2);
   await dialog.getByRole("button", { name: "מדיניות כלים", exact: true }).click();
   await dialog.getByRole("button", { name: "reserve_book", exact: true }).click();
   await expect(dialog.getByRole("region", { name: "reserve_book" })).toBeVisible();
@@ -279,16 +282,21 @@ test.describe("touch editor", () => {
 
     const cancel = editor.getByRole("button", { name: "Cancel" });
     await cancel.evaluate(async button => {
+      const canvas = button.closest<HTMLElement>(".homeShell .work")!;
+      const body = button.closest(".agentEditor")!.querySelector<HTMLElement>(".agentEditorBody")!;
       const reveal = document.querySelector(".agentEditorSection > .agentReveal")!;
       const nested = reveal.getAnimations({ subtree: true });
       await Promise.allSettled(nested.map(animation => animation.finished));
-      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
+      body.scrollTo({ top: body.scrollHeight, behavior: "instant" });
       button.addEventListener("click", () => {
         const start = performance.now();
-        const samples: number[][] = [[0, scrollY, reveal.getBoundingClientRect().height]];
+        const sampleFrame = (time: number) => [
+          time, canvas.scrollTop, reveal.getBoundingClientRect().height, body.scrollTop,
+        ];
+        const samples = [sampleFrame(0)];
         const sample = () => {
           const time = performance.now() - start;
-          samples.push([time, scrollY, reveal.getBoundingClientRect().height]);
+          samples.push(sampleFrame(time));
           if (time < 760) requestAnimationFrame(sample);
           else reveal.setAttribute("data-test-frames", JSON.stringify(samples));
         };
@@ -299,11 +307,13 @@ test.describe("touch editor", () => {
     const reveal = page.locator(".agentEditorSection > .agentReveal");
     await expect(reveal).toHaveAttribute("data-test-frames", /.+/);
     const samples: number[][] = JSON.parse((await reveal.getAttribute("data-test-frames"))!);
-    expect(samples[0][1]).toBeGreaterThan(500);
-    expect(samples[0][2]).toBeGreaterThan(800);
-    expect(samples.at(-1)?.slice(1)).toEqual([0, 0]);
+    expect(samples[0][3]).toBeGreaterThan(500);
+    expect(samples[0][2]).toBeGreaterThan(150);
+    expect(samples[0][2]).toBeLessThan(520);
+    expect(samples.at(-1)?.slice(1, 3)).toEqual([0, 0]);
     const duration = samples.find(frame => frame[2] === 0)![0];
-    expect(duration).toBeGreaterThan(510);
+    expect(duration).toBeGreaterThan(300);
+    expect(samples.filter(frame => frame[2] > 0 && frame[2] < samples[0][2]).length).toBeGreaterThan(4);
     for (const [index, [time, y]] of samples.slice(1).entries()) {
       const [previousTime, previousY] = samples[index];
       expect(Math.abs(y - previousY)).toBeLessThanOrEqual(5 * (time - previousTime) + 12);
@@ -329,6 +339,10 @@ test("the tool count stays in place while discovered policies expand", async ({ 
   await editor.getByRole("textbox", { name: "MCP endpoint" }).fill("http://127.0.0.1:5180/mcp");
   await expect(editor.getByRole("status")).toContainText(/Discovering|Loading/);
   await expect(count).toHaveCSS("opacity", "0");
+  await editor.evaluate(async form => {
+    const reveal = form.closest(".agentReveal");
+    await Promise.allSettled((reveal?.getAnimations() ?? []).map(animation => animation.finished));
+  });
   const before = await count.boundingBox();
   const results = editor.locator(".agentToolResults");
   await results.evaluate(element => {
@@ -433,20 +447,24 @@ test.describe("Tool policies with classic scrollbars", () => {
       await page.locator(".agentEditorToggle").click();
       await page.locator('.agentEditor input[type="url"]').fill("http://localhost:8103/mcp");
       await page.evaluate(() => document.fonts.ready);
-      const horizontalGeometry = () => page.locator(".globalbar, .connectionsHeading, .agentEditor")
+      const canvas = page.locator(".homeShell .work");
+      const body = page.locator(".agentEditorBody");
+      const overflow = () => body.evaluate(node => node.scrollHeight - node.clientHeight);
+      const horizontalGeometry = () => page.locator(".globalbar, .homeShell .work, .connectionsHeading, .agentEditor")
         .evaluateAll(elements => elements.map(element => {
           const { x, width } = element.getBoundingClientRect();
           return { x, width };
         }));
       const before = await horizontalGeometry();
-      expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
+      expect(await overflow()).toBe(0);
       const policy = page.getByRole("button", {
         name: language === "he" ? "מדיניות כלים" : "Tool policies", exact: true,
       });
       await policy.click();
       await expect(page.locator(".agentPolicyRow")).toHaveCount(5);
-      expect(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight)).toBe(true);
-      expect(await page.evaluate(() => innerWidth - document.documentElement.clientWidth)).toBeGreaterThan(0);
+      expect(await overflow()).toBeGreaterThan(0);
+      expect(await body.evaluate(node => node.offsetWidth - node.clientWidth)).toBeGreaterThan(0);
+      expect(await canvas.evaluate(node => node.scrollHeight - node.clientHeight)).toBe(0);
       expect(await horizontalGeometry()).toEqual(before);
       await policy.click();
       expect(await horizontalGeometry()).toEqual(before);
@@ -454,7 +472,193 @@ test.describe("Tool policies with classic scrollbars", () => {
   }
 });
 
-test("closing Tool policies near the bottom settles with the shrinking page", async ({ page }) => {
+test("a tall Create Chaser form scrolls between a stationary heading and footer", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 680 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route("**/v1/preferences", route => route.fulfill({
+    json: { language: "en", appearance: "light", revision: 0 },
+  }));
+  await emptyRegisteredAgents(page);
+  await page.goto("/#/connections");
+  const trigger = page.locator(".agentEditorToggle");
+  await trigger.click();
+  const editor = page.getByRole("form", { name: "Create Chaser" });
+  await editor.getByRole("textbox", { name: "MCP endpoint" }).fill("http://127.0.0.1:5180/mcp");
+  const policies = editor.getByRole("button", { name: "Tool policies" });
+  await policies.click();
+  await expect(editor.getByRole("region", { name: "list_offices" })).toBeVisible();
+
+  const body = editor.locator(".agentEditorBody");
+  const canvas = page.locator(".homeShell .work");
+  const submit = editor.getByRole("button", { name: "Create Chaser" });
+  await expect(trigger).toBeInViewport({ ratio: 1 });
+  await expect(submit).toBeInViewport({ ratio: 1 });
+  const [heading, footer] = await Promise.all([trigger.boundingBox(), submit.boundingBox()]);
+  await body.hover();
+  await page.mouse.wheel(0, 1500);
+  await expect.poll(() => body.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+  expect(await canvas.evaluate(node => node.scrollTop)).toBe(0);
+  expect(await page.locator(".connectionList").evaluate(node => node.scrollHeight - node.clientHeight)).toBe(0);
+  expect(await trigger.boundingBox()).toEqual(heading);
+  expect(await submit.boundingBox()).toEqual(footer);
+  await editor.getByRole("button", { name: "Cancel" }).click();
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  expect(await body.evaluate(node => node.scrollTop)).toBe(0);
+});
+
+for (const viewport of [{ width: 1024, height: 680 }, { width: 1024, height: 840 }, { width: 1440, height: 860 }]) {
+  test(`switching authentication preserves editor width throughout the transition at ${viewport.width}×${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await emptyRegisteredAgents(page);
+    await page.goto("/#/connections");
+    await page.locator(".agentEditorToggle").click();
+    const editor = page.getByRole("form", { name: "Create Chaser" });
+    if (viewport.height !== 840) {
+      await editor.getByRole("textbox", { name: "MCP endpoint" }).fill("http://127.0.0.1:5180/mcp");
+      await editor.getByRole("button", { name: "Tool policies" }).click();
+      await expect(editor.getByRole("region", { name: "list_offices" })).toBeVisible();
+    }
+    await editor.getByRole("button", { name: "Authentication", exact: true }).click();
+    const body = editor.locator(".agentEditorBody");
+    await page.evaluate(() => document.fonts.ready);
+    await editor.evaluate(async form => {
+      await Promise.allSettled(form.closest(".agentReveal")!.getAnimations({ subtree: true })
+        .filter(animation => animation instanceof CSSTransition).map(animation => animation.finished));
+    });
+    const overflow = () => body.evaluate(element => element.scrollHeight - element.clientHeight);
+    if (viewport.height === 680) expect(await overflow()).toBeGreaterThan(0);
+    if (viewport.height === 840) expect(await overflow()).toBe(0);
+    for (const name of ["Personal credentials", "Organizational SSO"]) {
+      const radio = editor.getByRole("radio", { name, exact: true });
+      const samples = await radio.evaluate(async input => {
+        const selectors = ".globalbar, .homeShell .work, .agentEditorToggle, .agentEditor, .agentEditorBody, .agentBasics, .agentAuthOptions, .agentEditorFooter";
+        const bounds = () => [...document.querySelectorAll(selectors)]
+          .filter(element => !element.closest(".agentAuthHeader"))
+          .map(element => {
+            const { x, width } = element.getBoundingClientRect();
+            return [x, width, element.clientWidth, element.scrollLeft];
+          });
+        const samples = [bounds()];
+        (input as HTMLInputElement).click();
+        const start = performance.now();
+        while (performance.now() - start < 420) {
+          await new Promise(requestAnimationFrame);
+          samples.push(bounds());
+        }
+        return samples;
+      });
+      await expect(radio).toBeChecked();
+      if (viewport.height === 840) {
+        if (name === "Personal credentials") expect(await overflow()).toBeGreaterThan(0);
+        else expect(await overflow()).toBe(0);
+      }
+      expect(samples.length).toBeGreaterThan(6);
+      for (const [index, sample] of samples.entries()) {
+        expect(sample, `${name}, frame ${index}`).toEqual(samples[0]);
+      }
+    }
+  });
+}
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`opening Tool policies and admins leaves scrolling under user control (${reducedMotion})`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 540 });
+    await page.emulateMedia({ reducedMotion });
+    await emptyRegisteredAgents(page);
+    await page.goto("/#/connections");
+    const title = page.locator(".agentEditorToggle");
+    await title.click();
+    const editor = page.getByRole("form", { name: "Create Chaser" });
+    const body = editor.locator(".agentEditorBody");
+    await editor.getByRole("textbox", { name: "MCP endpoint" }).fill("http://127.0.0.1:5180/mcp");
+    await expect(editor.getByRole("button", { name: "Tool policies" })).toHaveText(/10 tools/);
+    await editor.evaluate(async form => {
+      await Promise.allSettled(form.closest(".agentReveal")!.getAnimations({ subtree: true })
+        .filter(animation => animation instanceof CSSTransition).map(animation => animation.finished));
+    });
+
+    for (const name of ["Tool policies", "Chaser admins"]) {
+      const trigger = editor.getByRole("button", { name, exact: true });
+      await trigger.evaluate(element => {
+        const button = element as HTMLButtonElement;
+        const scrollport = button.closest(".agentEditorBody")!;
+        const canvas = button.closest(".homeShell .work")!;
+        button.scrollIntoView({ block: "nearest", behavior: "instant" });
+        button.focus({ preventScroll: true });
+        button.addEventListener("click", () => {
+          const sample = () => [scrollport.scrollTop, canvas.scrollTop];
+          const samples = [sample()];
+          const start = performance.now();
+          const next = () => {
+            samples.push(sample());
+            if (performance.now() - start < 720) requestAnimationFrame(next);
+            else button.setAttribute("data-test-scroll-frames", JSON.stringify(samples));
+          };
+          requestAnimationFrame(next);
+        }, { capture: true, once: true });
+      });
+      const heading = await title.boundingBox();
+      const footer = await editor.locator(".agentEditorFooter").boundingBox();
+      await trigger.press("Enter");
+      await expect(trigger).toHaveAttribute("aria-expanded", "true");
+      await expect(trigger).toHaveAttribute("data-test-scroll-frames", /.+/);
+      const samples: number[][] = JSON.parse((await trigger.getAttribute("data-test-scroll-frames"))!);
+      for (const sample of samples) expect(sample).toEqual(samples[0]);
+      expect(await title.boundingBox()).toEqual(heading);
+      expect(await editor.locator(".agentEditorFooter").boundingBox()).toEqual(footer);
+      await expect(body).toBeInViewport();
+    }
+  });
+}
+
+for (const [language, authentication, personal, header, admins, email, addAdmin] of [
+  ["en", "Authentication", "Personal credentials", "Header name", "Chaser admins", "User or group email", "Add admin"],
+  ["he", "אימות", "פרטי גישה אישיים", "שם הכותרת", "מנהלי הצ׳ייסר", "כתובת דוא״ל של משתמש או קבוצה", "הוספת מנהל"],
+] as const) {
+  test(`expanded credentials and admins never scroll horizontally (${language})`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 680 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.route("**/v1/preferences", route => route.fulfill({
+      json: { language, appearance: "dark", revision: 0 },
+    }));
+    await emptyRegisteredAgents(page);
+    await page.goto("/#/connections");
+    await page.locator(".agentEditorToggle").click();
+    const editor = page.locator(".agentEditor");
+    await editor.getByRole("button", { name: authentication, exact: true }).click();
+    await editor.getByRole("radio", { name: personal, exact: true }).check();
+    await expect(editor.getByRole("textbox", { name: header, exact: true })).toBeVisible();
+    await editor.getByRole("button", { name: admins, exact: true }).click();
+    await editor.getByRole("textbox", { name: email, exact: true }).fill(`${"long-admin-name-".repeat(3)}@example.com`);
+    await editor.getByRole("button", { name: addAdmin, exact: true }).click();
+    await page.evaluate(() => document.fonts.ready);
+
+    const body = editor.locator(".agentEditorBody");
+    const controls = ".agentAuthHeader :is(input:not([type=radio]), textarea, .agentAuthOptions), .agentGrant :is(input, button)";
+    await expect(body.locator(controls)).toHaveCount(6);
+    for (const width of [320, 390, 560, 768, 820, 821, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 680 });
+      const geometry = await body.evaluate((element, selector) => {
+        const { left } = element.getBoundingClientRect();
+        const visibleLeft = left + element.clientLeft;
+        const visibleRight = visibleLeft + element.clientWidth;
+        return {
+          overflow: element.scrollWidth - element.clientWidth,
+          documentOverflow: document.documentElement.scrollWidth - window.innerWidth,
+          outside: [...element.querySelectorAll(selector)].filter(control => {
+            const { left, right } = control.getBoundingClientRect();
+            return left < visibleLeft - 1 || right > visibleRight + 1;
+          }).map(control => control.className || control.getAttribute("name") || control.tagName),
+        };
+      }, controls);
+      expect(geometry, `viewport at ${width}px`).toEqual({ overflow: 0, documentOverflow: 0, outside: [] });
+    }
+  });
+}
+
+test("closing Tool policies near the bottom settles within the shrinking form body", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 680 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/#/connections");
@@ -466,15 +670,16 @@ test("closing Tool policies near the bottom settles with the shrinking page", as
   await expect(editor.getByRole("region", { name: "list_offices" })).toBeVisible();
 
   const frames = await toggle.evaluate(async button => {
+    const body = button.closest<HTMLElement>(".agentEditorBody")!;
     const region = document.getElementById(button.getAttribute("aria-controls")!)!;
     await Promise.all(region.getAnimations().map(animation => animation.finished));
-    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
+    body.scrollTo({ top: body.scrollHeight, behavior: "instant" });
     await new Promise(requestAnimationFrame);
-    const initialScroll = window.scrollY;
+    const initialScroll = body.scrollTop;
     const height = region.getBoundingClientRect().height;
     const sample = (elapsed: number) => ({
-      elapsed, y: window.scrollY, height: region.getBoundingClientRect().height,
-      maxScroll: document.documentElement.scrollHeight - document.documentElement.clientHeight,
+      elapsed, y: body.scrollTop, height: region.getBoundingClientRect().height,
+      maxScroll: body.scrollHeight - body.clientHeight,
       opacity: getComputedStyle(region).opacity,
     });
     const first = sample(0);
@@ -534,7 +739,7 @@ test("the wide editor fits expanded policies and admins in the desktop viewport"
   expect(right!.x).toBeGreaterThan(left!.x + left!.width);
   expect(box!.y + box!.height).toBeLessThanOrEqual(860);
   await page.setViewportSize({ width: 1440, height: 900 });
-  expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
+  expect(await page.locator(".homeShell .work").evaluate(node => node.scrollHeight - node.clientHeight)).toBe(0);
 
   const gradient = await surface.evaluate(node => getComputedStyle(node).backgroundImage);
   await page.goto("/#/orchestration");

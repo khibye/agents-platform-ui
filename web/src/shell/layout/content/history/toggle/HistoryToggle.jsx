@@ -6,7 +6,6 @@ export function HistoryToggle() {
     route,
     appearance: { t },
   } = useWorkspace();
-  if (!route.chatPage && !route.historyAtWorkspace) return null;
   const label = t(
     route.side
       ? "common:navigation.collapseSidebar"

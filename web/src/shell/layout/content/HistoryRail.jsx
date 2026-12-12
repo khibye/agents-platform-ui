@@ -1,6 +1,7 @@
 import "./history-rail.css";
 import { useHistoryWidth } from "./history/use-width";
 import { WidthDivider } from "./history/WidthDivider";
+import { HistoryToggle } from "./history/toggle/HistoryToggle";
 import { Sidebar } from "../../../conversation/history/sidebar";
 import { useWorkspace } from "../../state/context";
 
@@ -44,22 +45,25 @@ export function HistoryRail() {
   const sizing = useHistoryWidth(account.subject);
   if (!route.chatPage && !route.historyAtWorkspace) return null;
   return (
-    <div
-      id="workspace-history"
-      className="historyRail"
-      data-open={route.side}
-      aria-hidden={!route.side}
-      inert={!route.side ? true : undefined}
-      style={{ "--history-width": `${sizing.width}px` }}
-    >
-      <HistoryPanel
-        resizeHandle={
-          <WidthDivider
-            sizing={sizing}
-            label={t("common:navigation.resizeHistory")}
-          />
-        }
-      />
-    </div>
+    <>
+      <div className="historyToggleAnchor"><HistoryToggle /></div>
+      <div
+        id="workspace-history"
+        className="historyRail"
+        data-open={route.side}
+        aria-hidden={!route.side}
+        inert={!route.side ? true : undefined}
+        style={{ "--history-width": `${sizing.width}px` }}
+      >
+        <HistoryPanel
+          resizeHandle={
+            <WidthDivider
+              sizing={sizing}
+              label={t("common:navigation.resizeHistory")}
+            />
+          }
+        />
+      </div>
+    </>
   );
 }

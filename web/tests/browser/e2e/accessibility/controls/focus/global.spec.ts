@@ -72,7 +72,7 @@ for (const language of ["en", "he"])
   }
 
 for (const width of [1280, 390, 320])
-  test(`language switching mirrors Pages and keeps the globe stationary at ${width}px`, async ({
+  test(`language switching mirrors Pages and keeps the logo and globe stationary at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 850 });
@@ -89,14 +89,19 @@ for (const width of [1280, 390, 320])
     const rail = page.locator("#workspace-pages");
     const launcher = page.locator(".railLauncher");
     const history = page.locator(".historyToggle");
-    const wordmark = page.locator(".wordmark");
+    const wordmark = page.locator(".globalbar > .wordmark:first-child");
     const before = await globe.boundingBox();
+    const originalWordmark = (await wordmark.boundingBox())!;
+    const logo = wordmark.locator("img");
+    await expect(logo).toHaveCSS("width", width > 820 ? "66px" : "57px");
+    expect(originalWordmark.x).toBeLessThan(before!.x);
+    if (width <= 820) {
+      const launch = (await launcher.boundingBox())!;
+      expect(originalWordmark.x + originalWordmark.width).toBeLessThanOrEqual(launch.x);
+    }
     const originalHistory = (await history.boundingBox())!;
     expect(originalHistory.x + originalHistory.width / 2).toBeLessThan(
       width / 2,
-    );
-    expect(originalHistory.x + originalHistory.width).toBeLessThanOrEqual(
-      (await wordmark.boundingBox())!.x,
     );
     if (width > 820) expect((await rail.boundingBox())!.x).toBe(0);
     await globe.click();
@@ -109,9 +114,7 @@ for (const width of [1280, 390, 320])
       width / 2,
     );
     const mirroredWordmark = (await wordmark.boundingBox())!;
-    expect(mirroredWordmark.x + mirroredWordmark.width).toBeLessThanOrEqual(
-      mirroredHistory.x,
-    );
+    expect(mirroredWordmark).toEqual(originalWordmark);
     if (width > 820) {
       const bounds = (await rail.boundingBox())!;
       expect(bounds.x + bounds.width).toBe(width);
@@ -124,9 +127,6 @@ for (const width of [1280, 390, 320])
     } else {
       const launch = (await launcher.boundingBox())!;
       expect(launch.x).toBeGreaterThan(width / 2);
-      expect(mirroredHistory.x + mirroredHistory.width).toBeLessThanOrEqual(
-        launch.x,
-      );
       expect(launch.x + launch.width).toBeLessThan(after!.x);
       await launcher.click();
       const bounds = (await rail.boundingBox())!;
@@ -140,6 +140,50 @@ for (const width of [1280, 390, 320])
       Math.abs((await globe.boundingBox())!.x - before!.x),
     ).toBeLessThanOrEqual(1);
   });
+
+for (const [width, language] of [[1440, "en"], [1440, "he"], [390, "en"], [390, "he"]] as const) {
+  test(`the toolbar and canvas align on every destination at ${width}px in ${language}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.route("**/v1/preferences", route => route.fulfill({
+      json: { language, appearance: "light", revision: 0 },
+    }));
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("lang", language);
+
+    const checkToolbar = async () => {
+      const toolbar = (await page.locator(".globalbar").boundingBox())!;
+      const canvas = (await page.locator(".shell .work").boundingBox())!;
+      expect(canvas.y).toBe(toolbar.y + toolbar.height);
+      const outerGap = language === "he"
+        ? canvas.x
+        : width - (canvas.x + canvas.width);
+      expect(outerGap).toBeCloseTo(width > 820 ? 8 : 0, 2);
+      const center = toolbar.y + toolbar.height / 2;
+      const brand = page.getByRole("link", { name: language === "he" ? "אס" : "Ace", exact: true });
+      await expect(brand).toHaveText("");
+      for (const control of await page.locator(".wordmark, .wordmarkLogo, .tools button svg").all()) {
+        const bounds = (await control.boundingBox())!;
+        expect(Math.abs(bounds.y + bounds.height / 2 - center)).toBeLessThanOrEqual(0.5);
+      }
+      await expect(brand.locator("img")).toHaveCSS("width", width > 820 ? "66px" : "57px");
+    };
+
+    await checkToolbar();
+    await page.getByRole("button", { name: language === "he" ? /^פתיחת צ׳אט/ : /^Start a chat/ }).click();
+    await page.getByRole("dialog").getByRole("button", { name: /Bookstore|חנות הספרים/ }).click();
+    await expect(page.locator(".chatShell .work")).toBeVisible();
+    await checkToolbar();
+    if (width > 820) {
+      const sidebar = (await page.locator(".chatShell .sidebar").boundingBox())!;
+      expect(sidebar.y).toBe((await page.locator(".chatShell .work").boundingBox())!.y);
+    }
+    for (const path of ["/#/orchestration", "/#/connections", "/#/workspace?history=1"]) {
+      await page.goto(path);
+      await expect(page.locator(".homeShell .work")).toBeVisible();
+      await checkToolbar();
+    }
+  });
+}
 
 test("the wordmark is a real workspace link with Back and opening in another tab", async ({
   page,

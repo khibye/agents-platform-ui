@@ -22,6 +22,8 @@ Use live data only for read-only inspection. Never print credentials, tokens or 
 
 Use **Ace** / **אס** for the app and **Chaser** / **צ׳ייסר** for a single specialist. Preserve the technical vocabulary and identifiers documented in the integration guide when changing public copy.
 
+The provisional logo uses the suits-only full-cut artwork. The [brand asset guide](../../web/src/assets/brand/README.md) lists all eight PNGs and the toolbar and favicon files to update when replacing the logo.
+
 | Area | Code and current behavior |
 | --- | --- |
 | Home and navigation | [Routes](../../web/src/shell/routing/destinations.js), [Workspace](../../web/src/workspace/home/) and [used-agent tray](../../web/src/workspace/home/used-agents/). Cards search by Chaser name and open filtered History at the latest active chat or an archived target. Preferences owns sign-out. Orchestration is a localized coming-soon screen. |

@@ -1,17 +1,21 @@
 import type { Page } from "@playwright/test";
 
-// The approved content now shares the desktop viewport with the Pages rail.
-// Keep the prototype frozen and render its content at the same available width.
-export async function reservePagesRail(reference: Page) {
+// Match the current Pages rail and the canvas insets in both directions.
+export async function alignDesktopShell(reference: Page) {
   await reference.addStyleTag({
-    content: "@media (min-width: 821px) { .shell { margin-inline-start: 66px; } }",
+    content: `
+      @media (min-width: 821px) {
+        .shell { margin-inline-start: 66px; padding-inline: 0 8px; padding-block-start: 0; }
+      }
+    `,
   });
 }
 
-// Match the approved shortcut removal and the current dark welcome card paint.
+// Match the Workspace scrollbar gutter, shortcut removal and dark welcome card paint.
 export async function adoptWelcomeUpdates(reference: Page) {
   await reference.addStyleTag({
     content: `
+      .work:has(.workspaceOverview) { overflow-y: auto; scrollbar-gutter: stable; scrollbar-width: thin; }
       .workspaceOverview .workspaceShortcuts { display: none; }
       .workspaceOverview .modeChoices { margin-block-end: 32px; }
       html[data-theme="dark"] .workspaceOverview .modeChoices button:first-child {
@@ -35,7 +39,18 @@ export async function adoptWelcomeUpdates(reference: Page) {
 export async function adoptHistoryControls(reference: Page, candidate: Page) {
   await reference.addStyleTag({
     content: `
-      @media (max-width: 820px) { .chatShell .work > header > button.ico { display: none; } }
+      @media (max-width: 820px) {
+        .chatShell .work > header { position: relative; padding-inline-start: 47px; }
+        .chatShell .work > header > button.ico {
+          position: absolute;
+          inset-block-start: 9px;
+          inset-inline-start: 6px;
+          inline-size: 36px;
+          block-size: 36px;
+          color: #777;
+        }
+        [dir="rtl"] .chatShell .work > header > button.ico svg { transform: scaleX(-1); }
+      }
       html[data-theme="dark"] .dock .writingDesk .writerHint { color: #c5bdc8; }
     `,
   });
@@ -43,10 +58,18 @@ export async function adoptHistoryControls(reference: Page, candidate: Page) {
   if (!(await heading.isVisible())) return;
   // The account action now belongs to Preferences.
   await reference.locator(".sidebar .sidefoot").evaluateAll(rows => rows.forEach(row => row.remove()));
-  // Attach the resize boundary to History's edge without an extra end margin.
+  // Align the reference History heading and its resize boundary to the new toggle slot.
   await reference.addStyleTag({
-    content:
-      "@media(min-width:821px){.chatShell .sidebar{width:261px;margin-inline:6px 0}}",
+    content: `
+      @media (min-width: 821px) {
+        .chatShell .sidebar { width: 261px; margin-inline: 6px 0; padding-block-start: 0; }
+        .chatShell .sidebar .historyHeading {
+          min-block-size: 54px;
+          margin-block-end: 0;
+          padding-inline-start: 24px;
+        }
+      }
+    `,
   });
   const control = await heading
     .locator(".newFolderTrigger")

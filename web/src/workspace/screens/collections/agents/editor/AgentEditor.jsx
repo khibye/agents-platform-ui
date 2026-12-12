@@ -46,7 +46,8 @@ export function AgentEditor({ agent, titleId, save, close, focusName, owner, cre
     if (focusName) nameInput.current?.focus({ preventScroll: true });
     if (agent) {
       const heading = nameInput.current?.closest('.agentEditorSection')?.querySelector('.agentEditorHeading');
-      if (heading && heading.getBoundingClientRect().top < 0) {
+      const viewport = heading?.closest('.work')?.getBoundingClientRect();
+      if (heading && heading.getBoundingClientRect().top < (viewport?.top ?? 0)) {
         heading.scrollIntoView({
           block: 'center',
           behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',

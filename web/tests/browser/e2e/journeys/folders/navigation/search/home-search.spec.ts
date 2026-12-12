@@ -76,6 +76,8 @@ test.describe('Workspace search with classic scrollbars', () => {
         }),
       } }));
       await page.goto('/');
+      const canvas = page.locator('.homeShell .work');
+      const overflow = () => canvas.evaluate(node => node.scrollHeight - node.clientHeight);
       const row = page.locator('.recentWork .resumeRow');
       await expect(row).toHaveCount(1);
       await page.evaluate(async () => { await document.fonts.ready; });
@@ -83,23 +85,24 @@ test.describe('Workspace search with classic scrollbars', () => {
       await page.getByRole('button', { name: label, exact: true }).click();
       const input = page.getByRole('textbox', { name: label, exact: true });
       const stableLayout = () => page.evaluate(() => {
-        const selectors = ['.globalbar', '.workspaceOverview h1', '.modeChoices', '.resumeHeading', '.localSearch'];
+        const selectors = ['.globalbar', '.homeShell .work', '.workspaceOverview h1', '.modeChoices', '.resumeHeading', '.localSearch'];
         return selectors.map(selector => {
           const { x, y, width, height } = document.querySelector(selector)!.getBoundingClientRect();
           return { x, y, width, height };
         });
       });
       const original = await stableLayout();
-      expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
+      expect(await overflow()).toBe(0);
       await input.fill('Shelf');
       await expect(row).toHaveCount(25);
-      expect(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight)).toBe(true);
-      expect(await page.evaluate(() => innerWidth - document.documentElement.clientWidth)).toBeGreaterThan(0);
+      expect(await overflow()).toBeGreaterThan(0);
+      expect(await canvas.evaluate(node => node.offsetWidth - node.clientWidth)).toBeGreaterThan(0);
+      expect(await page.evaluate(() => document.documentElement.scrollHeight === innerHeight)).toBe(true);
       expect(await stableLayout()).toEqual(original);
       expect(await row.first().boundingBox()).toMatchObject({ x: rowBounds!.x, width: rowBounds!.width });
       await input.fill('Shelf 01');
       await expect(row).toHaveCount(1);
-      expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
+      expect(await overflow()).toBe(0);
       expect(await stableLayout()).toEqual(original);
       await input.fill('No matching rows');
       await expect(row).toHaveCount(0);

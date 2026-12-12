@@ -4,24 +4,15 @@
   }
   .globalbar:has(.railLauncher) {
     position: sticky;
-    padding-left: 52px;
-  }
-  .globalbar:has(.toolbarNavigation[dir="rtl"]) {
-    padding-left: var(--toolbar-inline-padding);
   }
   .globalbar .railLauncher {
     display: grid;
     place-items: center;
-    position: absolute;
-    left: 4px;
+    flex: none;
     width: 44px;
     height: 44px;
     padding: 0;
     color: var(--menu-trigger-ink);
-  }
-  .toolbarNavigation[dir="rtl"] .railLauncher {
-    position: static;
-    flex: none;
   }
   .railLauncher[aria-expanded="true"] {
     background: var(--menu-trigger-hover);

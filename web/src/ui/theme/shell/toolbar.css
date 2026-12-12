@@ -42,24 +42,29 @@
 .globalbar:has(.toolbarNavigation[dir="rtl"]) .tools {
   margin-inline-start: 0;
 }
-.toolbarNavigation[dir="rtl"] :is(.historyToggle svg, .railLauncherIcon svg:first-child) {
+.toolbarNavigation[dir="rtl"] .railLauncherIcon svg:first-child {
   transform: scaleX(-1);
 }
 .wordmark {
+  --logo-size: 66px;
+  --logo-inset: 8px;
   color: inherit;
   text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font:
-    480 27px Fraunces,
-    serif;
-  letter-spacing: -1.5px;
+  position: relative;
+  inline-size: 60px;
+  block-size: 100%;
+  margin-left: calc(-1 * var(--toolbar-inline-padding));
+  flex: none;
 }
-.wordmark svg {
-  color: var(--brand-icon);
-  width: 20px;
-  height: 20px;
+.wordmarkLogo {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  inline-size: var(--logo-size);
+  block-size: var(--logo-size);
+  /* The full-cut PNG has transparent margins before the visible mark. */
+  left: calc(var(--logo-inset) - 0.114 * var(--logo-size));
+  top: calc(var(--logo-inset) - 0.166 * var(--logo-size));
 }
 .globalbar .tools {
   gap: 0;
@@ -70,12 +75,13 @@
     height: 53px;
     gap: 8px;
   }
-  .wordmark {
-    font-size: 20px;
-    gap: 3px;
-  }
   .globalbar .ico {
     width: 26px;
+  }
+  .wordmark {
+    --logo-size: 57px;
+    --logo-inset: 7.5px;
+    inline-size: 52px;
   }
 }
 .location {

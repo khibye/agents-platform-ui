@@ -1,6 +1,31 @@
 import { expect, test } from "../../../../../../coverage/fixture";
 import { snapshot } from "../../../../support/control-snapshot";
 
+test("browser Back restores the Workspace canvas scroll position", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 370 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route("**/v1/preferences", route =>
+    route.fulfill({ json: { language: "en", appearance: "light", revision: 0 } }),
+  );
+  await page.route(url => url.pathname === "/v1/threads", route =>
+    route.fulfill({ json: { threads: [] } }),
+  );
+  await page.goto("/#/workspace");
+  const canvas = page.locator(".homeShell .work");
+  await expect(canvas.getByRole("heading", { name: "Workspace", exact: true })).toBeVisible();
+  const scrollTop = () => canvas.evaluate(node => node.scrollTop);
+  await canvas.evaluate(node => node.scrollTo({ top: node.scrollHeight, behavior: "instant" }));
+  await expect.poll(scrollTop).toBeGreaterThan(0);
+  const original = await scrollTop();
+  await page.getByRole("navigation", { name: "Pages" }).getByRole("link", { name: "Orchestration" }).click();
+  await expect(page).toHaveURL(/#\/orchestration$/);
+  await expect.poll(scrollTop).toBe(0);
+  await page.goBack();
+  await expect(page).toHaveURL(/#\/workspace$/);
+  await expect.poll(scrollTop).toBe(original);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test("browser Back keeps the independently scrolled History beside the welcome", async ({
   page,
 }) => {

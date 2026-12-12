@@ -102,3 +102,21 @@ test("used agents scroll in Hebrew and reveal matching archived chats", async ({
   await expect(history.getByRole("button", { name: /Archived mail chat/ })).toBeVisible();
   await expect(history.getByRole("button", { name: "Latest book chat" })).toHaveCount(0);
 });
+
+test("populated Workspace fits desktop and scrolls when space runs out", async ({ page }) => {
+  await page.setViewportSize({ width: 1512, height: 859 });
+  await workspace(page);
+  const cards = page.getByRole("region", { name: "Chasers you’ve used" });
+  await expect(cards.getByRole("listitem")).toHaveCount(4);
+  const canvas = page.locator(".homeShell .work");
+  const overflow = () => canvas.evaluate(node => node.scrollHeight - node.clientHeight);
+  await expect(canvas).toHaveCSS("overflow-y", "auto");
+  await expect.poll(overflow).toBe(0);
+  await page.setViewportSize({ width: 390, height: 620 });
+  await expect.poll(overflow).toBeGreaterThan(0);
+  const card = cards.getByRole("button", { name: /^Bookstore/ });
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toBeInViewport();
+  expect(await canvas.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});

@@ -26,7 +26,6 @@ html[data-theme="dark"]
 }
 html[data-theme="dark"]
   :is(
-    .wordmark svg,
     .citation a,
     .live,
     .glyph,
